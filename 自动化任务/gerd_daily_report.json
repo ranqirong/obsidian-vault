@@ -1,0 +1,10 @@
+{
+  "name": "GERD智能日报推送",
+  "description": "每晚22:10读取GERD智能日报表格内容，整理归类后推送到企业微信机器人",
+  "schedule": "10 22 * * *",
+  "timezone": "Asia/Shanghai",
+  "command": "python3 /root/.openclaw/workspace/自动化任务/gerd_daily_report.py",
+  "enabled": true,
+  "notify_on_error": true,
+  "notify_on_success": false
+}

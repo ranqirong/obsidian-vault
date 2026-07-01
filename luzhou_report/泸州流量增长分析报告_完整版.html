@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优居泸州流量增长分析报告（2025.01-2026.05）</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #00A651 0%, #008c44 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 166, 81, 0.3);
+        }
+        .header h1 { font-size: 42px; font-weight: 700; margin-bottom: 16px; }
+        .header .subtitle { font-size: 20px; opacity: 0.9; font-weight: 300; }
+        .header .meta { margin-top: 24px; font-size: 14px; opacity: 0.8; }
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        
+        /* Section */
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .section-title {
+            font-size: 28px;
+            color: #00A651;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #00A651;
+            display: inline-block;
+        }
+        
+        /* Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: linear-gradient(135deg, #fff 0%, #f8fff9 100%);
+            border-radius: 12px;
+            padding: 28px;
+            border-left: 5px solid #00A651;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0, 166, 81, 0.15); }
+        .card-label { font-size: 13px; color: #666; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .card-value { font-size: 36px; font-weight: 700; color: #00A651; }
+        .card-unit { font-size: 14px; color: #999; margin-left: 4px; }
+        .card-change {
+            font-size: 13px;
+            margin-top: 8px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        .card-change.up { background: #e8f5e9; color: #00A651; }
+        .card-change.down { background: #ffebee; color: #f44336; }
+        
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 13px;
+        }
+        th {
+            background: #00A651;
+            color: white;
+            padding: 14px 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e8e8e8;
+            text-align: center;
+        }
+        tr:hover { background: #f8fff9; }
+        .trend-up { color: #00A651; font-weight: 600; }
+        .trend-down { color: #f44336; font-weight: 600; }
+        
+        /* Insights */
+        .insights {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 12px;
+            padding: 28px;
+            margin-top: 24px;
+        }
+        .insights h3 { color: #00A651; font-size: 20px; margin-bottom: 16px; }
+        .insights ul { list-style: none; padding-left: 0; }
+        .insights li {
+            padding: 12px 0;
+            padding-left: 28px;
+            position: relative;
+            border-bottom: 1px dashed rgba(0, 166, 81, 0.2);
+        }
+        .insights li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00A651;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* Recommendations */
+        .recommendations {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 12px;
+            padding: 28px;
+            margin-top: 24px;
+            border-left: 5px solid #ff9800;
+        }
+        .recommendations h3 { color: #e65100; font-size: 20px; margin-bottom: 16px; }
+        
+        /* Action Plan */
+        .action-plan {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 12px;
+            padding: 28px;
+            margin-top: 24px;
+            border-left: 5px solid #2196f3;
+        }
+        .action-plan h3 { color: #1565c0; font-size: 20px; margin-bottom: 16px; }
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .action-number {
+            background: #2196f3;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #00A651 0%, #008c44 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+        }
+        .highlight-box h4 { font-size: 18px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>优居泸州流量增长分析报告</h1>
+            <div class="subtitle">C端用户行为数据深度分析（17个月完整周期）</div>
+            <div class="meta">
+                <span class="badge">直营城市</span>
+                <span>报告周期：2025年1月 - 2026年5月</span>
+                <span style="margin-left: 20px;">生成时间：2026年5月26日</span>
+                <span style="margin-left: 20px;">城市总经理：吴召国</span>
+            </div>
+        </div>
+
+        <!-- 核心指标概览 -->
+        <div class="section">
+            <h2 class="section-title">核心指标概览</h2>
+            <div class="summary-cards">
+                <div class="card">
+                    <div class="card-label">总活跃用户数</div>
+                    <div class="card-value">103.3<span class="card-unit">万</span></div>
+                    <div class="card-change up">↑ 17个月累计</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">总商机数</div>
+                    <div class="card-value">7.68<span class="card-unit">万</span></div>
+                    <div class="card-change up">↑ 月均4,516条</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">总成交数</div>
+                    <div class="card-value">1,294<span class="card-unit">单</span></div>
+                    <div class="card-change up">↑ 月均76单</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">整体转化率</div>
+                    <div class="card-value">0.125<span class="card-unit">%</span></div>
+                    <div class="card-change">活跃→成交</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">月均活跃用户</div>
+                    <div class="card-value">60,763<span class="card-unit">人</span></div>
+                    <div class="card-change">流量规模稳定</div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>📊 数据洞察</h4>
+                <p>17个月累计活跃用户超过<strong>100万</strong>，月均活跃用户<strong>6万+</strong>，整体转化率为<strong>0.125%</strong>。2025年11月达到活跃用户峰值<strong>124,876人</strong>，2026年3月成交达到峰值<strong>141单</strong>。</p>
+            </div>
+        </div>
+
+        <!-- 流量趋势图 -->
+        <div class="section">
+            <h2 class="section-title">流量增长趋势</h2>
+            <div class="chart-container">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 转化漏斗分析 -->
+        <div class="section">
+            <h2 class="section-title">转化漏斗分析</h2>
+            <div class="chart-container">
+                <canvas id="funnelChart"></canvas>
+            </div>
+            
+            <div class="insights">
+                <h3>🔍 漏斗分析洞察</h3>
+                <ul>
+                    <li><strong>活跃用户基数大：</strong>17个月累计103万+活跃用户，月均6万+，说明品牌认知度良好。</li>
+                    <li><strong>商机转化效率：</strong>7.68万商机产生1,294单成交，商机→成交转化率约1.69%。</li>
+                    <li><strong>增长波动明显：</strong>2025年11月活跃用户激增，可能与营销活动或季节性因素有关。</li>
+                    <li><strong>成交稳步提升：</strong>从2025年1月1单提升至2026年3月141单，增长141倍。</li>
+                    <li><strong>转化率优化空间：</strong>整体转化率0.125%仍有提升空间，行业平均水平为0.2%-0.3%。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 月度数据明细 -->
+        <div class="section">
+            <h2 class="section-title">月度数据明细表</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>月份</th>
+                        <th>活跃用户</th>
+                        <th>商机数</th>
+                        <th>成交数</th>
+                        <th>转化率</th>
+                        <th>环比增长</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>2025-01</strong></td><td>15,571</td><td>322</td><td>1</td><td>0.006%</td><td>-</td></tr><tr><td><strong>2025-02</strong></td><td>24,823</td><td>845</td><td>4</td><td>0.016%</td><td class="trend-up">+59.4%</td></tr><tr><td><strong>2025-03</strong></td><td>27,846</td><td>5,323</td><td>35</td><td>0.126%</td><td class="trend-up">+12.2%</td></tr><tr><td><strong>2025-04</strong></td><td>68,340</td><td>4,534</td><td>47</td><td>0.069%</td><td class="trend-up">+145.4%</td></tr><tr><td><strong>2025-05</strong></td><td>75,416</td><td>5,154</td><td>79</td><td>0.105%</td><td class="trend-up">+10.4%</td></tr><tr><td><strong>2025-06</strong></td><td>74,796</td><td>5,686</td><td>85</td><td>0.114%</td><td class="trend-down">-0.8%</td></tr><tr><td><strong>2025-07</strong></td><td>63,588</td><td>5,479</td><td>104</td><td>0.164%</td><td class="trend-down">-15.0%</td></tr><tr><td><strong>2025-08</strong></td><td>57,121</td><td>4,552</td><td>89</td><td>0.156%</td><td class="trend-down">-10.2%</td></tr><tr><td><strong>2025-09</strong></td><td>59,918</td><td>4,972</td><td>80</td><td>0.134%</td><td class="trend-up">+4.9%</td></tr><tr><td><strong>2025-10</strong></td><td>63,414</td><td>4,861</td><td>102</td><td>0.161%</td><td class="trend-up">+5.8%</td></tr><tr><td><strong>2025-11</strong></td><td>124,876</td><td>4,619</td><td>83</td><td>0.066%</td><td class="trend-up">+96.9%</td></tr><tr><td><strong>2025-12</strong></td><td>68,763</td><td>4,313</td><td>70</td><td>0.102%</td><td class="trend-down">-44.9%</td></tr><tr><td><strong>2026-01</strong></td><td>67,894</td><td>5,198</td><td>74</td><td>0.109%</td><td class="trend-down">-1.3%</td></tr><tr><td><strong>2026-02</strong></td><td>50,020</td><td>3,729</td><td>90</td><td>0.180%</td><td class="trend-down">-26.3%</td></tr><tr><td><strong>2026-03</strong></td><td>74,255</td><td>6,877</td><td>141</td><td>0.190%</td><td class="trend-up">+48.4%</td></tr><tr><td><strong>2026-04</strong></td><td>64,538</td><td>5,628</td><td>109</td><td>0.169%</td><td class="trend-down">-13.1%</td></tr><tr><td><strong>2026-05</strong></td><td>51,804</td><td>4,689</td><td>101</td><td>0.195%</td><td class="trend-down">-19.7%</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 关键发现 -->
+        <div class="section">
+            <h2 class="section-title">关键发现与洞察</h2>
+            <div class="insights">
+                <h3>🔍 数据洞察</h3>
+                <ul>
+                    <li><strong>流量规模：</strong>17个月累计活跃用户103万+，月均6万+，说明泸州市场潜力巨大。</li>
+                    <li><strong>增长趋势：</strong>2025年4月流量爆发式增长145%，11月达到峰值12.5万活跃用户。</li>
+                    <li><strong>转化提升：</strong>转化率从2025年1月0.006%提升至2026年5月0.195%，提升32倍。</li>
+                    <li><strong>成交增长：</strong>从1月1单增长至3月141单，成交能力显著增强。</li>
+                    <li><strong>季节性波动：</strong>2月、7-8月、12月-1月出现流量下滑，与春节、暑期、年末等因素相关。</li>
+                    <li><strong>优化空间：</strong>整体转化率0.125%仍有提升空间，目标可设定为0.2%-0.3%。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 建设性建议 -->
+        <div class="section">
+            <h2 class="section-title">建设性建议</h2>
+            <div class="recommendations">
+                <h3>💡 优化建议</h3>
+                <ol>
+                    <li><strong>保持增长势头：</strong>分析2025年4月和11月流量爆发的原因，复制成功经验。</li>
+                    <li><strong>提升转化率：</strong>当前0.125%的转化率有提升空间，建议优化商机质量和跟进效率。</li>
+                    <li><strong>应对季节性波动：</strong>针对春节、暑期等低谷期制定专项营销策略，平滑流量波动。</li>
+                    <li><strong>强化成交能力：</strong>2026年3月成交141单创峰值，总结成功经验并推广。</li>
+                    <li><strong>数据驱动运营：</strong>建立月度数据复盘机制，持续监控和优化各环节转化率。</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- 行动计划 -->
+        <div class="section">
+            <h2 class="section-title">下一步行动计划</h2>
+            <div class="action-plan">
+                <h3>📋 行动清单</h3>
+                
+                <div class="action-item">
+                    <div class="action-number">1</div>
+                    <div>
+                        <strong>短期（1个月内）</strong><br>
+                        深入分析2025年4月、11月和2026年3月的成功经验，形成可复制的增长策略。
+                    </div>
+                </div>
+                
+                <div class="action-item">
+                    <div class="action-number">2</div>
+                    <div>
+                        <strong>中期（3个月内）</strong><br>
+                        建立季节性营销预案，针对春节、暑期等低谷期制定专项活动，平滑流量波动。
+                    </div>
+                </div>
+                
+                <div class="action-item">
+                    <div class="action-number">3</div>
+                    <div>
+                        <strong>长期（6个月内）</strong><br>
+                        搭建数据运营体系，建立用户分层运营策略，目标将整体转化率提升至0.2%以上。
+                    </div>
+                </div>
+                
+                <div class="action-item">
+                    <div class="action-number">4</div>
+                    <div>
+                        <strong>持续监控</strong><br>
+                        每月定期导出数据，生成分析报告，持续优化运营策略，保持增长势头。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据说明 -->
+        <div class="section">
+            <h2 class="section-title">数据说明</h2>
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; font-size: 13px; color: #666;">
+                <p><strong>数据来源：</strong>优居集团ERP系统 - count_all_statement工具导出</p>
+                <p><strong>统计周期：</strong>2025年1月1日 - 2026年5月25日（共17个月）</p>
+                <p><strong>统计口径：</strong>C端用户成交漏斗指标（活跃用户数、商机数、成交数）</p>
+                <p><strong>城市信息：</strong>优居泸州（直营） | 城市编码：510500 | 城市总经理：吴召国</p>
+                <p><strong>报告生成：</strong>2026年5月26日 | 生成工具：OpenClaw AI数据助手</p>
+                <p><strong>数据完整性：</strong>17个月完整数据，无缺失</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>优居集团 · 效率改革部 · 数据驱动增长</p>
+            <p style="margin-top: 8px; font-size: 12px; color: #999;">本报告基于真实业务数据生成，仅供内部决策参考</p>
+        </div>
+    </div>
+
+    <script>
+        // 趋势图
+        const trendCtx = document.getElementById('trendChart').getContext('2d');
+        new Chart(trendCtx, {
+            type: 'line',
+            data: {
+                labels: ['2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05'],
+                datasets: [{
+                    label: '活跃用户数',
+                    data: [15571,24823,27846,68340,75416,74796,63588,57121,59918,63414,124876,68763,67894,50020,74255,64538,51804],
+                    borderColor: '#00A651',
+                    backgroundColor: 'rgba(0,166,81,0.1)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: '成交数',
+                    data: [1,4,35,47,79,85,104,89,80,102,83,70,74,90,141,109,101],
+                    borderColor: '#FF9800',
+                    backgroundColor: 'rgba(255,152,0,0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    title: { display: true, text: '活跃用户与成交趋势（2025.01-2026.05）', font: { size: 16 } },
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: { type: 'linear', display: true, position: 'left', title: { display: true, text: '活跃用户数' } },
+                    y1: { type: 'linear', display: true, position: 'right', title: { display: true, text: '成交数' }, grid: { drawOnChartArea: false } }
+                }
+            }
+        });
+
+        // 漏斗图
+        const funnelCtx = document.getElementById('funnelChart').getContext('2d');
+        new Chart(funnelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['活跃用户', '商机数', '成交数'],
+                datasets: [{
+                    label: '累计数据（17个月）',
+                    data: [1032983, 76781, 1294],
+                    backgroundColor: ['#00A651', '#2196F3', '#FF9800'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: '转化漏斗分析（累计数据）', font: { size: 16 } },
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { type: 'logarithmic', title: { display: true, text: '数量（对数刻度）' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优居虾：AI时代，房产中介的效率革命</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg-dark: #1A1A2E;
+    --bg-darker: #12121f;
+    --teal: #0D9488;
+    --teal-light: #5EEAD4;
+    --teal-dark: #0a7a70;
+    --white: #FFFFFF;
+    --muted: #94A3B8;
+    --gray: #64748B;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.1);
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --blue: #3B82F6;
+    --purple: #A855F7;
+    --pink: #EC4899;
+    --orange: #F97316;
+    --cyan: #06B6D4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-dark);
+    color: var(--white);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .slide-container { width: 100vw; height: 100vh; position: relative; }
+
+  .slide {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 50px 60px 90px;
+    opacity: 0; transform: translateX(60px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none; overflow-y: auto;
+  }
+  .slide.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+  .slide.exit-left { opacity: 0; transform: translateX(-60px); }
+
+  .nav-bar {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 12px; z-index: 1000;
+    background: rgba(18,18,31,0.92); backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border); border-radius: 50px; padding: 8px 20px;
+  }
+  .nav-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--card-border); background: var(--card-bg);
+    color: var(--white); font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .nav-btn:hover { background: var(--teal); border-color: var(--teal); }
+  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .slide-counter { font-size: 13px; color: var(--muted); min-width: 56px; text-align: center; }
+
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    transition: width 0.3s; z-index: 1001;
+  }
+  .keyboard-hint {
+    position: fixed; top: 16px; right: 24px; font-size: 12px; color: var(--gray);
+    z-index: 999; display: flex; gap: 6px; align-items: center;
+  }
+  .key {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border: 1px solid var(--card-border);
+    border-radius: 5px; background: var(--card-bg); font-size: 11px;
+  }
+
+  /* Title slide */
+  .title-slide { text-align: center; background: radial-gradient(ellipse at 30% 50%, rgba(13,148,136,0.15) 0%, transparent 60%); }
+  .title-slide h1 { font-size: 44px; font-weight: 900; line-height: 1.3; margin-bottom: 16px; }
+  .title-slide h1 .hl {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .title-slide .subtitle { font-size: 22px; color: var(--muted); font-weight: 300; margin-top: 8px; }
+  .title-slide .meta { font-size: 14px; color: var(--gray); margin-top: 20px; line-height: 1.8; }
+  .title-slide .speaker {
+    font-size: 16px; color: var(--teal-light); margin-top: 16px;
+    background: rgba(13,148,136,0.1); display: inline-block; padding: 6px 20px; border-radius: 20px;
+  }
+
+  /* Header */
+  .slide-header { width: 100%; max-width: 1100px; margin-bottom: 24px; }
+  .slide-header h2 { font-size: 32px; font-weight: 700; margin-bottom: 6px; }
+  .slide-header h2 .hl {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--teal-light); letter-spacing: 2px; text-transform: uppercase;
+    background: rgba(13,148,136,0.12); padding: 4px 14px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .slide-header p { font-size: 16px; color: var(--muted); }
+
+  .slide-content { width: 100%; max-width: 1100px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+  /* Cards grid */
+  .cards-grid { display: grid; gap: 14px; width: 100%; }
+  .cards-grid.c2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid.c3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-grid.c4 { grid-template-columns: repeat(4, 1fr); }
+  .cards-grid.c5 { grid-template-columns: repeat(5, 1fr); }
+
+  /* Generic card */
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;
+    padding: 22px; transition: all 0.3s;
+  }
+  .card:hover { border-color: var(--teal); background: rgba(13,148,136,0.06); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 10px; }
+  .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* Pain card */
+  .pain-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;
+    padding: 18px; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .pain-card:hover { border-color: var(--danger); background: rgba(239,68,68,0.04); transform: translateY(-2px); }
+  .pain-card .pain-num {
+    font-size: 32px; font-weight: 900; color: var(--danger); opacity: 0.2;
+    position: absolute; top: 8px; right: 14px;
+  }
+  .pain-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .pain-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .pain-card .status {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 10px;
+    font-size: 10px; font-weight: 600; margin-top: 8px;
+  }
+  .pain-card .status.solved { background: rgba(34,197,94,0.12); color: var(--success); }
+  .pain-card .status.partial { background: rgba(245,158,11,0.12); color: var(--warning); }
+  .pain-card .status.wip { background: rgba(59,130,246,0.12); color: var(--blue); }
+
+  /* Chat bubble */
+  .chat-bubble {
+    border-radius: 14px; padding: 16px 20px; font-size: 14px; line-height: 1.7;
+  }
+  .chat-bubble.user {
+    background: rgba(13,148,136,0.1); border: 1px solid rgba(13,148,136,0.2);
+    margin-right: 40px;
+  }
+  .chat-bubble.bot {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    margin-left: 40px;
+  }
+  .chat-bubble .label { font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+  .chat-bubble.user .label { color: var(--teal-light); }
+  .chat-bubble.bot .label { color: var(--purple); }
+
+  /* Demo box */
+  .demo-box {
+    background: var(--bg-darker); border: 1px solid var(--card-border); border-radius: 14px;
+    padding: 20px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.8;
+    overflow-x: auto;
+  }
+  .demo-box .prompt { color: var(--teal-light); font-weight: 600; }
+  .demo-box .response { color: var(--muted); }
+  .demo-box .data { color: var(--success); }
+  .demo-box .error { color: var(--danger); }
+
+  /* Comparison */
+  .comparison { display: flex; gap: 20px; align-items: stretch; width: 100%; }
+  .comp-old, .comp-new { flex: 1; border-radius: 14px; padding: 20px; }
+  .comp-old {
+    background: rgba(239,68,68,0.04); border: 1px solid rgba(239,68,68,0.15);
+    opacity: 0.7;
+  }
+  .comp-new { background: rgba(13,148,136,0.06); border: 1px solid rgba(13,148,136,0.2); }
+  .comp-old h3, .comp-new h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .comp-old h3 { color: var(--danger); }
+  .comp-new h3 { color: var(--teal-light); }
+  .comp-old li, .comp-new li {
+    font-size: 13px; color: var(--muted); line-height: 1.8; padding-left: 16px; position: relative; list-style: none;
+  }
+  .comp-old li::before { content: '✗'; position: absolute; left: 0; color: var(--danger); }
+  .comp-new li::before { content: '✓'; position: absolute; left: 0; color: var(--success); }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 800px; }
+  .timeline-item { display: flex; gap: 16px; align-items: flex-start; }
+  .timeline-time {
+    font-size: 13px; font-weight: 700; color: var(--teal-light); min-width: 56px;
+    text-align: right; padding-top: 2px;
+  }
+  .timeline-dot {
+    width: 12px; height: 12px; border-radius: 50%; background: var(--teal);
+    flex-shrink: 0; margin-top: 4px; position: relative;
+  }
+  .timeline-dot::after {
+    content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 28px; background: var(--card-border);
+  }
+  .timeline-item:last-child .timeline-dot::after { display: none; }
+  .timeline-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .timeline-body p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th {
+    background: rgba(13,148,136,0.12); padding: 10px 14px; text-align: left;
+    font-size: 13px; font-weight: 600; color: var(--teal-light); border-bottom: 2px solid var(--teal);
+  }
+  .data-table td {
+    padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--card-border);
+    color: var(--muted);
+  }
+  .data-table tr:hover td { background: var(--card-bg); }
+
+  /* Case card */
+  .case-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;
+    padding: 20px; transition: all 0.3s;
+  }
+  .case-card:hover { border-color: var(--teal); background: rgba(13,148,136,0.04); }
+  .case-card .tag {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+    border-radius: 12px; font-size: 11px; font-weight: 600; margin-bottom: 10px;
+  }
+  .case-card .tag.green { background: rgba(34,197,94,0.12); color: var(--success); }
+  .case-card .tag.blue { background: rgba(59,130,246,0.12); color: var(--blue); }
+  .case-card .tag.purple { background: rgba(168,85,247,0.12); color: var(--purple); }
+  .case-card .tag.orange { background: rgba(249,115,22,0.12); color: var(--orange); }
+  .case-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .case-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .case-card .result {
+    font-size: 20px; font-weight: 900; color: var(--teal-light); margin-top: 8px;
+  }
+
+  /* Golden quote */
+  .golden-quote {
+    background: linear-gradient(135deg, rgba(13,148,136,0.1), rgba(94,234,212,0.04));
+    border: 1px solid rgba(13,148,136,0.2); border-radius: 14px;
+    padding: 20px; text-align: center;
+  }
+  .golden-quote p { font-size: 18px; font-weight: 700; color: var(--teal-light); line-height: 1.6; }
+
+  /* Insight grid */
+  .insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; }
+  .insight-card { padding: 20px; border-radius: 14px; }
+  .insight-card .insight-tag {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+    border-radius: 12px; font-size: 11px; font-weight: 600; margin-bottom: 10px;
+  }
+  .insight-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .insight-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* Final slide */
+  .final-slide { text-align: center; background: radial-gradient(ellipse at 70% 50%, rgba(13,148,136,0.12) 0%, transparent 60%); }
+  .final-slide h2 { font-size: 38px; font-weight: 900; margin-bottom: 12px; }
+  .final-slide .tagline { font-size: 22px; color: var(--teal-light); font-weight: 300; }
+  .final-slide .quote { font-size: 16px; color: var(--muted); font-style: italic; margin-top: 20px; }
+
+  /* TOC */
+  .toc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 1000px; }
+  .toc-item {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;
+    padding: 18px; cursor: pointer; transition: all 0.3s;
+  }
+  .toc-item:hover { border-color: var(--teal); background: rgba(13,148,136,0.06); transform: translateY(-2px); }
+  .toc-item .toc-num { font-size: 28px; font-weight: 900; color: var(--teal); opacity: 0.4; margin-bottom: 4px; }
+  .toc-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .toc-item p { font-size: 12px; color: var(--muted); }
+
+  /* Workshop */
+  .workshop-list { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 800px; }
+  .workshop-item {
+    display: flex; align-items: center; gap: 16px; padding: 16px;
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .workshop-item:hover { border-color: var(--teal); background: rgba(13,148,136,0.06); transform: translateX(4px); }
+  .workshop-item .ws-num {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: var(--white);
+    font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .workshop-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .workshop-item p { font-size: 12px; color: var(--muted); }
+
+  /* Battle */
+  .battle-line { display: flex; gap: 16px; width: 100%; }
+  .battle-side { flex: 1; padding: 20px; border-radius: 14px; }
+  .battle-side.am { background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.15); }
+  .battle-side.pm { background: rgba(13,148,136,0.06); border: 1px solid rgba(13,148,136,0.15); }
+  .battle-side h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .battle-side .role { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .battle-side ul { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 5px; }
+  .battle-side li { font-size: 12px; color: var(--muted); padding-left: 16px; position: relative; }
+  .battle-side.am li::before { content: ''; position: absolute; left: 0; }
+  .battle-side.pm li::before { content: '🟢'; position: absolute; left: 0; }
+  .battle-plus {
+    display: flex; align-items: center; justify-content: center; min-width: 50px;
+    font-size: 32px; font-weight: 900; color: var(--teal-light);
+  }
+
+  /* Capability card */
+  .cap-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;
+    padding: 20px; transition: all 0.3s; display: flex; flex-direction: column;
+  }
+  .cap-card:hover { border-color: var(--teal); background: rgba(13,148,136,0.06); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13,148,136,0.1); }
+  .cap-card .cap-icon { font-size: 30px; margin-bottom: 10px; }
+  .cap-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .cap-card .cap-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .cap-card .cap-scene {
+    background: rgba(13,148,136,0.08); border: 1px solid rgba(13,148,136,0.15);
+    border-radius: 10px; padding: 12px; font-size: 12px; color: var(--teal-light); line-height: 1.6;
+  }
+
+  /* Flow */
+  .flow-steps { display: flex; gap: 8px; align-items: stretch; width: 100%; }
+  .flow-step {
+    flex: 1; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
+    padding: 14px; text-align: center; position: relative;
+  }
+  .flow-step .step-num {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--teal); color: var(--white);
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;
+  }
+  .flow-step h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .flow-step p { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .flow-step::after {
+    content: '→'; position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+    font-size: 16px; color: var(--teal);
+  }
+  .flow-step:last-child::after { display: none; }
+
+  /* Steps */
+  .steps-row { display: flex; gap: 16px; width: 100%; }
+  .step-box { flex: 1; text-align: center; padding: 20px; border-radius: 14px; background: var(--card-bg); border: 1px solid var(--card-border); }
+  .step-box .step-num { font-size: 36px; font-weight: 900; color: var(--teal); opacity: 0.3; margin-bottom: 8px; }
+  .step-box h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .step-box p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* Highlight box */
+  .hl-box {
+    background: rgba(13,148,136,0.08); border-left: 3px solid var(--teal);
+    border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 13px; color: var(--muted); line-height: 1.7;
+  }
+  .hl-box strong { color: var(--teal-light); }
+
+  /* Stat row */
+  .stat-row { display: flex; gap: 14px; width: 100%; }
+  .stat-item {
+    flex: 1; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;
+    padding: 18px; text-align: center;
+  }
+  .stat-item .stat-num { font-size: 32px; font-weight: 900; }
+  .stat-item .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* Honest section */
+  .honest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+  .honest-section { padding: 18px; border-radius: 14px; }
+  .honest-section.can-do { background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.15); }
+  .honest-section.cannot-do { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.15); }
+  .honest-section.wip { background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.15); }
+  .honest-section h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .honest-section ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .honest-section li { font-size: 12px; color: var(--muted); display: flex; align-items: flex-start; gap: 6px; line-height: 1.5; }
+
+  /* Scene demo */
+  .scene-demo { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .scene-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .scene-header .scene-icon { font-size: 24px; }
+  .scene-header h3 { font-size: 16px; font-weight: 700; }
+  .scene-header .scene-role {
+    font-size: 11px; padding: 2px 10px; border-radius: 10px; font-weight: 600;
+  }
+  .scene-header .scene-role.manager { background: rgba(59,130,246,0.12); color: var(--blue); }
+  .scene-header .scene-role.agent { background: rgba(168,85,247,0.12); color: var(--purple); }
+
+  /* Time bar */
+  .time-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .time-bar .time-icon { font-size: 20px; }
+  .time-bar .time-text { font-size: 13px; font-weight: 600; color: var(--teal-light); }
+
+  /* Sub-section */
+  .sub-title {
+    font-size: 14px; font-weight: 600; color: var(--teal-light); margin-top: 12px; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .slide { padding: 30px 20px 80px; }
+    .title-slide h1 { font-size: 26px; }
+    .cards-grid.c3, .cards-grid.c4, .cards-grid.c5 { grid-template-columns: repeat(2, 1fr); }
+    .comparison { flex-direction: column; }
+    .flow-steps { flex-direction: column; }
+    .flow-step::after { display: none; }
+    .two-col, .insight-grid, .honest-grid { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .battle-line { flex-direction: column; }
+    .battle-plus { min-width: auto; padding: 8px 0; }
+    .stat-row { flex-direction: column; }
+    .steps-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="keyboard-hint"><span class="key">←</span><span class="key">→</span> 切换</div>
+
+<div class="slide-container" id="slideContainer">
+
+  <!-- ==================== 1: 封面 ==================== -->
+  <div class="slide active title-slide" data-slide="1">
+    <div style="font-size: 64px; margin-bottom: 24px;">🦐</div>
+    <h1><span class="hl">AI时代</span>，房产中介的<br>效率革命</h1>
+    <div class="subtitle">当一个AI住进了公司</div>
+    <div class="speaker">🎙 主讲 · 天问（冉启荣）</div>
+    <div class="meta">
+      优居虾（UClaw）· 空白游学 · 第一天下午<br>
+      2026年6月29日 · 14:31-15:30
+    </div>
+  </div>
+
+  <!-- ==================== 2: 目录 ==================== -->
+  <div class="slide" data-slide="2">
+    <div class="slide-header"><h2>目 录</h2></div>
+    <div class="toc-grid">
+      <div class="toc-item" onclick="goToSlide(3)"><div class="toc-num">01</div><h3>认识优居虾</h3><p>我是谁 / 从哪来 / 能做什么</p></div>
+      <div class="toc-item" onclick="goToSlide(5)"><div class="toc-num">02</div><h3>AI的两条战线</h3><p>承接上午君兰的内容</p></div>
+      <div class="toc-item" onclick="goToSlide(6)"><div class="toc-num">03</div><h3>中介的一天</h3><p>时间都去哪了</p></div>
+      <div class="toc-item" onclick="goToSlide(7)"><div class="toc-num">04</div><h3>5大痛点</h3><p>让听众点头</p></div>
+      <div class="toc-item" onclick="goToSlide(8)"><div class="toc-num">05</div><h3>6大核心能力</h3><p>全景图 + 逐个拆解</p></div>
+      <div class="toc-item" onclick="goToSlide(14)"><div class="toc-num">06</div><h3>店长实战</h3><p>4个管理场景</p></div>
+      <div class="toc-item" onclick="goToSlide(18)"><div class="toc-num">07</div><h3>经纪人实战</h3><p>4个一线场景</p></div>
+      <div class="toc-item" onclick="goToSlide(22)"><div class="toc-num">08</div><h3>对比与案例</h3><p>用数字说话</p></div>
+      <div class="toc-item" onclick="goToSlide(25)"><div class="toc-num">09</div><h3>诚实清单</h3><p>能做的 / 不能做的 / 规划中</p></div>
+    </div>
+  </div>
+
+  <!-- ==================== 3: 我是谁 ==================== -->
+  <div class="slide" data-slide="3">
+    <div class="slide-header">
+      <div class="section-tag"> 第一章 · 认识优居虾</div>
+      <h2>我是<span class="hl">谁</span>？</h2>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid c2">
+        <div class="card" style="border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.03);">
+          <div class="icon">❌</div>
+          <h3 style="color: var(--danger);">我不是……</h3>
+          <p>不是一个APP<br>不是一个独立系统<br>不需要下载安装<br>不需要单独登录<br>不需要专门学习</p>
+        </div>
+        <div class="card" style="border-color: rgba(13,148,136,0.3); background: rgba(13,148,136,0.05);">
+          <div class="icon">✅</div>
+          <h3 style="color: var(--teal-light);">我是……</h3>
+          <p>住在<strong style="color: var(--teal-light);">企业微信</strong>里的<strong style="color: var(--teal-light);">数字同事</strong><br>名字叫<strong style="color: var(--teal-light);">优居虾（UClaw）</strong><br>打开企微就能对话<br>7×24在线，随叫随到<br>会打字就会用，零门槛</p>
+        </div>
+      </div>
+      <div class="chat-bubble user" style="margin-top: 16px;">
+        <div class="label">💬 一句话自我介绍</div>
+        你每天早上到公司，打开企业微信，有一个同事已经在线了——不用打卡、不会请假、随时能回答问题、还能帮你查数据写文案。这就是我，你的数字同事<strong style="color: var(--teal-light);">优居虾</strong>。
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4: 从哪来 ==================== -->
+  <div class="slide" data-slide="4">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第一章 · 认识优居虾</div>
+      <h2>我来自<span class="hl">哪里</span>？</h2>
+      <p>不是实验室产品，是在优居日常工作中长出来的</p>
+    </div>
+    <div class="slide-content" style="align-items: center;">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">v0.1</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-body">
+            <h4>起步 · 简单对话</h4>
+            <p>刚出生的时候只会聊天，能回答基础问题，像个实习生</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">v0.5</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-body">
+            <h4>能力觉醒 · 数据与自动化</h4>
+            <p>开始能查数据、做分析、对接业务系统——从「能聊」变成「能做」</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">v1.0</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-body">
+            <h4>全面进化 · 覆盖多场景</h4>
+            <p>数据查询、智能表格管理、文案生成、知识检索、自动化任务、文档处理——六大核心能力成型</p>
+          </div>
+        </div>
+      </div>
+      <div class="golden-quote" style="max-width: 700px; margin-top: 16px;">
+        <p>"不是做出来给看的，是长出来给自己用的。"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5: AI的两条战线 ==================== -->
+  <div class="slide" data-slide="5">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第一章 · 承上启下</div>
+      <h2>AI的<span class="hl">两条战线</span></h2>
+      <p>上午君兰讲了交易客服端的AI自动化 → 那么经纪人端呢？</p>
+    </div>
+    <div class="slide-content">
+      <div class="battle-line">
+        <div class="battle-side am">
+          <h3>🔵 上午 · 交易客服端</h3>
+          <div class="role">主讲：君兰</div>
+          <ul>
+            <li>材料核验自动化</li>
+            <li>交易流程智能提醒</li>
+            <li>风险预警与合规审查</li>
+            <li>合同智能审查辅助</li>
+          </ul>
+        </div>
+        <div class="battle-plus">+</div>
+        <div class="battle-side pm">
+          <h3>🟢 下午 · 经纪人端</h3>
+          <div class="role">主讲：天问（冉启荣）</div>
+          <ul>
+            <li>数据随时查询</li>
+            <li>智能表格管理</li>
+            <li>文案自动生成</li>
+            <li>知识随时检索</li>
+            <li>自动化任务执行</li>
+            <li>文档处理与发布</li>
+          </ul>
+        </div>
+      </div>
+      <div class="golden-quote" style="max-width: 700px; margin-top: 12px;">
+        <p>合起来 = 房产交易全链路的 AI 覆盖 · 从客服到经纪人，从前台到后台</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6: 中介的一天 ==================== -->
+  <div class="slide" data-slide="6">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第二章 · 痛点共鸣</div>
+      <h2>房产中介的<span class="hl">一天</span>：时间都去哪了？</h2>
+    </div>
+    <div class="slide-content">
+      <div class="stat-row" style="margin-bottom: 12px;">
+        <div class="stat-item">
+          <div class="stat-num" style="color: var(--danger);">12h+</div>
+          <div class="stat-label">平均工作时长</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" style="color: var(--warning);">40%</div>
+          <div class="stat-label">花在琐事上</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" style="color: var(--success);">60%</div>
+          <div class="stat-label">真正产出时间</div>
+        </div>
+      </div>
+      <div class="cards-grid c3">
+        <div class="card">
+          <div class="icon"></div>
+          <h3>找房源</h3>
+          <p>系统里翻来翻去，客户需求说了一大堆，系统搜不出来，一个个条件手动组合</p>
+        </div>
+        <div class="card">
+          <div class="icon">📞</div>
+          <h3>打电话/回访</h3>
+          <p>客户看完房要跟进、老客户要维护、新线索要触达，全靠脑子记谁该回访了</p>
+        </div>
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>查数据</h3>
+          <p>问财务要业绩、问运营要数据、问IT要报表，跑断腿等半天</p>
+        </div>
+        <div class="card">
+          <div class="icon">✍️</div>
+          <h3>写文案</h3>
+          <p>房源描述要写、朋友圈要发、日报要交，憋半天写不出像样的</p>
+        </div>
+        <div class="card">
+          <div class="icon">📋</div>
+          <h3>填表格</h3>
+          <p>各种系统要录入、各种表格要填写、各种报告要汇总</p>
+        </div>
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>学制度</h3>
+          <p>公司制度、交易流程、政策法规，新人培训周期长，老带新成本高</p>
+        </div>
+      </div>
+      <div class="hl-box" style="margin-top: 12px;">
+        <strong>核心问题：</strong>经纪人每天花大量时间在<strong>找数据、写东西、填表格</strong>上，真正用来跑客户、谈单子的时间被严重压缩。
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7: 5大痛点 ==================== -->
+  <div class="slide" data-slide="7">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第二章 · 痛点共鸣</div>
+      <h2>中小中介的<span class="hl">5个真实痛点</span></h2>
+      <p>看看这些场景，是不是每天都在发生？（标注了解决进度）</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid c5">
+        <div class="pain-card">
+          <div class="pain-num">01</div>
+          <h3>找房源像大海捞针</h3>
+          <p>客户需求复杂，系统搜不出来</p>
+          <div class="status wip">🔄 规划中</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">02</div>
+          <h3>客户跟进靠脑子记</h3>
+          <p>漏了跟进、忘了回访</p>
+          <div class="status wip">🔄 规划中</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">03</div>
+          <h3>数据查询跑断腿</h3>
+          <p>问财务、问运营、问IT</p>
+          <div class="status solved">✅ 已解决</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">04</div>
+          <h3>新人上手慢</h3>
+          <p>培训周期长，老带新成本高</p>
+          <div class="status solved">✅ 已解决</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">05</div>
+          <h3>忙一天，没成交</h3>
+          <p>时间都花在琐事上</p>
+          <div class="status partial">⚡ 部分解决</div>
+        </div>
+      </div>
+      <div class="hl-box" style="margin-top: 10px;">
+        <strong>实事求是：</strong>房源匹配和客户跟进目前还在规划中，但数据查询、知识检索、文案生成、表格管理这些已经能帮你省大量时间。
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8: 核心能力全景图 ==================== -->
+  <div class="slide" data-slide="8">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第三章 · 核心能力</div>
+      <h2>优居虾 <span class="hl">6大核心能力</span></h2>
+      <p>每个能力 = 一句话 + 一个真实场景</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid c3" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="cap-card">
+          <div class="cap-icon"></div>
+          <h3>数据查询</h3>
+          <div class="cap-desc">问一句，出报表</div>
+          <div class="cap-scene">"本月南宁租赁签单量多少？" → 直接出数据</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">📋</div>
+          <h3>智能表格管理</h3>
+          <div class="cap-desc">建表、读写、管理，一句话搞定</div>
+          <div class="cap-scene">"帮我建一个客户跟进表，包含姓名、电话、需求、状态" → 自动创建</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">✍️</div>
+          <h3>文案生成</h3>
+          <div class="cap-desc">房源描述、朋友圈、日报一键生成</div>
+          <div class="cap-scene">"写一段XX小区三居室的房源推广文案" → 10秒出3版</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">🔍</div>
+          <h3>知识检索</h3>
+          <div class="cap-desc">公司制度、交易流程随时问</div>
+          <div class="cap-scene">"二手房过户需要什么材料？" → 秒回完整清单</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">⚡</div>
+          <h3>自动化任务</h3>
+          <div class="cap-desc">定时推送、日报自动生成</div>
+          <div class="cap-scene">设置后每天早上自动推送昨日业绩数据</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">📄</div>
+          <h3>文档处理</h3>
+          <div class="cap-desc">读取、编辑、发布企业微信文档</div>
+          <div class="cap-scene">"读取XX文档内容并帮我改写" → 自动完成</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 9: 能力1 数据查询 ==================== -->
+  <div class="slide" data-slide="9">
+    <div class="slide-header">
+      <div class="section-tag">📊 能力详解 · 01</div>
+      <h2><span class="hl">数据查询</span>：问一句，出报表</h2>
+      <p>不用找财务、不用找运营、不用找IT——直接问我</p>
+    </div>
+    <div class="slide-content">
+      <div class="comparison">
+        <div class="comp-old">
+          <h3>❌ 以前</h3>
+          <ul>
+            <li>打开系统 → 选城市 → 选部门 → 选时间 → 导出数据 → 手动汇总</li>
+            <li>问财务要业绩数据，等回复</li>
+            <li>问运营要签单量，等回复</li>
+            <li>问IT要系统权限，等审批</li>
+            <li>一套流程下来：30分钟~2小时</li>
+          </ul>
+        </div>
+        <div class="comp-new">
+          <h3>✅ 现在</h3>
+          <ul>
+            <li>打开企微 → 找到优居虾 → 说一句话</li>
+            <li>"帮我查一下本月南宁的签单量"</li>
+            <li>"上个季度二手房和租赁各多少单"</li>
+            <li>"对比一下今年和去年同期的数据"</li>
+            <li>一套流程下来：<strong style="color: var(--success);">10~30秒</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="demo-box" style="margin-top: 12px;">
+        <div class="prompt"> 你：本月南宁战区签单量是多少？</div>
+        <div class="response">🦐 优居虾：2026年6月南宁战区签单数据如下——</div>
+        <div class="data">📊 二手房：XX单 | 租赁：XX单 | 新房：XX单 | 合计：XX单</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10: 能力2 智能表格管理 ==================== -->
+  <div class="slide" data-slide="10">
+    <div class="slide-header">
+      <div class="section-tag">📋 能力详解 · 02</div>
+      <h2><span class="hl">智能表格管理</span>：建表、读写、管理</h2>
+      <p>一句话就能创建和管理企业微信智能表格</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid c3" style="margin-bottom: 12px;">
+        <div class="card">
+          <div class="icon">🏗️</div>
+          <h3>创建表格</h3>
+          <p>"帮我建一个客户跟进表，包含姓名、电话、需求区域、预算、状态" → 自动创建子表和字段</p>
+        </div>
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>读写数据</h3>
+          <p>"帮我查一下上周新增的客户有哪些" → 自动读取表格数据并汇总</p>
+        </div>
+        <div class="card">
+          <div class="icon">👥</div>
+          <h3>成员管理</h3>
+          <p>"给这个表格添加王冬梅为管理员" → 自动添加协作者</p>
+        </div>
+      </div>
+      <div class="demo-box">
+        <div class="prompt"> 你：帮我创建一个智能表格，叫「XX门店客户跟进表」，字段包括：客户姓名、联系电话、需求区域、预算范围、跟进状态、备注</div>
+        <div class="response">🦐 优居虾：正在创建...</div>
+        <div class="data">✅ 已创建成功！表格名称：XX门店客户跟进表 | 子表：客户列表 | 字段：6个 | 管理员：已添加</div>
+      </div>
+      <div class="hl-box" style="margin-top: 10px;">
+        <strong>价值：</strong>不用打开企微文档 → 点创建 → 选智能表格 → 建子表 → 加字段 → 设权限 → 保存。一句话搞定全部流程。
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 11: 能力3 文案生成 ==================== -->
+  <div class="slide" data-slide="11">
+    <div class="slide-header">
+      <div class="section-tag">✍️ 能力详解 · 03</div>
+      <h2><span class="hl">文案生成</span>：不憋半天，10秒出3版</h2>
+      <p>房源描述、朋友圈文案、日报总结，一键生成</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid c2">
+        <div>
+          <div class="sub-title">🏠 房源推广文案</div>
+          <div class="demo-box">
+            <div class="prompt"> 写一段青秀区XX小区三居室的房源推广文案，适合发朋友圈，突出学区和地铁</div>
+            <div class="response">🦐 优居虾生成3版：</div>
+            <div class="data">📝 版本A：学区+地铁双buff，适合家庭客群<br>📝 版本B：生活便利+升值潜力，适合投资客<br> 版本C：温馨家庭+品质社区，走情感路线</div>
+          </div>
+        </div>
+        <div>
+          <div class="sub-title"> 日报/周报总结</div>
+          <div class="demo-box">
+            <div class="prompt">🧑 帮我写一份今日工作日报，今天带看了3组客户，签了1单二手房</div>
+            <div class="response">🦐 优居虾：</div>
+            <div class="data"> 今日工作总结<br>✅ 带看：3组（XX小区、XX花园、XX苑）<br>✅ 成交：1单二手房（XX小区三居室）<br>📌 明日计划：跟进XX客户、约XX看房</div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-row" style="margin-top: 12px;">
+        <div class="stat-item">
+          <div class="stat-num" style="color: var(--danger); text-decoration: line-through;">30min</div>
+          <div class="stat-label">以前写文案</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" style="color: var(--success);">10秒</div>
+          <div class="stat-label">现在生成3版</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" style="color: var(--teal-light);">↑300%</div>
+          <div class="stat-label">效率提升</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 12: 能力4 知识检索 ==================== -->
+  <div class="slide" data-slide="12">
+    <div class="slide-header">
+      <div class="section-tag">🔍 能力详解 · 04</div>
+      <h2><span class="hl">知识检索</span>：随时问，秒回答</h2>
+      <p>公司制度、交易流程、政策法规——不用翻文件、不用问老员工</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid c2">
+        <div>
+          <div class="sub-title">💼 业务场景</div>
+          <div class="demo-box">
+            <div class="prompt">🧑 二手房过户需要什么材料？</div>
+            <div class="data">🦐 优居虾：二手房过户所需材料清单：<br>1. 买卖双方身份证原件<br>2. 不动产权证（房产证）<br>3. 契税完税证明<br>4. 买卖合同<br>5. ...（完整清单）</div>
+          </div>
+        </div>
+        <div>
+          <div class="sub-title">🏢 公司内部</div>
+          <div class="demo-box">
+            <div class="prompt">🧑 我们公司的考勤制度是怎样的？迟到扣多少钱？</div>
+            <div class="data">🦐 优居虾：优居集团考勤制度要点：<br>• 上班时间：9:00-18:00<br>• 迟到30分钟内：扣XX元<br>• 迟到超过30分钟：按事假处理<br>• ...</div>
+          </div>
+        </div>
+      </div>
+      <div class="hl-box" style="margin-top: 10px;">
+        <strong>特别对新人友好：</strong>不用等老员工有空教你，有问题随时问优居虾，秒回准确答案。新人培训周期从1-2个月缩短到1-2周。
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 13: 能力5+6 自动化+文档 ==================== -->
+  <div class="slide" data-slide="13">
+    <div class="slide-header">
+      <div class="section-tag">⚡📄 能力详解 · 05+06</div>
+      <h2><span class="hl">自动化任务</span> + <span class="hl">文档处理</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid c2">
+        <div class="card" style="border-color: rgba(13,148,136,0.2); background: rgba(13,148,136,0.04);">
+          <div class="icon">⚡</div>
+          <h3 style="color: var(--teal-light);">自动化任务</h3>
+          <p style="margin-bottom: 10px;">设置一次，自动执行</p>
+          <div class="demo-box" style="background: rgba(0,0,0,0.3);">
+            <div class="prompt"> 帮我设置每天早上9点推送昨日业绩</div>
+            <div class="data">✅ 已设置！每天早上9:00自动推送昨日业绩数据到企微</div>
+          </div>
+          <div style="margin-top: 10px;">
+            <div class="sub-title">适用场景</div>
+            <ul style="font-size: 12px; color: var(--muted); line-height: 1.8; padding-left: 16px;">
+              <li>定时推送日报/周报</li>
+              <li>定时数据查询推送</li>
+              <li>定时提醒任务</li>
+              <li>定时生成报告</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="border-color: rgba(168,85,247,0.2); background: rgba(168,85,247,0.04);">
+          <div class="icon">📄</div>
+          <h3 style="color: var(--purple);">文档处理</h3>
+          <p style="margin-bottom: 10px;">读取、编辑、发布企微文档</p>
+          <div class="demo-box" style="background: rgba(0,0,0,0.3);">
+            <div class="prompt">🧑 读取XX文档并帮我改写第三段</div>
+            <div class="data">✅ 已读取文档内容，第三段已改写完成</div>
+          </div>
+          <div style="margin-top: 10px;">
+            <div class="sub-title">适用场景</div>
+            <ul style="font-size: 12px; color: var(--muted); line-height: 1.8; padding-left: 16px;">
+              <li>读取现有文档内容</li>
+              <li>编辑/改写文档段落</li>
+              <li>创建新文档</li>
+              <li>发布智能文档（智能主页）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 14: 店长场景1 晨会数据 ==================== -->
+  <div class="slide" data-slide="14">
+    <div class="slide-header">
+      <div class="section-tag"> 第四章 · 店长实战场景</div>
+      <h2>场景1：<span class="hl">晨会数据速查</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="scene-demo">
+        <div class="scene-header">
+          <div class="scene-icon">☀️</div>
+          <h3>早上9:00 · 晨会前5分钟</h3>
+          <span class="scene-role manager">👔 店长视角</span>
+        </div>
+        <div class="comparison">
+          <div class="comp-old">
+            <h3>❌ 以前</h3>
+            <ul>
+              <li>打开系统 → 登录 → 选部门 → 选时间 → 导出数据 → 汇总</li>
+              <li>群里问："昨天的数据谁统计一下"</li>
+              <li>等回复 → 整理 → 晨会才开始</li>
+              <li>耗时：15-30分钟</li>
+            </ul>
+          </div>
+          <div class="comp-new">
+            <h3>✅ 现在</h3>
+            <ul>
+              <li>打开企微 → 找优居虾</li>
+              <li>"昨天我们店的签单量和带看量是多少"</li>
+              <li>直接出数据，晨会直接用</li>
+              <li>耗时：<strong style="color: var(--success);">10秒</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="demo-box">
+          <div class="prompt">🧑 店长：昨天我们南宁青秀店的签单量和带看量是多少？</div>
+          <div class="data">🦐 优居虾：南宁青秀店昨日数据 📊<br>签单量：二手房3单 + 租赁5单 + 新房1单 = 9单<br>带看量：18组（二手房12组 + 租赁4组 + 新房2组）<br>环比上周同期：↑15%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 15: 店长场景2 自动日报 ==================== -->
+  <div class="slide" data-slide="15">
+    <div class="slide-header">
+      <div class="section-tag"> 第四章 · 店长实战场景</div>
+      <h2>场景2：<span class="hl">自动日报推送</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="scene-demo">
+        <div class="scene-header">
+          <div class="scene-icon"></div>
+          <h3>每天晚上22:10 · 定时推送</h3>
+          <span class="scene-role manager"> 店长视角</span>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <h4>设置定时任务</h4>
+            <p>"每天22:10推送今日业绩"</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <h4>自动执行</h4>
+            <p>到点自动查询数据</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <h4>生成日报</h4>
+            <p>自动汇总+排版</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">4</div>
+            <h4>推送企微</h4>
+            <p>推送到店长企微</p>
+          </div>
+        </div>
+        <div class="demo-box" style="margin-top: 12px;">
+          <div class="prompt">🧑 店长：帮我设置每天早上9点推送昨日业绩，推送到我的企业微信</div>
+          <div class="data">✅ 已设置！每天早上9:00自动推送昨日业绩数据。你也可以随时手动查询："今天的数据怎么样？"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 16: 店长场景3 业绩追踪 ==================== -->
+  <div class="slide" data-slide="16">
+    <div class="slide-header">
+      <div class="section-tag">👔 第四章 · 店长实战场景</div>
+      <h2>场景3：<span class="hl">门店业绩追踪</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="scene-demo">
+        <div class="scene-header">
+          <div class="scene-icon">📈</div>
+          <h3>随时查询 · 多维度数据</h3>
+          <span class="scene-role manager">👔 店长视角</span>
+        </div>
+        <div class="cards-grid c3">
+          <div class="card">
+            <div class="icon">📅</div>
+            <h3>按时间维度</h3>
+            <div class="demo-box" style="font-size: 11px; background: rgba(0,0,0,0.2);">
+              <div class="prompt">"本月签单量"</div>
+              <div class="prompt">"本季度各月对比"</div>
+              <div class="prompt">"同比去年同期"</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="icon">🏢</div>
+            <h3>按业务维度</h3>
+            <div class="demo-box" style="font-size: 11px; background: rgba(0,0,0,0.2);">
+              <div class="prompt">"二手房vs租赁"</div>
+              <div class="prompt">"各门店排名"</div>
+              <div class="prompt">"各经纪人业绩"</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="icon">📊</div>
+            <h3>按分析维度</h3>
+            <div class="demo-box" style="font-size: 11px; background: rgba(0,0,0,0.2);">
+              <div class="prompt">"转化率分析"</div>
+              <div class="prompt">"带看成交比"</div>
+              <div class="prompt">"线上成交占比"</div>
+            </div>
+          </div>
+        </div>
+        <div class="hl-box" style="margin-top: 10px;">
+          <strong>核心价值：</strong>店长不需要再等运营/财务出报表，随时问随时有，管理决策从"凭感觉"变成"看数据"。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 17: 店长场景4 新人培训 ==================== -->
+  <div class="slide" data-slide="17">
+    <div class="slide-header">
+      <div class="section-tag">👔 第四章 · 店长实战场景</div>
+      <h2>场景4：<span class="hl">新人培训知识库</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="scene-demo">
+        <div class="scene-header">
+          <div class="scene-icon">🎓</div>
+          <h3>新人入职第一天</h3>
+          <span class="scene-role manager">👔 店长视角</span>
+        </div>
+        <div class="comparison">
+          <div class="comp-old">
+            <h3> 以前</h3>
+            <ul>
+              <li>老员工一对一教，占用老员工时间</li>
+              <li>新人问问题，老员工不一定有空答</li>
+              <li>培训资料散落在各处，找不着</li>
+              <li>新人上手周期：1-2个月</li>
+            </ul>
+          </div>
+          <div class="comp-new">
+            <h3>✅ 现在</h3>
+            <ul>
+              <li>新人直接问优居虾，7×24在线答疑</li>
+              <li>制度、流程、话术随时可查</li>
+              <li>老员工解放出来，专注带看和谈单</li>
+              <li>新人上手周期：<strong style="color: var(--success);">1-2周</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="demo-box">
+          <div class="prompt">🧑 新人：二手房交易流程是什么？第一步做什么？</div>
+          <div class="data">🦐 优居虾：二手房交易全流程（共7步）：<br>1️⃣ 需求匹配 → 2️⃣ 带看 → 3️⃣ 议价签约 → 4️⃣ 资质审核 → 5️⃣ 贷款审批 → 6️⃣ 过户 → 7️⃣ 交房<br>详细每一步的操作要点和注意事项...（完整内容）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 18: 经纪人场景1 数据随时查 ==================== -->
+  <div class="slide" data-slide="18">
+    <div class="slide-header">
+      <div class="section-tag">🏃 第五章 · 经纪人实战场景</div>
+      <h2>场景1：<span class="hl">数据随时查</span>（不跑断腿）</h2>
+    </div>
+    <div class="slide-content">
+      <div class="scene-demo">
+        <div class="scene-header">
+          <div class="scene-icon"></div>
+          <h3>外勤路上 / 客户面前</h3>
+          <span class="scene-role agent"> 经纪人视角</span>
+        </div>
+        <div class="cards-grid c2">
+          <div>
+            <div class="sub-title">📱 场景：带看路上查数据</div>
+            <div class="demo-box">
+              <div class="prompt">🧑 这个小区上个月成交了多少套？均价多少？</div>
+              <div class="data">🦐 XX小区上月数据：<br>成交：12套 | 均价：15,800元/㎡<br>环比：↑8% | 成交周期：平均23天</div>
+            </div>
+          </div>
+          <div>
+            <div class="sub-title">📱 场景：谈单时查竞品</div>
+            <div class="demo-box">
+              <div class="prompt">🧑 周边3公里内有哪些同价位小区？</div>
+              <div class="data"> 3公里内同价位（80-100万）小区：<br>1. XX花园 · 均价15,200 · 近地铁<br>2. XX苑 · 均价14,800 · 学区<br>3. XX湾 · 均价16,100 · 江景</div>
+            </div>
+          </div>
+        </div>
+        <div class="hl-box" style="margin-top: 10px;">
+          <strong>核心价值：</strong>不用回公司查系统，手机上一个企微对话搞定。客户问什么，你随时答什么——专业感拉满。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 19: 经纪人场景2 房源文案 ==================== -->
+  <div class="slide" data-slide="19">
+    <div class="slide-header">
+      <div class="section-tag">🏃 第五章 · 经纪人实战场景</div>
+      <h2>场景2：<span class="hl">房源文案秒生成</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="scene-demo">
+        <div class="scene-header">
+          <div class="scene-icon">✍️</div>
+          <h3>拿到新房源，快速出推广文案</h3>
+          <span class="scene-role agent"> 经纪人视角</span>
+        </div>
+        <div class="demo-box">
+          <div class="prompt">🧑 帮我写一套青秀区XX小区120㎡三居室的房源推广文案，要发朋友圈和58同城，突出学区、地铁、拎包入住</div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+          <div class="card" style="flex: 1;">
+            <div class="icon">📱</div>
+            <h3>朋友圈版</h3>
+            <p style="font-size: 12px;">短文案，emoji丰富，适合社交传播</p>
+          </div>
+          <div class="card" style="flex: 1;">
+            <div class="icon">🌐</div>
+            <h3>58同城版</h3>
+            <p style="font-size: 12px;">详细参数，专业描述，适合平台发布</p>
+          </div>
+          <div class="card" style="flex: 1;">
+            <div class="icon">📝</div>
+            <h3>私聊版</h3>
+            <p style="font-size: 12px;">一对一沟通话术，适合直接发给意向客户</p>
+          </div>
+        </div>
+        <div class="stat-row" style="margin-top: 12px;">
+          <div class="stat-item">
+            <div class="stat-num" style="color: var(--danger); text-decoration: line-through; font-size: 24px;">30min</div>
+            <div class="stat-label">以前憋半天</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" style="color: var(--success); font-size: 24px;">10秒</div>
+            <div class="stat-label">现在秒生成</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" style="color: var(--teal-light); font-size: 24px;">3版</div>
+            <div class="stat-label">一次性出3个版本</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 20: 经纪人场景3 成交喜报 ==================== -->
+  <div class="slide" data-slide="20">
+    <div class="slide-header">
+      <div class="section-tag">🏃 第五章 · 经纪人实战场景</div>
+      <h2>场景3：<span class="hl">成交喜报自动生成</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="scene-demo">
+        <div class="scene-header">
+          <div class="scene-icon">🎉</div>
+          <h3>签单了！快速生成喜报发群里</h3>
+          <span class="scene-role agent">🏃 经纪人视角</span>
+        </div>
+        <div class="demo-box">
+          <div class="prompt">🧑 帮我生成一个成交喜报：今天签了青秀区XX小区三居室，客户是张先生，成交价128万</div>
+        </div>
+        <div class="cards-grid c2" style="margin-top: 10px;">
+          <div class="card">
+            <div class="icon">🎨</div>
+            <h3>喜报海报</h3>
+            <p>自动生成精美海报图片，可直接发到工作群</p>
+          </div>
+          <div class="card">
+            <div class="icon">💬</div>
+            <h3>文字喜报</h3>
+            <p>自动生成文字版喜报，适合群内文字播报</p>
+          </div>
+        </div>
+        <div class="hl-box" style="margin-top: 10px;">
+          <strong>以前：</strong>打开PS/设计工具 → 找模板 → 改文字 → 导出 → 发群 · 耗时15分钟<br>
+          <strong>现在：</strong>说一句话 → 自动生成 · 耗时<strong style="color: var(--success);">10秒</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 21: 经纪人场景4 朋友圈文案 ==================== -->
+  <div class="slide" data-slide="21">
+    <div class="slide-header">
+      <div class="section-tag">🏃 第五章 · 经纪人实战场景</div>
+      <h2>场景4：<span class="hl">朋友圈文案不憋半天</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="scene-demo">
+        <div class="scene-header">
+          <div class="scene-icon">📱</div>
+          <h3>每天发朋友圈，不再词穷</h3>
+          <span class="scene-role agent"> 经纪人视角</span>
+        </div>
+        <div class="cards-grid c3">
+          <div class="card">
+            <div class="icon">🏠</div>
+            <h3>房源推荐</h3>
+            <div class="demo-box" style="font-size: 11px; background: rgba(0,0,0,0.2);">
+              <div class="prompt">"写一条学区房推荐的朋友圈"</div>
+              <div class="data"> 生成：带emoji + 核心卖点 + 行动号召</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="icon"></div>
+            <h3>市场动态</h3>
+            <div class="demo-box" style="font-size: 11px; background: rgba(0,0,0,0.2);">
+              <div class="prompt">"写一条南宁楼市回暖的朋友圈"</div>
+              <div class="data">🦐 生成：数据支撑 + 专业观点 + 个人IP</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="icon"></div>
+            <h3>个人IP</h3>
+            <div class="demo-box" style="font-size: 11px; background: rgba(0,0,0,0.2);">
+              <div class="prompt">"写一条展示专业度的朋友圈"</div>
+              <div class="data">🦐 生成：案例分享 + 专业分析 + 服务承诺</div>
+            </div>
+          </div>
+        </div>
+        <div class="golden-quote" style="max-width: 700px; margin-top: 10px;">
+          <p>"不用每天对着手机憋文案，优居虾帮你写。你只需要负责发。"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 22: 对比表 ==================== -->
+  <div class="slide" data-slide="22">
+    <div class="slide-header">
+      <div class="section-tag"> 第六章 · 用数字说话</div>
+      <h2>传统模式 <span class="hl">vs</span> AI辅助</h2>
+    </div>
+    <div class="slide-content">
+      <table class="data-table">
+        <tr><th>场景</th><th>传统模式</th><th>AI辅助模式</th><th>提升</th></tr>
+        <tr><td>查数据</td><td>找人要、等半天</td><td style="color: var(--success);">问一句秒出</td><td style="color: var(--success);">↓95%时间</td></tr>
+        <tr><td>写房源文案</td><td>憋30分钟</td><td style="color: var(--success);">10秒出3版</td><td style="color: var(--success);">↓99%时间</td></tr>
+        <tr><td>新人培训</td><td>老带新1-2个月</td><td style="color: var(--success);">AI答疑1-2周上手</td><td style="color: var(--success);">↓75%周期</td></tr>
+        <tr><td>建智能表格</td><td>手动建15分钟</td><td style="color: var(--success);">一句话创建</td><td style="color: var(--success);">↓95%时间</td></tr>
+        <tr><td>日报制作</td><td>手工汇总1-2小时</td><td style="color: var(--success);">AI自动生成</td><td style="color: var(--success);">↓95%时间</td></tr>
+        <tr><td>成交喜报</td><td>设计15分钟</td><td style="color: var(--success);">一句话生成</td><td style="color: var(--success);">↓98%时间</td></tr>
+        <tr><td>知识查询</td><td>翻文件/问人</td><td style="color: var(--success);">秒回</td><td style="color: var(--success);">↓99%时间</td></tr>
+      </table>
+      <div class="hl-box" style="margin-top: 12px;">
+        <strong>总结：</strong>AI不是替代人，而是把人从<strong>重复性、低价值的琐事</strong>中解放出来，让你把时间花在<strong>真正产出价值</strong>的事情上——跑客户、谈单子、做服务。
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 23: 真实案例 ==================== -->
+  <div class="slide" data-slide="23">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第六章 · 用数字说话</div>
+      <h2>真实<span class="hl">案例</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid c2">
+        <div class="case-card">
+          <div class="tag green">📊 数据查询</div>
+          <h4>店长日报时间缩短</h4>
+          <p>某门店店长用AI查数据，日报制作从每天1-2小时变成3分钟自动生成</p>
+          <div class="result">↓ 95% 时间</div>
+        </div>
+        <div class="case-card">
+          <div class="tag blue">✍️ 文案生成</div>
+          <h4>经纪人文案效率提升</h4>
+          <p>经纪人用AI生成房源文案，从每天憋30分钟变成10秒出3版</p>
+          <div class="result">↓ 99% 时间</div>
+        </div>
+        <div class="case-card">
+          <div class="tag purple">🎓 知识检索</div>
+          <h4>新人上手加速</h4>
+          <p>新人用AI随时答疑，独立接客时间从30天缩短到7天</p>
+          <div class="result">↓ 77% 周期</div>
+        </div>
+        <div class="case-card">
+          <div class="tag orange"> 表格管理</div>
+          <h4>智能表格快速创建</h4>
+          <p>店长用AI一句话创建客户跟进表，从15分钟变成10秒</p>
+          <div class="result">↓ 99% 时间</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 24: 能力诚实清单 ==================== -->
+  <div class="slide" data-slide="24">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第七章 · 诚实清单</div>
+      <h2>能做的 · 不能做的 · <span class="hl">规划中</span></h2>
+      <p>实事求是，不画大饼</p>
+    </div>
+    <div class="slide-content">
+      <div class="honest-grid">
+        <div class="honest-section can-do">
+          <h3>✅ 已经能做的</h3>
+          <ul>
+            <li>📊 数据查询：问一句出报表</li>
+            <li>📋 智能表格管理：建表/读写/管理</li>
+            <li>✍️ 文案生成：房源/朋友圈/日报</li>
+            <li> 知识检索：制度/流程/培训</li>
+            <li> 自动化任务：定时推送/日报</li>
+            <li>📄 文档处理：读取/编辑/发布</li>
+          </ul>
+        </div>
+        <div class="honest-section cannot-do">
+          <h3>❌ 目前做不了的</h3>
+          <ul>
+            <li> 房源精准匹配（需要对接房源系统）</li>
+            <li> 客户跟进自动提醒（需要CRM对接）</li>
+            <li>🔄 完整闭环工作流（各系统未打通）</li>
+            <li>📹 视频/图片智能识别</li>
+          </ul>
+        </div>
+        <div class="honest-section wip">
+          <h3> 规划中的</h3>
+          <ul>
+            <li>🏠 房源智能推荐（正在对接房源数据）</li>
+            <li>📞 客户跟进提醒（正在对接CRM系统）</li>
+            <li>📊 更多数据维度（正在扩展数据源）</li>
+            <li>🤖 更多自动化场景（持续迭代中）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="golden-quote" style="max-width: 700px; margin-top: 12px;">
+        <p>"不吹牛，不画饼。能做什么就说什么，不能做什么也直接说。"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 25: 如何开始 ==================== -->
+  <div class="slide" data-slide="25">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第八章 · 落地</div>
+      <h2>如何<span class="hl">开始</span>用优居虾？</h2>
+      <p>3步上手，零门槛</p>
+    </div>
+    <div class="slide-content" style="align-items: center;">
+      <div class="steps-row" style="max-width: 900px;">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <h4>打开企业微信</h4>
+          <p>就是你每天都在用的那个企微<br>不需要下载任何东西</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <h4>找到优居虾</h4>
+          <p>在企微应用列表或聊天中找到「优居虾」<br>就像找一个同事一样</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <h4>直接对话</h4>
+          <p>说人话，用自然语言<br>"帮我查一下..." "帮我写一个..."</p>
+        </div>
+      </div>
+      <div class="hl-box" style="max-width: 900px; margin-top: 16px;">
+        <strong>使用建议：</strong>从你最痛的场景开始试——<br>
+        觉得查数据麻烦？→ 先试数据查询<br>
+        觉得写文案头疼？→ 先试文案生成<br>
+        觉得新人培训累？→ 先试知识检索<br>
+        一个一个场景试，用顺手了再加。
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 26: 工作坊预热 ==================== -->
+  <div class="slide" data-slide="26">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第八章 · 17:01 工作坊预热</div>
+      <h2>待会你可以试的<span class="hl">场景</span></h2>
+      <p>选一个你自己的真实场景，在现场试一下</p>
+    </div>
+    <div class="slide-content" style="align-items: center;">
+      <div class="workshop-list">
+        <div class="workshop-item">
+          <div class="ws-num">1</div>
+          <div>
+            <h4>📊 数据查询</h4>
+            <p>"帮我查一下南宁战区上个月的签单数据"</p>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <div class="ws-num">2</div>
+          <div>
+            <h4>✍️ 文案生成</h4>
+            <p>"帮我写一套XX小区的房源推广文案，发朋友圈用的"</p>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <div class="ws-num">3</div>
+          <div>
+            <h4> 知识检索</h4>
+            <p>"二手房交易流程是什么？需要哪些材料？"</p>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <div class="ws-num">4</div>
+          <div>
+            <h4>📋 智能表格</h4>
+            <p>"帮我建一个客户跟进表，包含姓名、电话、需求、状态"</p>
+          </div>
+        </div>
+      </div>
+      <div class="golden-quote" style="max-width: 600px; margin-top: 12px;">
+        <p>💡 提示：带上你自己的真实场景来试！越真实越有感觉。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 27: Q&A ==================== -->
+  <div class="slide" data-slide="27">
+    <div class="slide-header">
+      <div class="section-tag">🦐 第八章 · 互动体验</div>
+      <h2>Q<span class="hl">&</span>A + 现场体验</h2>
+    </div>
+    <div class="slide-content" style="align-items: center; text-align: center;">
+      <div style="font-size: 64px; margin-bottom: 16px;">💬</div>
+      <h3 style="font-size: 26px; font-weight: 700; margin-bottom: 12px;">现在，轮到你提问了</h3>
+      <div class="cards-grid c3" style="max-width: 800px;">
+        <div class="card">
+          <div class="icon">❓</div>
+          <h3>开放提问</h3>
+          <p>关于AI、关于优居虾、关于房产中介的任何问题</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>现场演示</h3>
+          <p>当场出题，优居虾实时回答——看它能不能接住</p>
+        </div>
+        <div class="card">
+          <div class="icon">📱</div>
+          <h3>打开企微体验</h3>
+          <p>现在就打开企业微信，和优居虾对话试试</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 28: 致谢 ==================== -->
+  <div class="slide final-slide" data-slide="28">
+    <div style="font-size: 56px; margin-bottom: 20px;"></div>
+    <h2>感谢聆听</h2>
+    <div class="tagline">AI时代不是未来，是现在。</div>
+    <div class="quote">"今天不用，明天就被用了AI的人超越。"</div>
+    <div style="margin-top: 24px; font-size: 13px; color: var(--gray); line-height: 2;">
+      接下来：美丽 · 人才管理AI<br>
+      17:01 工作坊实操 · 17:51 第一天小结 + 合影
+    </div>
+    <div style="margin-top: 16px;">
+      <span style="font-size: 14px; color: var(--teal-light);">主讲 · 天问（冉启荣）</span><br>
+      <span style="font-size: 12px; color: var(--gray);">优居虾（UClaw） · 2026年6月29日</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav-bar">
+  <button class="nav-btn" id="prevBtn" onclick="prevSlide()">←</button>
+  <span class="slide-counter" id="slideCounter">1 / 28</span>
+  <button class="nav-btn" id="nextBtn" onclick="nextSlide()">→</button>
+</div>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 28;
+
+  function goToSlide(n) {
+    if (n < 1 || n > totalSlides || n === currentSlide) return;
+    const container = document.getElementById('slideContainer');
+    const slides = container.querySelectorAll('.slide');
+    const prev = slides[currentSlide - 1];
+    const next = slides[n - 1];
+
+    prev.classList.remove('active');
+    prev.classList.add('exit-left');
+    next.classList.add('active');
+
+    setTimeout(() => prev.classList.remove('exit-left'), 500);
+
+    currentSlide = n;
+    updateUI();
+  }
+
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+
+  function updateUI() {
+    document.getElementById('slideCounter').textContent = currentSlide + ' / ' + totalSlides;
+    document.getElementById('prevBtn').disabled = currentSlide === 1;
+    document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+    document.getElementById('progressBar').style.width = (currentSlide / totalSlides * 100) + '%';
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  });
+
+  var startX = 0;
+  document.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; });
+  document.addEventListener('touchend', function(e) {
+    var diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+  });
+
+  updateUI();
+</script>
+
+</body>
+</html>

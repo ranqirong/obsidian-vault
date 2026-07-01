@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GERD 周报 | 2026.06.02 - 2026.06.15</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #e8e8e8;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 50px 40px;
+    background: linear-gradient(135deg, rgba(102,126,234,0.3), rgba(118,75,162,0.3));
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 40%, rgba(102,126,234,0.15), transparent 60%);
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+  .header h1 {
+    font-size: 36px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #667eea, #a78bfa, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    letter-spacing: 2px;
+  }
+  .header .subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 8px;
+    position: relative;
+  }
+  .header .tag {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 20px;
+    background: rgba(102,126,234,0.2);
+    border: 1px solid rgba(102,126,234,0.3);
+    border-radius: 20px;
+    font-size: 13px;
+    color: #a78bfa;
+    position: relative;
+  }
+
+  /* KPI Cards */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .kpi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(102,126,234,0.2);
+  }
+  .kpi-card .number {
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #667eea, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .kpi-card .label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  /* Section */
+  .section {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  /* Comparison Table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .compare-table th {
+    padding: 12px 16px;
+    text-align: center;
+    background: rgba(102,126,234,0.15);
+    border-bottom: 2px solid rgba(102,126,234,0.3);
+    color: #a78bfa;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .compare-table th:first-child { text-align: left; border-radius: 10px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 10px 0 0; }
+  .compare-table td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .compare-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: #e0e0e0;
+  }
+  .compare-table tr:hover td {
+    background: rgba(102,126,234,0.05);
+  }
+  .trend-up { color: #4ade80; font-weight: 700; }
+  .trend-down { color: #f87171; font-weight: 700; }
+  .trend-flat { color: #94a3b8; }
+
+  /* Bar Chart */
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bar-label {
+    width: 70px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 14px;
+    transition: width 1s ease;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .bar-w1 { background: linear-gradient(90deg, #667eea, #764ba2); }
+  .bar-w2 { background: linear-gradient(90deg, #f093fb, #f5576c); }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 16px;
+    font-size: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* Person Cards */
+  .person-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .person-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .person-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(102,126,234,0.15);
+  }
+  .person-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .person-name {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .person-role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+  .person-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .stat-badge {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .badge-blue { background: rgba(102,126,234,0.15); color: #818cf8; }
+  .badge-green { background: rgba(74,222,128,0.15); color: #4ade80; }
+  .badge-purple { background: rgba(167,139,250,0.15); color: #a78bfa; }
+  .badge-orange { background: rgba(251,146,60,0.15); color: #fb923c; }
+
+  .achievement-list {
+    list-style: none;
+    padding: 0;
+  }
+  .achievement-list li {
+    padding: 8px 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.5;
+    position: relative;
+    padding-left: 16px;
+  }
+  .achievement-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #667eea;
+  }
+
+  /* Summary Box */
+  .summary-box {
+    background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+    border: 1px solid rgba(102,126,234,0.2);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .summary-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #a78bfa;
+    margin-bottom: 12px;
+  }
+  .summary-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+  }
+  .summary-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .summary-box ul li {
+    padding: 6px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.75);
+    padding-left: 20px;
+    position: relative;
+  }
+  .summary-box ul li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: #667eea;
+  }
+
+  /* Category Pie */
+  .category-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .cat-item {
+    text-align: center;
+    padding: 16px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .cat-item .cat-num {
+    font-size: 28px;
+    font-weight: 900;
+  }
+  .cat-item .cat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .header h1 { font-size: 24px; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .person-grid { grid-template-columns: 1fr; }
+    .section { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>📊 GERD 双周分析报告</h1>
+    <div class="subtitle">2026年6月2日 — 2026年6月15日 · 集团效率改革部</div>
+    <div class="tag">数据来源：GERD智能日报1.0 · 共68条记录</div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="number">68</div>
+      <div class="label">总日报记录</div>
+    </div>
+    <div class="kpi-card">
+      <div class="number">7</div>
+      <div class="label">汇报人数</div>
+    </div>
+    <div class="kpi-card">
+      <div class="number">35</div>
+      <div class="label">第一周 (6/2-6/8)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="number">33</div>
+      <div class="label">第二周 (6/9-6/15)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="number">97%</div>
+      <div class="label">全勤率</div>
+    </div>
+  </div>
+
+  <!-- 一周对比 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(102,126,234,0.2);">📈</div>
+      两周核心指标对比
+    </div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>指标</th>
+          <th>第一周 (6/2-6/8)</th>
+          <th>第二周 (6/9-6/15)</th>
+          <th>环比</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>日报记录总数</td>
+          <td>35</td>
+          <td>33</td>
+          <td><span class="trend-down">-5.7%</span></td>
+        </tr>
+        <tr>
+          <td>人均提交天数</td>
+          <td>5.0</td>
+          <td>4.6</td>
+          <td><span class="trend-down">-8%</span></td>
+        </tr>
+        <tr>
+          <td>全勤人数</td>
+          <td>7人</td>
+          <td>5人</td>
+          <td><span class="trend-down">-2人</span></td>
+        </tr>
+        <tr>
+          <td>数据自动化相关</td>
+          <td>23条</td>
+          <td>24条</td>
+          <td><span class="trend-up">+4.3%</span></td>
+        </tr>
+        <tr>
+          <td>AI/智能化相关</td>
+          <td>16条</td>
+          <td>13条</td>
+          <td><span class="trend-down">-18.8%</span></td>
+        </tr>
+        <tr>
+          <td>行政人事相关</td>
+          <td>13条</td>
+          <td>10条</td>
+          <td><span class="trend-down">-23.1%</span></td>
+        </tr>
+        <tr>
+          <td>会议/沟通相关</td>
+          <td>10条</td>
+          <td>4条</td>
+          <td><span class="trend-down">-60%</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:16px; padding:14px 18px; background:rgba(74,222,128,0.08); border-radius:12px; border:1px solid rgba(74,222,128,0.15);">
+      <span style="color:#4ade80; font-weight:600; font-size:13px;">💡 关键发现</span>
+      <p style="font-size:13px; color:rgba(255,255,255,0.65); margin-top:6px; line-height:1.6;">
+        第二周数据自动化工作持续增长（+4.3%），但会议沟通大幅下降（-60%），说明团队正从"开会讨论"转向"实际落地执行"。AI相关产出略有下降，主要是第一周集中了大量AI工具探索（UClaw、OpenClaw、智能签约Demo等），第二周更偏向具体业务交付。
+      </p>
+    </div>
+  </div>
+
+  <!-- 人均产出对比 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(240,147,251,0.2);">👥</div>
+      人均提交天数对比
+    </div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">冉启荣</div>
+        <div class="bar-track"><div class="bar-fill bar-w1" style="width:100%;">5天</div></div>
+        <div class="bar-track"><div class="bar-fill bar-w2" style="width:100%;">5天</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">王冬梅</div>
+        <div class="bar-track"><div class="bar-fill bar-w1" style="width:100%;">5天</div></div>
+        <div class="bar-track"><div class="bar-fill bar-w2" style="width:100%;">5天</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">于羽燕</div>
+        <div class="bar-track"><div class="bar-fill bar-w1" style="width:100%;">5天</div></div>
+        <div class="bar-track"><div class="bar-fill bar-w2" style="width:80%;">4天</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">郝立波</div>
+        <div class="bar-track"><div class="bar-fill bar-w1" style="width:100%;">5天</div></div>
+        <div class="bar-track"><div class="bar-fill bar-w2" style="width:100%;">5天</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">邓  蓉</div>
+        <div class="bar-track"><div class="bar-fill bar-w1" style="width:100%;">5天</div></div>
+        <div class="bar-track"><div class="bar-fill bar-w2" style="width:80%;">4天</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">罗  婧</div>
+        <div class="bar-track"><div class="bar-fill bar-w1" style="width:100%;">5天</div></div>
+        <div class="bar-track"><div class="bar-fill bar-w2" style="width:100%;">5天</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">莫长君</div>
+        <div class="bar-track"><div class="bar-fill bar-w1" style="width:100%;">5天</div></div>
+        <div class="bar-track"><div class="bar-fill bar-w2" style="width:80%;">4天</div></div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:linear-gradient(90deg,#667eea,#764ba2);"></div> 第一周</div>
+      <div class="legend-item"><div class="legend-dot" style="background:linear-gradient(90deg,#f093fb,#f5576c);"></div> 第二周</div>
+    </div>
+  </div>
+
+  <!-- 个人周报详情 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(74,222,128,0.2);">🏆</div>
+      个人周报详情
+    </div>
+    <div class="person-grid">
+
+      <!-- 冉启荣 -->
+      <div class="person-card">
+        <div class="person-header">
+          <div class="avatar" style="background:linear-gradient(135deg,#667eea,#764ba2);">冉</div>
+          <div>
+            <div class="person-name">冉启荣</div>
+            <div class="person-role">业务策略中心总经理</div>
+          </div>
+        </div>
+        <div class="person-stats">
+          <span class="stat-badge badge-blue">10/10天全勤</span>
+          <span class="stat-badge badge-green">数据自动化 ×10</span>
+          <span class="stat-badge badge-purple">AI ×7</span>
+        </div>
+        <ul class="achievement-list">
+          <li>搭建 GERD 智能日报1.0 城市总-数据版，配置自动化推送</li>
+          <li>完善数据导出规则，规范 MCP/UClaw 导出行为</li>
+          <li>输出智能签约 Demo 2.2版，交易工作流创建中</li>
+          <li>测试视频去水印功能，封装 Skill 已跑通</li>
+          <li>辅助新媒体搭建六战区数据看板</li>
+          <li>指导重庆战区数据看板搭建</li>
+          <li>协调开通四/五战区数据库权限</li>
+          <li>联合腾讯云解决 WorkBuddy 企业版问题</li>
+          <li>支持佛山线上数据导出，生成 HTML 汇报用于店长宣讲</li>
+        </ul>
+      </div>
+
+      <!-- 王冬梅 -->
+      <div class="person-card">
+        <div class="person-header">
+          <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c);">王</div>
+          <div>
+            <div class="person-name">王冬梅</div>
+            <div class="person-role">PMO专员 / 数据自动化核心</div>
+          </div>
+        </div>
+        <div class="person-stats">
+          <span class="stat-badge badge-blue">10/10天全勤</span>
+          <span class="stat-badge badge-green">数据自动化 ×15</span>
+          <span class="stat-badge badge-orange">交付最密集</span>
+        </div>
+        <ul class="achievement-list">
+          <li>完成24城业务数据总看板，增加优卖、招商、流量等模块</li>
+          <li>二手房/租房/新房成交明细迁移至 UClaw，完成数据库迁移</li>
+          <li>二战区业务数据仪表盘搭建完成并投入使用</li>
+          <li>南宁C端房源分享/商机响应数据自动化落地</li>
+          <li>平台潜客、公共商机解锁数据自动化仪表盘</li>
+          <li>封装3个数据导出 Skills（南宁业务/经纪人/24城）</li>
+          <li>完成财务4-5月申报数据采集与处理</li>
+          <li>24城概览增加新房、租房数据及环比同比对比</li>
+          <li>北京MLS数据播报自动化设置</li>
+          <li>完成南宁门店及破零率自动化</li>
+        </ul>
+      </div>
+
+      <!-- 于羽燕 -->
+      <div class="person-card">
+        <div class="person-header">
+          <div class="avatar" style="background:linear-gradient(135deg,#4ade80,#22d3ee);">于</div>
+          <div>
+            <div class="person-name">于羽燕</div>
+            <div class="person-role">财务中心 / 薪酬工具负责人</div>
+          </div>
+        </div>
+        <div class="person-stats">
+          <span class="stat-badge badge-blue">9/10天</span>
+          <span class="stat-badge badge-green">数据自动化 ×9</span>
+          <span class="stat-badge badge-purple">薪酬AI ×8</span>
+        </div>
+        <ul class="achievement-list">
+          <li>AI薪酬核算工具新增新媒体提成规则，测试通过</li>
+          <li>新增智能表格 Agent.Y，专用于财务日常工作</li>
+          <li>智能表格接入U+系统数据（开发商回款/佣金结算）</li>
+          <li>指导财务部配置「财务数据」企业微信应用号</li>
+          <li>UClaw开发提成汇总、底薪+提成合并计税模块</li>
+          <li>修复 UClaw 薪酬工具 SQLite 数据库列名不一致</li>
+          <li>U+与金蝶打通 API 接口沟通对接</li>
+          <li>通用薪酬工具新增12个小项目提成模块</li>
+          <li>AI薪酬工具员工查询页全面升级、人力分析页8区块</li>
+          <li>空白游学分享方案定稿（财务凭证+薪酬AI实战）</li>
+        </ul>
+      </div>
+
+      <!-- 郝立波 -->
+      <div class="person-card">
+        <div class="person-header">
+          <div class="avatar" style="background:linear-gradient(135deg,#fb923c,#f59e0b);">郝</div>
+          <div>
+            <div class="person-name">郝立波</div>
+            <div class="person-role">人力行政中心</div>
+          </div>
+        </div>
+        <div class="person-stats">
+          <span class="stat-badge badge-blue">10/10天全勤</span>
+          <span class="stat-badge badge-green">行政人事 ×10</span>
+          <span class="stat-badge badge-purple">AI ×4</span>
+        </div>
+        <ul class="achievement-list">
+          <li>全集团岗位说明书及SOP收集表模版制作与下发</li>
+          <li>完成四战区城市岗位标准梳理（组织架构/薪酬/职责/SOP）</li>
+          <li>优居集团城市公司分类与标准架构方案V2</li>
+          <li>人事档案管理切换为智能表，创建在职员工档案清单</li>
+          <li>AI档案检查系统搭建方案形成（三套可选方案）</li>
+          <li>北京员工档案整改、薪酬确认函拒签处理</li>
+          <li>域力焕新3.0方案测算与修订</li>
+          <li>智能助手"优小资"定版（名称/简介/形象）</li>
+          <li>AI游学分享大纲提交《AI智胜：重塑人才管理》</li>
+          <li>6月12日上线功能预告：自动创建分公司+自动配置店长权限</li>
+        </ul>
+      </div>
+
+      <!-- 邓蓉 -->
+      <div class="person-card">
+        <div class="person-header">
+          <div class="avatar" style="background:linear-gradient(135deg,#c084fc,#a855f7);">邓</div>
+          <div>
+            <div class="person-name">邓蓉</div>
+            <div class="person-role">行政中心 / 管理协调</div>
+          </div>
+        </div>
+        <div class="person-stats">
+          <span class="stat-badge badge-blue">9/10天</span>
+          <span class="stat-badge badge-green">AI提效 ×5</span>
+          <span class="stat-badge badge-orange">管理协调 ×6</span>
+        </div>
+        <ul class="achievement-list">
+          <li>推进6月经营分析会议筹备，会议模式调整优化</li>
+          <li>确认AI评估模型框架，模拟打分测试</li>
+          <li>参与管理变革会议，明确"月底完成数据链自动化"目标</li>
+          <li>推动日报规则统一：数据一次填报、多方复用</li>
+          <li>指导智能表功能验证，统计核对时间从2-3天缩短至1.5天</li>
+          <li>组织6月17日核心岗位全流程自动化培训</li>
+          <li>流程文档更新（合同管理及上下架流程3.0）</li>
+          <li>印章及物料管理、员工违规处罚处理</li>
+          <li>内部投诉事件处理指导</li>
+        </ul>
+      </div>
+
+      <!-- 罗婧 -->
+      <div class="person-card">
+        <div class="person-header">
+          <div class="avatar" style="background:linear-gradient(135deg,#34d399,#059669);">罗</div>
+          <div>
+            <div class="person-name">罗婧</div>
+            <div class="person-role">董事长助理 / 日报体系</div>
+          </div>
+        </div>
+        <div class="person-stats">
+          <span class="stat-badge badge-blue">10/10天全勤</span>
+          <span class="stat-badge badge-purple">日报体系 ×5</span>
+          <span class="stat-badge badge-orange">腾讯云 ×3</span>
+        </div>
+        <ul class="achievement-list">
+          <li>优化城市总日报看板：按时提交明细/TOP5排行榜/累计提交</li>
+          <li>实现周报自动生成</li>
+          <li>处理日报日期错乱问题，排查系统漏洞</li>
+          <li>草拟智能日报填报通知，制作文字转图片通知</li>
+          <li>协助梁伊媛使用智能表格进行数据搭建</li>
+          <li>完成腾讯云服务商账号注册</li>
+          <li>敲定腾讯云服务商注册主体为广西找房</li>
+          <li>集团月会、效率部会议参与</li>
+          <li>解决新增人员无法填报日报故障</li>
+          <li>与大鹅沟通知识库设置和落地细节问题</li>
+        </ul>
+      </div>
+
+      <!-- 莫长君 -->
+      <div class="person-card" style="grid-column: 1 / -1; max-width: 500px;">
+        <div class="person-header">
+          <div class="avatar" style="background:linear-gradient(135deg,#94a3b8,#64748b);">莫</div>
+          <div>
+            <div class="person-name">莫长君</div>
+            <div class="person-role">联席CEO助理 / 平台业务线</div>
+          </div>
+        </div>
+        <div class="person-stats">
+          <span class="stat-badge badge-blue">9/10天</span>
+          <span class="stat-badge badge-green">数据相关 ×4</span>
+          <span class="stat-badge badge-purple">AI工具 ×4</span>
+        </div>
+        <ul class="achievement-list">
+          <li>创建平台业务线6月工作计划实时跟进更新表</li>
+          <li>运用UClaw/WorkBuddy制作集团经营会联席CEO汇报</li>
+          <li>创建平台业务线2026年重点目标、关键指标智能表格及仪表盘</li>
+          <li>教重庆公司搭建MLS日报智能表格仪表盘</li>
+          <li>平台业务线月度述职智能纪要一键同步</li>
+          <li>出差遵义公司沟通全城优卖业务落地方案</li>
+          <li>优卖服务套餐方案讨论</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 业务领域分布 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:rgba(251,146,60,0.2);">🎯</div>
+      两周业务领域分布（总计）
+    </div>
+    <div class="category-row">
+      <div class="cat-item">
+        <div class="cat-num" style="color:#667eea;">47</div>
+        <div class="cat-label">📊 数据自动化</div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-num" style="color:#4ade80;">23</div>
+        <div class="cat-label">🤖 AI/智能化</div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-num" style="color:#fb923c;">23</div>
+        <div class="cat-label">📋 行政人事</div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-num" style="color:#f093fb;">14</div>
+        <div class="cat-label">📅 会议沟通</div>
+      </div>
+    </div>
+    <div style="margin-top:20px; padding:14px 18px; background:rgba(102,126,234,0.08); border-radius:12px; border:1px solid rgba(102,126,234,0.15);">
+      <span style="color:#818cf8; font-weight:600; font-size:13px;">📊 数据解读</span>
+      <p style="font-size:13px; color:rgba(255,255,255,0.65); margin-top:6px; line-height:1.6;">
+        <strong>数据自动化</strong>是绝对主力（44%），王冬梅贡献最突出；<strong>AI/智能化</strong>紧随其后（22%），冉启荣和于羽燕是主力；<strong>行政人事</strong>（22%）郝立波主导SOP和档案体系；<strong>会议沟通</strong>占14%，第二周大幅下降，说明工作进入执行阶段。
+      </p>
+    </div>
+  </div>
+
+  <!-- 总结与展望 -->
+  <div class="summary-box">
+    <h3>📝 双周总结与展望</h3>
+    <p>
+      过去两周（6/2-6/15），团队围绕<strong>数据自动化</strong>、<strong>AI工具落地</strong>、<strong>管理规范化</strong>三条主线全面推进。
+    </p>
+    <ul>
+      <li><strong>数据自动化方面</strong>：24城业务数据看板已搭建完成并投入使用，二战区仪表盘上线，南宁C端数据自动化落地，王冬梅封装了3个可复用的数据导出Skills</li>
+      <li><strong>AI工具方面</strong>：GERD智能日报1.0搭建并实现每日自动推送，AI薪酬核算工具持续迭代，智能签约Demo更新至2.2版，视频去水印技能跑通</li>
+      <li><strong>管理规范方面</strong>：完成全集团岗位说明书及SOP收集，四战区岗位标准梳理完成，人事档案切换为智能表管理，域力焕新3.0方案修订</li>
+      <li><strong>团队建设方面</strong>：腾讯云服务商账号注册完成，空白游学项目方案定稿，6月17日将组织核心岗位全流程自动化培训</li>
+      <li><strong>待跟进事项</strong>：U+与金蝶API打通、UClaw数据导出稳定性优化、AI档案检查系统继续调试、重庆战区数据看板搭建</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <p>📊 本报告由 GERD智能日报1.0 数据自动生成 · 2026年6月15日</p>
+    <p>数据覆盖：6月2日 - 6月15日 · 共68条日报记录 · 7名成员</p>
+  </div>
+
+</div>
+</body>
+</html>

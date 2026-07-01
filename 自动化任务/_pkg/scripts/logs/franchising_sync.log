@@ -1,0 +1,859 @@
+2026-06-01 10:13:15,704 [INFO] ========== 招商合同同步开始 2026-06-01 ==========
+2026-06-01 10:13:15,704 [INFO] Step 1: 调用 MCP investment_contract 工具...
+2026-06-01 10:13:16,177 [INFO] 启动 MCP 服务...
+2026-06-01 10:13:17,334 [INFO] 调用 investment_contract 工具...
+2026-06-01 10:13:17,687 [INFO] MCP 返回: 请求 investment_contract 失败: 404 Not Found
+2026-06-01 10:18:23,619 [INFO] ========== 招商合同同步开始 2026-06-01 ==========
+2026-06-01 10:18:23,619 [INFO] Step 1: 调用 MCP investment_contract 工具...
+2026-06-01 10:18:24,153 [INFO] 启动 MCP 服务...
+2026-06-01 10:18:25,170 [INFO] 调用 investment_contract 工具...
+2026-06-01 10:18:25,366 [INFO] MCP 返回: 请求 investment_contract 失败: 404 Not Found
+2026-06-26 10:09:54,845 [INFO] ========== 招商合同同步开始 2026-06-26 ==========
+2026-06-26 10:09:54,846 [INFO] Step 1: 调用 MCP investment_contract 工具...
+2026-06-26 10:09:54,846 [ERROR] 缺少 mcp 库，请执行: pip install mcp
+2026-06-26 10:10:24,343 [INFO] ========== 招商合同同步开始 2026-06-26 ==========
+2026-06-26 10:10:24,343 [INFO] Step 1: 调用 MCP investment_contract 工具...
+2026-06-26 10:10:24,856 [INFO] 启动 MCP 服务...
+2026-06-26 10:10:26,949 [INFO] 调用 brand_select 获取品牌ID...
+2026-06-26 10:10:28,618 [INFO] brand_select 返回: {"brandId":"593347894961426496","brandName":"优居","autoSelected":true,"availableBrands":[{"brandId":"593347894961426496","brandName":"优居"},{"brandId":"1466579522267646016","brandName":"全城联卖"}]}
+2026-06-26 10:10:28,618 [INFO] 获取到品牌ID: 593347894961426496
+2026-06-26 10:10:28,618 [INFO] 调用 branch_select 获取城市列表 (brandId=593347894961426496)...
+2026-06-26 10:10:28,822 [INFO] branch_select 返回: [{"branchId":"635552615184232576","cityCode":"620500","branchName":"优居天水"},{"branchId":"701306917077131392","cityCode":"622900","branchName":"优居临夏"},{"branchId":"1066071935162835072","cityCode":"62010
+2026-06-26 10:10:28,822 [INFO] 获取到 164 个城市
+2026-06-26 10:10:28,823 [INFO] 导出城市: 优居天水 (ID: 635552615184232576, Code: 620500)
+2026-06-26 10:10:28,950 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居天水_2026-06-26_021028.xlsx
+2026-06-26 10:10:28,950 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居天水_2026-06-26_021028.xlsx
+2026-06-26 10:10:28,950 [INFO] 导出城市: 优居临夏 (ID: 701306917077131392, Code: 622900)
+2026-06-26 10:10:29,044 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居临夏_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,044 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居临夏_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,045 [INFO] 导出城市: 优居兰州（西区） (ID: 1066071935162835072, Code: 620100)
+2026-06-26 10:10:29,387 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兰州（西区）_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,387 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兰州（西区）_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,387 [INFO] 导出城市: 优居兰州（东区） (ID: 1184678111533654144, Code: 620100)
+2026-06-26 10:10:29,711 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兰州（东区）_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,711 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兰州（东区）_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,711 [INFO] 导出城市: 优居定西 (ID: 1221750248144429184, Code: 621100)
+2026-06-26 10:10:29,847 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居定西_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,847 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居定西_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,847 [INFO] 导出城市: 优居平凉 (ID: 1275612977908998272, Code: 620800)
+2026-06-26 10:10:29,953 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平凉_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,953 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平凉_2026-06-26_021029.xlsx
+2026-06-26 10:10:29,953 [INFO] 导出城市: 优居庆阳 (ID: 1376345692043534464, Code: 621000)
+2026-06-26 10:10:30,055 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居庆阳_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,055 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居庆阳_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,055 [INFO] 导出城市: 优居武威 (ID: 1493766335352590464, Code: 620600)
+2026-06-26 10:10:30,153 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居武威_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,153 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居武威_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,153 [INFO] 导出城市: 优居青岛莱西 (ID: 615294282800066688, Code: 370200)
+2026-06-26 10:10:30,285 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居青岛莱西_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,285 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居青岛莱西_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,285 [INFO] 导出城市: 优居临沂 (ID: 623980462450176128, Code: 371300)
+2026-06-26 10:10:30,395 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居临沂_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,395 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居临沂_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,395 [INFO] 导出城市: 优居平邑县 (ID: 1016805151020998784, Code: 371300)
+2026-06-26 10:10:30,503 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平邑县_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,503 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平邑县_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,503 [INFO] 导出城市: 优居枣庄 (ID: 1316117110071812224, Code: 370400)
+2026-06-26 10:10:30,597 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居枣庄_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,597 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居枣庄_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,597 [INFO] 导出城市: 优居济宁 (ID: 1372005966872371328, Code: 370800)
+2026-06-26 10:10:30,680 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居济宁_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,680 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居济宁_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,680 [INFO] 导出城市: 优居连云港连云区 (ID: 727972400173949056, Code: 320700)
+2026-06-26 10:10:30,789 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居连云港连云区_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,790 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居连云港连云区_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,790 [INFO] 导出城市: 优居苏州 (ID: 827779873558028416, Code: 320500)
+2026-06-26 10:10:30,880 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居苏州_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,880 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居苏州_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,880 [INFO] 导出城市: 优居张家港（常熟） (ID: 961725787455938688, Code: 320500)
+2026-06-26 10:10:30,982 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居张家港（常熟）_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,982 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居张家港（常熟）_2026-06-26_021030.xlsx
+2026-06-26 10:10:30,982 [INFO] 导出城市: 优居昆山 (ID: 1101225395612868736, Code: 320500)
+2026-06-26 10:10:31,082 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昆山_2026-06-26_021031.xlsx
+2026-06-26 10:10:31,083 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昆山_2026-06-26_021031.xlsx
+2026-06-26 10:10:31,083 [INFO] 导出城市: 优居宿迁 (ID: 1423117350904844416, Code: 321300)
+2026-06-26 10:10:31,179 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宿迁_2026-06-26_021031.xlsx
+2026-06-26 10:10:31,179 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宿迁_2026-06-26_021031.xlsx
+2026-06-26 10:10:31,179 [INFO] 导出城市: 优居镇江 (ID: 1475567395042021504, Code: 321100)
+2026-06-26 10:10:31,282 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居镇江_2026-06-26_021031.xlsx
+2026-06-26 10:10:31,282 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居镇江_2026-06-26_021031.xlsx
+2026-06-26 10:10:31,282 [INFO] 导出城市: 优居北京 (ID: 746167369556566144, Code: 110100)
+2026-06-26 10:10:32,250 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北京_2026-06-26_021032.xlsx
+2026-06-26 10:10:32,250 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北京_2026-06-26_021032.xlsx
+2026-06-26 10:10:32,250 [INFO] 导出城市: 优居北京【祝房】 (ID: 1224512835693109376, Code: 110100)
+2026-06-26 10:10:32,349 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北京【祝房】_2026-06-26_021032.xlsx
+2026-06-26 10:10:32,349 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北京【祝房】_2026-06-26_021032.xlsx
+2026-06-26 10:10:32,349 [INFO] 导出城市: 优居昆明 (ID: 638814915786186880, Code: 530100)
+2026-06-26 10:10:34,336 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昆明_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,336 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昆明_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,336 [INFO] 导出城市: 优居昆明（新房） (ID: 640663306921058432, Code: 530100)
+2026-06-26 10:10:34,434 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昆明（新房）_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,434 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昆明（新房）_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,434 [INFO] 导出城市: 优居蒙自 (ID: 654650862427709568, Code: 532500)
+2026-06-26 10:10:34,528 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居蒙自_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,528 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居蒙自_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,528 [INFO] 导出城市: 优居大理 (ID: 763296507056627840, Code: 532900)
+2026-06-26 10:10:34,816 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居大理_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,816 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居大理_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,817 [INFO] 导出城市: 优居昭通 (ID: 765332231092183168, Code: 530600)
+2026-06-26 10:10:34,905 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昭通_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,905 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昭通_2026-06-26_021034.xlsx
+2026-06-26 10:10:34,905 [INFO] 导出城市: 优居芒市 (ID: 983471627354562688, Code: 533100)
+2026-06-26 10:10:35,006 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居芒市_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,006 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居芒市_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,006 [INFO] 导出城市: 优居丽江 (ID: 1292931309750247552, Code: 530700)
+2026-06-26 10:10:35,110 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居丽江_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,110 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居丽江_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,110 [INFO] 导出城市: 优居保山 (ID: 1351653565019775104, Code: 530500)
+2026-06-26 10:10:35,217 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居保山_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,217 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居保山_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,218 [INFO] 导出城市: 优居镇雄县 (ID: 1471700010832810112, Code: 530600)
+2026-06-26 10:10:35,390 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居镇雄县_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,390 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居镇雄县_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,390 [INFO] 导出城市: 优居温州 (ID: 822562145331110016, Code: 330300)
+2026-06-26 10:10:35,499 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居温州_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,499 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居温州_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,499 [INFO] 导出城市: 优居湖州 (ID: 865314628268515456, Code: 330500)
+2026-06-26 10:10:35,595 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居湖州_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,596 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居湖州_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,596 [INFO] 导出城市: 优居金华 (ID: 1453476734272852096, Code: 330700)
+2026-06-26 10:10:35,687 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居金华_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,687 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居金华_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,688 [INFO] 导出城市: 优居绍兴 (ID: 1486170167105867904, Code: 330600)
+2026-06-26 10:10:35,807 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居绍兴_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,807 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居绍兴_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,807 [INFO] 导出城市: 优居天津 (ID: 1492238467296448640, Code: 120100)
+2026-06-26 10:10:35,920 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居天津_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,920 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居天津_2026-06-26_021035.xlsx
+2026-06-26 10:10:35,920 [INFO] 导出城市: 优居渭南 (ID: 611643710838458496, Code: 610500)
+2026-06-26 10:10:36,015 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居渭南_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,015 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居渭南_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,015 [INFO] 导出城市: 优居西安 (ID: 611645129742141568, Code: 610100)
+2026-06-26 10:10:36,261 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居西安_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,261 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居西安_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,261 [INFO] 导出城市: 惠房咸阳 (ID: 654659435517976704, Code: 610400)
+2026-06-26 10:10:36,464 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_惠房咸阳_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,464 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_惠房咸阳_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,464 [INFO] 导出城市: 优居宝鸡 (ID: 774046229941510272, Code: 610300)
+2026-06-26 10:10:36,565 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宝鸡_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,565 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宝鸡_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,566 [INFO] 导出城市: 优居乌鲁木齐 (ID: 611646051436251264, Code: 650100)
+2026-06-26 10:10:36,667 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居乌鲁木齐_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,667 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居乌鲁木齐_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,667 [INFO] 导出城市: 优居额敏县 (ID: 910992619392524416, Code: 654200)
+2026-06-26 10:10:36,754 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居额敏县_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,754 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居额敏县_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,754 [INFO] 导出城市: 优居喀什 (ID: 1358991755850342528, Code: 653100)
+2026-06-26 10:10:36,856 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居喀什_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,856 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居喀什_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,856 [INFO] 导出城市: 优居安顺 (ID: 620688566214750336, Code: 520400)
+2026-06-26 10:10:36,945 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居安顺_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,945 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居安顺_2026-06-26_021036.xlsx
+2026-06-26 10:10:36,945 [INFO] 导出城市: 优居贵阳 (ID: 638814273034264704, Code: 520100)
+2026-06-26 10:10:39,487 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贵阳_2026-06-26_021039.xlsx
+2026-06-26 10:10:39,487 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贵阳_2026-06-26_021039.xlsx
+2026-06-26 10:10:39,487 [INFO] 导出城市: 优居贵阳（新房） (ID: 639247450081075328, Code: 520100)
+2026-06-26 10:10:39,578 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贵阳（新房）_2026-06-26_021039.xlsx
+2026-06-26 10:10:39,578 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贵阳（新房）_2026-06-26_021039.xlsx
+2026-06-26 10:10:39,578 [INFO] 导出城市: 优居遵义 (ID: 642829776165806208, Code: 520300)
+2026-06-26 10:10:40,233 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居遵义_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,233 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居遵义_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,234 [INFO] 导出城市: 优居仁怀 (ID: 675138311087988864, Code: 520300)
+2026-06-26 10:10:40,325 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居仁怀_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,325 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居仁怀_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,325 [INFO] 导出城市: 优居遵义【新房】 (ID: 841850590733852800, Code: 520300)
+2026-06-26 10:10:40,425 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居遵义【新房】_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,426 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居遵义【新房】_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,426 [INFO] 导出城市: 优居兴义 (ID: 1207042157486334080, Code: 522300)
+2026-06-26 10:10:40,521 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兴义_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,521 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兴义_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,521 [INFO] 导出城市: 优居毕节 (ID: 1221999412627431552, Code: 522400)
+2026-06-26 10:10:40,621 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居毕节_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,621 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居毕节_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,621 [INFO] 导出城市: 优居习水县 (ID: 1268294145817239680, Code: 520300)
+2026-06-26 10:10:40,832 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居习水县_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,832 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居习水县_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,832 [INFO] 导出城市: 优居凯里 (ID: 1462923818545762432, Code: 522600)
+2026-06-26 10:10:40,918 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居凯里_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,918 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居凯里_2026-06-26_021040.xlsx
+2026-06-26 10:10:40,918 [INFO] 导出城市: 优居威宁县 (ID: 1469414599905300608, Code: 522400)
+2026-06-26 10:10:41,023 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居威宁县_2026-06-26_021041.xlsx
+2026-06-26 10:10:41,024 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居威宁县_2026-06-26_021041.xlsx
+2026-06-26 10:10:41,024 [INFO] 导出城市: 优居淮北 (ID: 654660745956958336, Code: 340600)
+2026-06-26 10:10:41,111 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居淮北_2026-06-26_021041.xlsx
+2026-06-26 10:10:41,112 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居淮北_2026-06-26_021041.xlsx
+2026-06-26 10:10:41,112 [INFO] 导出城市: 优居阜阳 (ID: 1493761202933780608, Code: 341200)
+2026-06-26 10:10:41,241 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居阜阳_2026-06-26_021041.xlsx
+2026-06-26 10:10:41,241 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居阜阳_2026-06-26_021041.xlsx
+2026-06-26 10:10:41,241 [INFO] 导出城市: 优居常德 (ID: 640664673391747200, Code: 430700)
+2026-06-26 10:10:41,646 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居常德_2026-06-26_021041.xlsx
+2026-06-26 10:10:41,646 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居常德_2026-06-26_021041.xlsx
+2026-06-26 10:10:41,646 [INFO] 导出城市: 优居衡阳 (ID: 642830532998602880, Code: 430400)
+2026-06-26 10:10:42,151 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居衡阳_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,151 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居衡阳_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,151 [INFO] 导出城市: 优居益阳 (ID: 839646109732495488, Code: 430900)
+2026-06-26 10:10:42,260 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居益阳_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,260 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居益阳_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,260 [INFO] 导出城市: 优居龙山县 (ID: 1292930632735056000, Code: 433100)
+2026-06-26 10:10:42,349 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居龙山县_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,349 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居龙山县_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,349 [INFO] 导出城市: 优居秦皇岛 (ID: 654658252585836672, Code: 130300)
+2026-06-26 10:10:42,485 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居秦皇岛_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,485 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居秦皇岛_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,485 [INFO] 导出城市: 优居邢台 (ID: 1377034286697603200, Code: 130500)
+2026-06-26 10:10:42,585 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居邢台_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,585 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居邢台_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,585 [INFO] 导出城市: 优居衡水 (ID: 1390853992197972096, Code: 131100)
+2026-06-26 10:10:42,698 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居衡水_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,698 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居衡水_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,698 [INFO] 导出城市: 优居葫芦岛 (ID: 1468031350868070528, Code: 211400)
+2026-06-26 10:10:42,783 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居葫芦岛_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,783 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居葫芦岛_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,783 [INFO] 导出城市: 优居南充 (ID: 597657741043312768, Code: 511300)
+2026-06-26 10:10:42,880 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南充_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,880 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南充_2026-06-26_021042.xlsx
+2026-06-26 10:10:42,881 [INFO] 导出城市: 优居绵阳 (ID: 635549166858170496, Code: 510700)
+2026-06-26 10:10:43,902 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居绵阳_2026-06-26_021043.xlsx
+2026-06-26 10:10:43,902 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居绵阳_2026-06-26_021043.xlsx
+2026-06-26 10:10:43,902 [INFO] 导出城市: 优居巴中 (ID: 638817112007647360, Code: 511900)
+2026-06-26 10:10:44,070 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居巴中_2026-06-26_021044.xlsx
+2026-06-26 10:10:44,071 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居巴中_2026-06-26_021044.xlsx
+2026-06-26 10:10:44,071 [INFO] 导出城市: 优居绵阳【新房】 (ID: 640663043099336832, Code: 510700)
+2026-06-26 10:10:44,161 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居绵阳【新房】_2026-06-26_021044.xlsx
+2026-06-26 10:10:44,162 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居绵阳【新房】_2026-06-26_021044.xlsx
+2026-06-26 10:10:44,162 [INFO] 导出城市: 优居泸州 (ID: 752245813734285440, Code: 510500)
+2026-06-26 10:10:44,827 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居泸州_2026-06-26_021044.xlsx
+2026-06-26 10:10:44,827 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居泸州_2026-06-26_021044.xlsx
+2026-06-26 10:10:44,827 [INFO] 导出城市: 优居岳池 (ID: 754911438160011392, Code: 511600)
+2026-06-26 10:10:44,926 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居岳池_2026-06-26_021044.xlsx
+2026-06-26 10:10:44,926 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居岳池_2026-06-26_021044.xlsx
+2026-06-26 10:10:44,927 [INFO] 导出城市: 优居凉山 (ID: 1045788250979229824, Code: 513400)
+2026-06-26 10:10:45,038 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居凉山_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,038 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居凉山_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,038 [INFO] 导出城市: 优居攀枝花 (ID: 1088657956278689920, Code: 510400)
+2026-06-26 10:10:45,140 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居攀枝花_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,140 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居攀枝花_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,140 [INFO] 导出城市: 优居宜宾 (ID: 1110282773796806784, Code: 511500)
+2026-06-26 10:10:45,237 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宜宾_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,238 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宜宾_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,238 [INFO] 导出城市: 优居广安 (ID: 1361154946504122496, Code: 511600)
+2026-06-26 10:10:45,350 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居广安_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,350 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居广安_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,350 [INFO] 导出城市: 优居江油 (ID: 1402740703034921088, Code: 510700)
+2026-06-26 10:10:45,447 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居江油_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,447 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居江油_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,447 [INFO] 导出城市: 优居莆田 (ID: 1066487349852299392, Code: 350300)
+2026-06-26 10:10:45,542 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居莆田_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,542 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居莆田_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,542 [INFO] 导出城市: 优居宜昌 (ID: 597697469876676736, Code: 420500)
+2026-06-26 10:10:45,631 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宜昌_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,631 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宜昌_2026-06-26_021045.xlsx
+2026-06-26 10:10:45,631 [INFO] 导出城市: 优居武汉 (ID: 650088671590490240, Code: 420100)
+2026-06-26 10:10:46,194 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居武汉_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,194 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居武汉_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,195 [INFO] 导出城市: 优居麻城 (ID: 655878345315590272, Code: 421100)
+2026-06-26 10:10:46,289 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居麻城_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,290 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居麻城_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,290 [INFO] 导出城市: 优居襄阳 (ID: 713899658608910464, Code: 420600)
+2026-06-26 10:10:46,385 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居襄阳_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,386 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居襄阳_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,386 [INFO] 导出城市: 优居荆门 (ID: 724712291712901248, Code: 420800)
+2026-06-26 10:10:46,489 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居荆门_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,489 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居荆门_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,489 [INFO] 导出城市: 优居阳新 (ID: 743298374063104128, Code: 420200)
+2026-06-26 10:10:46,587 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居阳新_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,588 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居阳新_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,588 [INFO] 导出城市: 优居荆州 (ID: 778354818646597760, Code: 421000)
+2026-06-26 10:10:46,688 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居荆州_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,688 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居荆州_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,688 [INFO] 导出城市: 优居利川 (ID: 786887213729505408, Code: 422800)
+2026-06-26 10:10:46,788 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居利川_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,788 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居利川_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,788 [INFO] 导出城市: 优居枝江 (ID: 948409806834950272, Code: 420500)
+2026-06-26 10:10:46,877 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居枝江_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,878 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居枝江_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,878 [INFO] 导出城市: 优居兴山县 (ID: 1129488675636568192, Code: 420500)
+2026-06-26 10:10:46,983 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兴山县_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,983 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兴山县_2026-06-26_021046.xlsx
+2026-06-26 10:10:46,983 [INFO] 导出城市: 优居恩施 (ID: 1337260033588912256, Code: 422800)
+2026-06-26 10:10:47,094 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居恩施_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,094 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居恩施_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,094 [INFO] 导出城市: 优居仙桃 (ID: 1342276621580951680, Code: 429000)
+2026-06-26 10:10:47,209 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居仙桃_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,209 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居仙桃_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,209 [INFO] 导出城市: 优居随州 (ID: 1354724578259427456, Code: 421300)
+2026-06-26 10:10:47,308 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居随州_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,308 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居随州_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,308 [INFO] 导出城市: 优居咸宁 (ID: 1425214846581919872, Code: 421200)
+2026-06-26 10:10:47,414 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居咸宁_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,414 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居咸宁_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,414 [INFO] 导出城市: 优居武汉（酷居） (ID: 1429656183435743360, Code: 420100)
+2026-06-26 10:10:47,496 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居武汉（酷居）_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,496 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居武汉（酷居）_2026-06-26_021047.xlsx
+2026-06-26 10:10:47,496 [INFO] 导出城市: 优居广州 (ID: 593372592860440704, Code: 440100)
+2026-06-26 10:10:48,765 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居广州_2026-06-26_021048.xlsx
+2026-06-26 10:10:48,765 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居广州_2026-06-26_021048.xlsx
+2026-06-26 10:10:48,765 [INFO] 导出城市: 优居湛江 (ID: 611654101102522496, Code: 440800)
+2026-06-26 10:10:48,870 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居湛江_2026-06-26_021048.xlsx
+2026-06-26 10:10:48,870 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居湛江_2026-06-26_021048.xlsx
+2026-06-26 10:10:48,870 [INFO] 导出城市: 优居广州【新房】 (ID: 613943426964025472, Code: 440100)
+2026-06-26 10:10:48,981 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居广州【新房】_2026-06-26_021048.xlsx
+2026-06-26 10:10:48,981 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居广州【新房】_2026-06-26_021048.xlsx
+2026-06-26 10:10:48,982 [INFO] 导出城市: 优居佛山 (ID: 620691405108441216, Code: 440600)
+2026-06-26 10:10:49,675 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居佛山_2026-06-26_021049.xlsx
+2026-06-26 10:10:49,675 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居佛山_2026-06-26_021049.xlsx
+2026-06-26 10:10:49,676 [INFO] 导出城市: 优居江门 (ID: 620693001284382848, Code: 440700)
+2026-06-26 10:10:49,767 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居江门_2026-06-26_021049.xlsx
+2026-06-26 10:10:49,767 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居江门_2026-06-26_021049.xlsx
+2026-06-26 10:10:49,767 [INFO] 导出城市: 优居东莞 (ID: 639998238621442176, Code: 441900)
+2026-06-26 10:10:49,854 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居东莞_2026-06-26_021049.xlsx
+2026-06-26 10:10:49,855 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居东莞_2026-06-26_021049.xlsx
+2026-06-26 10:10:49,855 [INFO] 导出城市: 优居东莞【新房】 (ID: 642077785349169280, Code: 441900)
+2026-06-26 10:10:49,961 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居东莞【新房】_2026-06-26_021049.xlsx
+2026-06-26 10:10:49,962 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居东莞【新房】_2026-06-26_021049.xlsx
+2026-06-26 10:10:49,962 [INFO] 导出城市: 优居阳江 (ID: 654655908330610816, Code: 441700)
+2026-06-26 10:10:50,070 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居阳江_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,070 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居阳江_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,070 [INFO] 导出城市: 优居遂溪 (ID: 761479412157259904, Code: 440800)
+2026-06-26 10:10:50,239 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居遂溪_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,239 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居遂溪_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,239 [INFO] 导出城市: 优居惠州 (ID: 771930091220689024, Code: 441300)
+2026-06-26 10:10:50,343 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居惠州_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,343 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居惠州_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,343 [INFO] 导出城市: 优居汕头 (ID: 865693055714648192, Code: 440500)
+2026-06-26 10:10:50,465 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居汕头_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,465 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居汕头_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,465 [INFO] 导出城市: 优居茂名 (ID: 896846930706227328, Code: 440900)
+2026-06-26 10:10:50,556 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居茂名_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,556 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居茂名_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,556 [INFO] 导出城市: 优居深圳 (ID: 1432098607051362432, Code: 440300)
+2026-06-26 10:10:50,852 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居深圳_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,852 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居深圳_2026-06-26_021050.xlsx
+2026-06-26 10:10:50,852 [INFO] 导出城市: 优居重庆 (ID: 608133917234483328, Code: 500100)
+2026-06-26 10:10:53,494 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居重庆_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,494 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居重庆_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,495 [INFO] 导出城市: 优居长寿 (ID: 610572040316964992, Code: 500100)
+2026-06-26 10:10:53,596 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居长寿_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,596 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居长寿_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,596 [INFO] 导出城市: 优居南川 (ID: 610647267235383424, Code: 500100)
+2026-06-26 10:10:53,699 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南川_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,699 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南川_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,700 [INFO] 导出城市: 优居铜梁区 (ID: 610647557531551872, Code: 500100)
+2026-06-26 10:10:53,810 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居铜梁区_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,811 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居铜梁区_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,811 [INFO] 导出城市: 优居合川 (ID: 610651735058335872, Code: 500100)
+2026-06-26 10:10:53,907 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居合川_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,907 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居合川_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,907 [INFO] 导出城市: 优居江津区 (ID: 610654085936367744, Code: 500100)
+2026-06-26 10:10:53,993 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居江津区_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,993 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居江津区_2026-06-26_021053.xlsx
+2026-06-26 10:10:53,993 [INFO] 导出城市: 优居开州区 (ID: 611795202580967552, Code: 500100)
+2026-06-26 10:10:54,094 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居开州区_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,094 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居开州区_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,094 [INFO] 导出城市: 优居梁平区 (ID: 611795605179625600, Code: 500100)
+2026-06-26 10:10:54,194 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居梁平区_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,194 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居梁平区_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,194 [INFO] 导出城市: 优居潼南区 (ID: 611795801070399616, Code: 500100)
+2026-06-26 10:10:54,284 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居潼南区_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,284 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居潼南区_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,284 [INFO] 导出城市: 优居重庆【新房】 (ID: 625865500666130560, Code: 500100)
+2026-06-26 10:10:54,386 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居重庆【新房】_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,386 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居重庆【新房】_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,386 [INFO] 导出城市: 优居云阳县 (ID: 703301473188454528, Code: 500100)
+2026-06-26 10:10:54,477 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居云阳县_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,477 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居云阳县_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,477 [INFO] 导出城市: 优居万州区 (ID: 891041416214798464, Code: 500100)
+2026-06-26 10:10:54,558 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居万州区_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,559 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居万州区_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,559 [INFO] 导出城市: 优居长治 (ID: 758254375593844864, Code: 140400)
+2026-06-26 10:10:54,651 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居长治_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,651 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居长治_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,651 [INFO] 导出城市: 优居晋城 (ID: 774460112124567680, Code: 140500)
+2026-06-26 10:10:54,746 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居晋城_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,746 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居晋城_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,746 [INFO] 导出城市: 优居吕梁 (ID: 1351656512122314880, Code: 141100)
+2026-06-26 10:10:54,852 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居吕梁_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,852 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居吕梁_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,852 [INFO] 导出城市: 优居宜春 (ID: 1486165714411769984, Code: 360900)
+2026-06-26 10:10:54,948 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宜春_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,949 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宜春_2026-06-26_021054.xlsx
+2026-06-26 10:10:54,949 [INFO] 导出城市: 优居哈尔滨 (ID: 870745641140412544, Code: 230100)
+2026-06-26 10:10:55,051 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居哈尔滨_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,051 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居哈尔滨_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,051 [INFO] 导出城市: 优居齐齐哈尔 (ID: 1419840597696499840, Code: 230200)
+2026-06-26 10:10:55,133 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居齐齐哈尔_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,133 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居齐齐哈尔_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,133 [INFO] 导出城市: 优居西宁 (ID: 1125944275136471168, Code: 630100)
+2026-06-26 10:10:55,403 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居西宁_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,403 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居西宁_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,403 [INFO] 导出城市: 优居新乡 (ID: 624397073392889984, Code: 410700)
+2026-06-26 10:10:55,501 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居新乡_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,501 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居新乡_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,502 [INFO] 导出城市: 优居商丘 (ID: 649354899924459648, Code: 411400)
+2026-06-26 10:10:55,603 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居商丘_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,603 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居商丘_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,603 [INFO] 导出城市: 优居漯河 (ID: 752244753988853888, Code: 411100)
+2026-06-26 10:10:55,694 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居漯河_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,694 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居漯河_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,694 [INFO] 导出城市: 优居南阳 (ID: 784221633423663232, Code: 411300)
+2026-06-26 10:10:55,787 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南阳_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,787 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南阳_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,787 [INFO] 导出城市: 优居洛阳 (ID: 789271183272239232, Code: 410300)
+2026-06-26 10:10:55,884 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居洛阳_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,884 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居洛阳_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,884 [INFO] 导出城市: 优居信阳 (ID: 900895972838924416, Code: 411500)
+2026-06-26 10:10:55,986 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居信阳_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,986 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居信阳_2026-06-26_021055.xlsx
+2026-06-26 10:10:55,986 [INFO] 导出城市: 优居平顶山 (ID: 1040455925907120256, Code: 410400)
+2026-06-26 10:10:56,092 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平顶山_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,092 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平顶山_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,092 [INFO] 导出城市: 优居开封 (ID: 1221998446247207040, Code: 410200)
+2026-06-26 10:10:56,194 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居开封_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,194 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居开封_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,194 [INFO] 导出城市: 优居包头 (ID: 599712437022806144, Code: 150200)
+2026-06-26 10:10:56,290 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居包头_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,290 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居包头_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,290 [INFO] 导出城市: 优居呼和浩特 (ID: 610645959359121536, Code: 150100)
+2026-06-26 10:10:56,382 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居呼和浩特_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,382 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居呼和浩特_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,382 [INFO] 导出城市: 优居赤峰 (ID: 638816108872736896, Code: 150400)
+2026-06-26 10:10:56,480 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居赤峰_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,480 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居赤峰_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,481 [INFO] 导出城市: 优居通辽 (ID: 805527508834640000, Code: 150500)
+2026-06-26 10:10:56,679 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居通辽_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,679 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居通辽_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,679 [INFO] 导出城市: 优居巴彦淖尔 (ID: 891039147595456640, Code: 150800)
+2026-06-26 10:10:56,782 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居巴彦淖尔_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,782 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居巴彦淖尔_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,782 [INFO] 导出城市: 优居兴安盟 (ID: 1182062616464646272, Code: 152200)
+2026-06-26 10:10:56,885 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兴安盟_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,885 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兴安盟_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,886 [INFO] 导出城市: 优居上林县 (ID: 602265810460790912, Code: 450100)
+2026-06-26 10:10:56,980 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居上林县_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,980 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居上林县_2026-06-26_021056.xlsx
+2026-06-26 10:10:56,980 [INFO] 导出城市: 优居藤县 (ID: 620689287584706688, Code: 450400)
+2026-06-26 10:10:57,079 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居藤县_2026-06-26_021057.xlsx
+2026-06-26 10:10:57,080 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居藤县_2026-06-26_021057.xlsx
+2026-06-26 10:10:57,080 [INFO] 导出城市: 优居南宁 (ID: 622868403243217024, Code: 450100)
+2026-06-26 10:11:00,562 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁_2026-06-26_021100.xlsx
+2026-06-26 10:11:00,563 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁_2026-06-26_021100.xlsx
+2026-06-26 10:11:00,563 [INFO] 导出城市: 优居梧州【新房】 (ID: 624416730724200576, Code: 450400)
+2026-06-26 10:11:00,662 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居梧州【新房】_2026-06-26_021100.xlsx
+2026-06-26 10:11:00,663 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居梧州【新房】_2026-06-26_021100.xlsx
+2026-06-26 10:11:00,663 [INFO] 导出城市: 优居南宁【新房】 (ID: 625864877560328320, Code: 450100)
+2026-06-26 10:11:00,753 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁【新房】_2026-06-26_021100.xlsx
+2026-06-26 10:11:00,753 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁【新房】_2026-06-26_021100.xlsx
+2026-06-26 10:11:00,753 [INFO] 导出城市: 优居北海【新房】 (ID: 625866348750205056, Code: 450500)
+2026-06-26 10:11:00,837 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北海【新房】_2026-06-26_021100.xlsx
+2026-06-26 10:11:00,838 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北海【新房】_2026-06-26_021100.xlsx
+2026-06-26 10:11:00,838 [INFO] 导出城市: 优居柳州 (ID: 635548171130400896, Code: 450200)
+2026-06-26 10:11:01,388 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居柳州_2026-06-26_021101.xlsx
+2026-06-26 10:11:01,389 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居柳州_2026-06-26_021101.xlsx
+2026-06-26 10:11:01,389 [INFO] 导出城市: 优居桂林 (ID: 638815522236407936, Code: 450300)
+2026-06-26 10:11:02,071 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居桂林_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,071 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居桂林_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,071 [INFO] 导出城市: 优居北海 (ID: 638815803535794304, Code: 450500)
+2026-06-26 10:11:02,541 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北海_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,541 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北海_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,541 [INFO] 导出城市: 优居河池 (ID: 654651916322087040, Code: 451200)
+2026-06-26 10:11:02,647 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居河池_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,648 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居河池_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,648 [INFO] 导出城市: 优居钦州 (ID: 654653076651122816, Code: 450700)
+2026-06-26 10:11:02,757 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居钦州_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,757 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居钦州_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,757 [INFO] 导出城市: 优居玉林 (ID: 654654962024325248, Code: 450900)
+2026-06-26 10:11:02,848 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居玉林_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,848 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居玉林_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,848 [INFO] 导出城市: 优居防城港 (ID: 654655614754496640, Code: 450600)
+2026-06-26 10:11:02,954 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居防城港_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,954 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居防城港_2026-06-26_021102.xlsx
+2026-06-26 10:11:02,954 [INFO] 导出城市: 优居马山县 (ID: 654656182315131008, Code: 450100)
+2026-06-26 10:11:03,054 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居马山县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,054 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居马山县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,054 [INFO] 导出城市: 优居横州 (ID: 654657308175376512, Code: 450100)
+2026-06-26 10:11:03,152 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居横州_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,152 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居横州_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,152 [INFO] 导出城市: 优居宾阳县 (ID: 654657604511342720, Code: 450100)
+2026-06-26 10:11:03,249 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宾阳县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,249 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宾阳县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,249 [INFO] 导出城市: 优居博白县 (ID: 654659911173021824, Code: 450900)
+2026-06-26 10:11:03,342 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居博白县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,342 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居博白县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,342 [INFO] 导出城市: 优居贵港 (ID: 654660257723195520, Code: 450800)
+2026-06-26 10:11:03,526 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贵港_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,527 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贵港_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,527 [INFO] 导出城市: 优居陆川县 (ID: 654661528744108160, Code: 450900)
+2026-06-26 10:11:03,635 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居陆川县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,635 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居陆川县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,635 [INFO] 导出城市: 优居平南县 (ID: 654661849205710976, Code: 450800)
+2026-06-26 10:11:03,736 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平南县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,736 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平南县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,736 [INFO] 导出城市: 优居北流 (ID: 712079630670504064, Code: 450900)
+2026-06-26 10:11:03,833 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北流_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,834 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北流_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,834 [INFO] 导出城市: 优居三江县 (ID: 738580077820256384, Code: 450200)
+2026-06-26 10:11:03,947 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居三江县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,947 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居三江县_2026-06-26_021103.xlsx
+2026-06-26 10:11:03,947 [INFO] 导出城市: 优居桂林【新房】 (ID: 942533285809283200, Code: 450300)
+2026-06-26 10:11:04,053 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居桂林【新房】_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,053 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居桂林【新房】_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,053 [INFO] 导出城市: 优居南宁【住上房】 (ID: 945146468365557888, Code: 450100)
+2026-06-26 10:11:04,154 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁【住上房】_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,154 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁【住上房】_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,154 [INFO] 导出城市: 优居南宁【祝房】 (ID: 975839798682247296, Code: 450100)
+2026-06-26 10:11:04,254 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁【祝房】_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,254 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁【祝房】_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,254 [INFO] 导出城市: 优居贺州 (ID: 1074402131028795520, Code: 451100)
+2026-06-26 10:11:04,363 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贺州_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,364 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贺州_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,364 [INFO] 导出城市: 优居隆安县 (ID: 1237120314100736128, Code: 450100)
+2026-06-26 10:11:04,459 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居隆安县_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,459 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居隆安县_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,459 [INFO] 导出城市: 优居来宾 (ID: 1473510405411229824, Code: 451300)
+2026-06-26 10:11:04,557 [INFO] MCP 返回: 成功导出招商加盟合同！
+文件路径: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居来宾_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,557 [INFO] Excel 文件: /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居来宾_2026-06-26_021104.xlsx
+2026-06-26 10:11:04,557 [INFO] 共导出 164 个城市的合同数据
+2026-06-26 10:11:04,582 [INFO] Step 2: 读取 164 个 Excel 文件...
+2026-06-26 10:11:04,597 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居天水_2026-06-26_021028.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,597 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居临夏_2026-06-26_021029.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,602 [INFO] Excel 列名: ['是否锁定', '合同名称', '合同编号', '合同状态', '甲方公司', '乙方公司', '创建人', '创建时间', '签署方式', '剩余打印次数', '关联订单编号', '对应订单类型']
+2026-06-26 10:11:04,602 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兰州（西区）_2026-06-26_021029.xlsx (城市: 优居兰州（西区）) 共 99 行数据
+2026-06-26 10:11:04,606 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兰州（东区）_2026-06-26_021029.xlsx (城市: 优居兰州（东区）) 共 55 行数据
+2026-06-26 10:11:04,607 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居定西_2026-06-26_021029.xlsx (城市: 优居定西) 共 1 行数据
+2026-06-26 10:11:04,607 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平凉_2026-06-26_021029.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,607 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居庆阳_2026-06-26_021030.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,608 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居武威_2026-06-26_021030.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,609 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居青岛莱西_2026-06-26_021030.xlsx (城市: 优居青岛莱西) 共 2 行数据
+2026-06-26 10:11:04,609 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居临沂_2026-06-26_021030.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,609 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平邑县_2026-06-26_021030.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,609 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居枣庄_2026-06-26_021030.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,609 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居济宁_2026-06-26_021030.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,610 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居连云港连云区_2026-06-26_021030.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,610 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居苏州_2026-06-26_021030.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,610 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居张家港（常熟）_2026-06-26_021030.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,610 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昆山_2026-06-26_021031.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,610 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宿迁_2026-06-26_021031.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,610 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居镇江_2026-06-26_021031.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,619 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北京_2026-06-26_021032.xlsx (城市: 优居北京) 共 389 行数据
+2026-06-26 10:11:04,620 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北京【祝房】_2026-06-26_021032.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,635 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昆明_2026-06-26_021034.xlsx (城市: 优居昆明) 共 642 行数据
+2026-06-26 10:11:04,635 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昆明（新房）_2026-06-26_021034.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,635 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居蒙自_2026-06-26_021034.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,637 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居大理_2026-06-26_021034.xlsx (城市: 优居大理) 共 58 行数据
+2026-06-26 10:11:04,637 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居昭通_2026-06-26_021034.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,638 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居芒市_2026-06-26_021035.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,638 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居丽江_2026-06-26_021035.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,638 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居保山_2026-06-26_021035.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,639 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居镇雄县_2026-06-26_021035.xlsx (城市: 优居镇雄县) 共 1 行数据
+2026-06-26 10:11:04,639 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居温州_2026-06-26_021035.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,639 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居湖州_2026-06-26_021035.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,639 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居金华_2026-06-26_021035.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,640 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居绍兴_2026-06-26_021035.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,640 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居天津_2026-06-26_021035.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,640 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居渭南_2026-06-26_021036.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,642 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居西安_2026-06-26_021036.xlsx (城市: 优居西安) 共 37 行数据
+2026-06-26 10:11:04,644 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_惠房咸阳_2026-06-26_021036.xlsx (城市: 惠房咸阳) 共 38 行数据
+2026-06-26 10:11:04,644 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宝鸡_2026-06-26_021036.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,644 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居乌鲁木齐_2026-06-26_021036.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,644 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居额敏县_2026-06-26_021036.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,644 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居喀什_2026-06-26_021036.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,644 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居安顺_2026-06-26_021036.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,665 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贵阳_2026-06-26_021039.xlsx (城市: 优居贵阳) 共 904 行数据
+2026-06-26 10:11:04,665 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贵阳（新房）_2026-06-26_021039.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,671 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居遵义_2026-06-26_021040.xlsx (城市: 优居遵义) 共 203 行数据
+2026-06-26 10:11:04,671 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居仁怀_2026-06-26_021040.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,671 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居遵义【新房】_2026-06-26_021040.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,671 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兴义_2026-06-26_021040.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,671 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居毕节_2026-06-26_021040.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,673 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居习水县_2026-06-26_021040.xlsx (城市: 优居习水县) 共 22 行数据
+2026-06-26 10:11:04,673 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居凯里_2026-06-26_021040.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,673 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居威宁县_2026-06-26_021041.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,673 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居淮北_2026-06-26_021041.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,673 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居阜阳_2026-06-26_021041.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,677 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居常德_2026-06-26_021041.xlsx (城市: 优居常德) 共 135 行数据
+2026-06-26 10:11:04,681 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居衡阳_2026-06-26_021042.xlsx (城市: 优居衡阳) 共 149 行数据
+2026-06-26 10:11:04,681 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居益阳_2026-06-26_021042.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,682 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居龙山县_2026-06-26_021042.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,683 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居秦皇岛_2026-06-26_021042.xlsx (城市: 优居秦皇岛) 共 7 行数据
+2026-06-26 10:11:04,683 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居邢台_2026-06-26_021042.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,683 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居衡水_2026-06-26_021042.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,683 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居葫芦岛_2026-06-26_021042.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,683 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南充_2026-06-26_021042.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,692 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居绵阳_2026-06-26_021043.xlsx (城市: 优居绵阳) 共 376 行数据
+2026-06-26 10:11:04,694 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居巴中_2026-06-26_021044.xlsx (城市: 优居巴中) 共 28 行数据
+2026-06-26 10:11:04,694 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居绵阳【新房】_2026-06-26_021044.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,699 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居泸州_2026-06-26_021044.xlsx (城市: 优居泸州) 共 208 行数据
+2026-06-26 10:11:04,699 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居岳池_2026-06-26_021044.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,700 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居凉山_2026-06-26_021045.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,700 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居攀枝花_2026-06-26_021045.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,700 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宜宾_2026-06-26_021045.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,700 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居广安_2026-06-26_021045.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,700 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居江油_2026-06-26_021045.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,700 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居莆田_2026-06-26_021045.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,700 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宜昌_2026-06-26_021045.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,704 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居武汉_2026-06-26_021046.xlsx (城市: 优居武汉) 共 127 行数据
+2026-06-26 10:11:04,704 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居麻城_2026-06-26_021046.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,704 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居襄阳_2026-06-26_021046.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,705 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居荆门_2026-06-26_021046.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,705 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居阳新_2026-06-26_021046.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,705 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居荆州_2026-06-26_021046.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,705 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居利川_2026-06-26_021046.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,705 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居枝江_2026-06-26_021046.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,705 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兴山县_2026-06-26_021046.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,705 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居恩施_2026-06-26_021047.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,706 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居仙桃_2026-06-26_021047.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,706 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居随州_2026-06-26_021047.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,706 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居咸宁_2026-06-26_021047.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,706 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居武汉（酷居）_2026-06-26_021047.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,718 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居广州_2026-06-26_021048.xlsx (城市: 优居广州) 共 503 行数据
+2026-06-26 10:11:04,718 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居湛江_2026-06-26_021048.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,718 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居广州【新房】_2026-06-26_021048.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,725 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居佛山_2026-06-26_021049.xlsx (城市: 优居佛山) 共 226 行数据
+2026-06-26 10:11:04,726 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居江门_2026-06-26_021049.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,726 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居东莞_2026-06-26_021049.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,726 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居东莞【新房】_2026-06-26_021049.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,726 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居阳江_2026-06-26_021050.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,726 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居遂溪_2026-06-26_021050.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,726 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居惠州_2026-06-26_021050.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,727 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居汕头_2026-06-26_021050.xlsx (城市: 优居汕头) 共 1 行数据
+2026-06-26 10:11:04,727 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居茂名_2026-06-26_021050.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,730 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居深圳_2026-06-26_021050.xlsx (城市: 优居深圳) 共 88 行数据
+2026-06-26 10:11:04,754 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居重庆_2026-06-26_021053.xlsx (城市: 优居重庆) 共 1086 行数据
+2026-06-26 10:11:04,754 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居长寿_2026-06-26_021053.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,754 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南川_2026-06-26_021053.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,755 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居铜梁区_2026-06-26_021053.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,755 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居合川_2026-06-26_021053.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,755 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居江津区_2026-06-26_021053.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,755 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居开州区_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,755 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居梁平区_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,755 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居潼南区_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,755 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居重庆【新房】_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,756 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居云阳县_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,756 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居万州区_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,756 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居长治_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,756 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居晋城_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,756 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居吕梁_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,756 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宜春_2026-06-26_021054.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,756 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居哈尔滨_2026-06-26_021055.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,756 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居齐齐哈尔_2026-06-26_021055.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,759 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居西宁_2026-06-26_021055.xlsx (城市: 优居西宁) 共 66 行数据
+2026-06-26 10:11:04,759 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居新乡_2026-06-26_021055.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,759 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居商丘_2026-06-26_021055.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,760 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居漯河_2026-06-26_021055.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,760 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南阳_2026-06-26_021055.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,760 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居洛阳_2026-06-26_021055.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,760 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居信阳_2026-06-26_021055.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,760 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平顶山_2026-06-26_021056.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,760 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居开封_2026-06-26_021056.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,760 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居包头_2026-06-26_021056.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,761 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居呼和浩特_2026-06-26_021056.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,761 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居赤峰_2026-06-26_021056.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,762 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居通辽_2026-06-26_021056.xlsx (城市: 优居通辽) 共 37 行数据
+2026-06-26 10:11:04,763 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居巴彦淖尔_2026-06-26_021056.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,763 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居兴安盟_2026-06-26_021056.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,763 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居上林县_2026-06-26_021056.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,763 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居藤县_2026-06-26_021057.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,844 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁_2026-06-26_021100.xlsx (城市: 优居南宁) 共 1331 行数据
+2026-06-26 10:11:04,844 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居梧州【新房】_2026-06-26_021100.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,845 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁【新房】_2026-06-26_021100.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,845 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北海【新房】_2026-06-26_021100.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,850 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居柳州_2026-06-26_021101.xlsx (城市: 优居柳州) 共 190 行数据
+2026-06-26 10:11:04,856 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居桂林_2026-06-26_021102.xlsx (城市: 优居桂林) 共 241 行数据
+2026-06-26 10:11:04,860 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北海_2026-06-26_021102.xlsx (城市: 优居北海) 共 175 行数据
+2026-06-26 10:11:04,861 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居河池_2026-06-26_021102.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,861 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居钦州_2026-06-26_021102.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,861 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居玉林_2026-06-26_021102.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,861 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居防城港_2026-06-26_021102.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,861 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居马山县_2026-06-26_021103.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,861 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居横州_2026-06-26_021103.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,861 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居宾阳县_2026-06-26_021103.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,862 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居博白县_2026-06-26_021103.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,863 [INFO] 文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贵港_2026-06-26_021103.xlsx (城市: 优居贵港) 共 22 行数据
+2026-06-26 10:11:04,863 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居陆川县_2026-06-26_021103.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,863 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居平南县_2026-06-26_021103.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,863 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居北流_2026-06-26_021103.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,864 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居三江县_2026-06-26_021103.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,864 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居桂林【新房】_2026-06-26_021104.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,864 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁【住上房】_2026-06-26_021104.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,864 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居南宁【祝房】_2026-06-26_021104.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,864 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居贺州_2026-06-26_021104.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,864 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居隆安县_2026-06-26_021104.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,864 [WARNING] 读取文件 /root/.openclaw/workspace/自动化任务/_pkg/scripts/mcp-data/yjzf-data/招商加盟合同明细_优居来宾_2026-06-26_021104.xlsx 失败: Unsupported format, or corrupt file: Expected BOF record; found b'{"msg":"'
+2026-06-26 10:11:04,864 [INFO] 所有文件共 7447 行数据
+2026-06-26 10:11:04,865 [INFO] Step 3: 转换数据格式...
+2026-06-26 10:11:04,878 [INFO] 从客户服务跟进表加载了 84 个城市+姓名区域映射
+2026-06-26 10:11:05,002 [INFO] Step 4: 连接数据库并对比差异...
+2026-06-26 10:11:05,108 [INFO] 主表 ods_franchising_agreement_da 确认存在
+2026-06-26 10:11:05,290 [INFO] 数据库现存: 7446 条
+2026-06-26 10:11:05,292 [INFO] Excel 合同: 7447 条
+2026-06-26 10:11:05,293 [INFO] 无需删除的合同
+2026-06-26 10:11:05,381 [INFO] 变更日志: 新增 1 条, 更新 327 条
+2026-06-26 10:11:05,382 [INFO] 变更统计 → 新增: 1, 更新: 327, 删除: 0
+2026-06-26 10:11:05,382 [INFO] Step 5: UPSERT 写入 MySQL...
+2026-06-26 10:11:05,971 [INFO] ✅ UPSERT 成功，共 7447 条
+2026-06-26 10:11:05,978 [INFO] ✅ 数据完全对齐: 数据库 7447 = Excel 7447
+2026-06-26 10:11:05,979 [INFO] ========== 同步完成，总记录 7447 条，新增 1、更新 327、删除 0，耗时 41.6s ==========

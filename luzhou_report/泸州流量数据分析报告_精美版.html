@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优居泸州流量增长数据看板</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --green: #00A651;
+            --green-light: #00C853;
+            --gold: #FFB800;
+            --blue: #2196F3;
+            --purple: #9C27B0;
+            --orange: #FF9800;
+            --bg: #0F1419;
+            --card: #1A2332;
+            --card2: #232D3F;
+            --border: rgba(0,166,81,0.25);
+            --text: #E8F4F2;
+            --text-muted: #7A9E9A;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { background:var(--bg); color:var(--text); font-family:'PingFang SC','Microsoft YaHei',sans-serif; font-size:14px; }
+
+        .hero { 
+            background:linear-gradient(135deg,#0A1520 0%,#112233 50%,#0A1B15 100%); 
+            padding:32px 40px 24px; 
+            border-bottom:2px solid var(--green); 
+            position:relative; 
+            overflow:hidden; 
+        }
+        .hero::before { 
+            content:''; 
+            position:absolute; 
+            top:-60px; 
+            right:-60px; 
+            width:300px; 
+            height:300px; 
+            background:radial-gradient(circle,rgba(0,166,81,0.12) 0%,transparent 70%); 
+        }
+        .hero-top { display:flex; align-items:center; gap:16px; margin-bottom:8px; }
+        .hero-logo { 
+            width:48px; 
+            height:48px; 
+            background:var(--green); 
+            border-radius:12px; 
+            display:flex; 
+            align-items:center; 
+            justify-content:center; 
+            font-size:22px; 
+            font-weight:900; 
+            color:#fff; 
+        }
+        .hero-title { 
+            font-size:26px; 
+            font-weight:900; 
+            background:linear-gradient(90deg,#fff,var(--green-light)); 
+            -webkit-background-clip:text; 
+            -webkit-text-fill-color:transparent; 
+        }
+        .hero-sub { color:var(--text-muted); font-size:13px; margin-top:2px; }
+        .hero-meta { display:flex; gap:20px; margin-top:16px; flex-wrap:wrap; }
+        .hero-meta-item { display:flex; align-items:center; gap:6px; color:var(--text-muted); font-size:12px; }
+        .hero-meta-item span { color:var(--green-light); font-weight:600; }
+
+        .container { max-width:1600px; margin:0 auto; padding:28px 40px; }
+        .section-title { 
+            font-size:18px; 
+            font-weight:800; 
+            color:#fff; 
+            margin-bottom:20px; 
+            padding-left:14px; 
+            border-left:4px solid var(--green); 
+            display:flex; 
+            align-items:center; 
+            gap:10px; 
+        }
+        .section-title .badge { font-size:11px; padding:2px 8px; border-radius:99px; font-weight:700; }
+        .badge-green { background:rgba(0,166,81,0.2); color:var(--green-light); border:1px solid var(--green); }
+        .badge-gold { background:rgba(255,184,0,0.15); color:var(--gold); border:1px solid rgba(255,184,0,0.4); }
+
+        .annual-section { 
+            background:linear-gradient(135deg,rgba(0,166,81,0.08) 0%,rgba(0,166,81,0.03) 100%); 
+            border:1px solid var(--border); 
+            border-radius:20px; 
+            padding:28px 32px; 
+            margin-bottom:32px; 
+            position:relative; 
+            overflow:hidden; 
+        }
+        .annual-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:20px; }
+        .annual-card { 
+            background:var(--card); 
+            border:1px solid var(--border); 
+            border-radius:16px; 
+            padding:20px 16px; 
+            position:relative; 
+            overflow:hidden; 
+        }
+        .annual-card::after { 
+            content:''; 
+            position:absolute; 
+            bottom:0; 
+            left:0; 
+            right:0; 
+            height:3px; 
+            background:var(--green); 
+            opacity:0.7; 
+        }
+        .annual-label { font-size:12px; color:var(--text-muted); margin-bottom:8px; }
+        .annual-current { font-size:28px; font-weight:900; color:var(--green); line-height:1; }
+        .annual-unit { font-size:14px; color:var(--text-muted); margin-left:4px; }
+        .annual-pct { font-size:12px; color:var(--text-muted); margin-top:4px; }
+
+        .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; }
+        .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+        .mb-28 { margin-bottom:28px; }
+
+        .chart-container { position:relative; width:100%; height:350px; }
+
+        .data-table { width:100%; border-collapse:collapse; font-size:13px; }
+        .data-table thead th { 
+            background:var(--card2); 
+            color:var(--green-light); 
+            padding:12px 10px; 
+            text-align:center; 
+            font-weight:700; 
+            position:sticky; 
+            top:0; 
+            border-bottom:2px solid var(--border); 
+        }
+        .data-table tbody td { 
+            padding:10px; 
+            text-align:center; 
+            border-bottom:1px solid rgba(255,255,255,0.04); 
+        }
+        .data-table tbody tr:hover { background:rgba(0,166,81,0.05); }
+        .table-wrap { max-height:500px; overflow-y:auto; }
+
+        .delta { font-size:11px; padding:2px 6px; border-radius:4px; font-weight:600; }
+        .delta-up { background:rgba(0,200,168,0.2); color:#00C8A8; }
+        .delta-down { background:rgba(255,75,75,0.2); color:#FF7070; }
+
+        .insights { 
+            background:var(--card); 
+            border:1px solid var(--border); 
+            border-radius:16px; 
+            padding:24px; 
+            margin-top:24px; 
+        }
+        .insights h3 { color:var(--green-light); font-size:18px; margin-bottom:16px; }
+        .insights ul { list-style:none; padding-left:0; }
+        .insights li { 
+            padding:12px 0; 
+            padding-left:28px; 
+            position:relative; 
+            border-bottom:1px dashed rgba(255,255,255,0.1); 
+            color:var(--text-muted);
+        }
+        .insights li:before { 
+            content:"✓"; 
+            position:absolute; 
+            left:0; 
+            color:var(--green); 
+            font-weight:bold; 
+            font-size:18px; 
+        }
+        .insights li strong { color:#fff; }
+
+        .footer { text-align:center; padding:40px; color:var(--text-muted); font-size:14px; border-top:1px solid var(--border); margin-top:40px; }
+
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:var(--bg); }
+        ::-webkit-scrollbar-thumb { background:var(--green); border-radius:3px; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-top">
+        <div class="hero-logo">泸</div>
+        <div>
+            <div class="hero-title">优居泸州流量增长数据看板</div>
+            <div class="hero-sub">四大维度综合分析：C端漏斗 · IM指标 · 绑定指标 · 分享指标</div>
+        </div>
+    </div>
+    <div class="hero-meta">
+        <div class="hero-meta-item">数据周期 <span>2025-01 ~ 2026-05</span></div>
+        <div class="hero-meta-item">覆盖月份 <span>17个月完整数据</span></div>
+        <div class="hero-meta-item">城市类型 <span>直营</span></div>
+        <div class="hero-meta-item">城市总经理 <span>吴召国</span></div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- 年度核心指标 -->
+    <div class="annual-section">
+        <div class="section-title">
+            年度核心指标
+            <span class="badge badge-green">17个月累计</span>
+        </div>
+        <div class="annual-grid">
+            <div class="annual-card">
+                <div class="annual-label">总活跃用户数</div>
+                <div class="annual-current">103.3<span class="annual-unit">万</span></div>
+                <div class="annual-pct">月均 6.08万</div>
+            </div>
+            <div class="annual-card" style="--progress-color:var(--gold);">
+                <div class="annual-label">总成交数</div>
+                <div class="annual-current" style="color:var(--gold);">1,294<span class="annual-unit">单</span></div>
+                <div class="annual-pct">月均 76单</div>
+            </div>
+            <div class="annual-card" style="--progress-color:var(--blue);">
+                <div class="annual-label">总IM会话</div>
+                <div class="annual-current" style="color:var(--blue);">18,924<span class="annual-unit">次</span></div>
+                <div class="annual-pct">月均 1,113次</div>
+            </div>
+            <div class="annual-card" style="--progress-color:var(--purple);">
+                <div class="annual-label">总分享数</div>
+                <div class="annual-current" style="color:var(--purple);">86.2<span class="annual-unit">万</span></div>
+                <div class="annual-pct">月均 5.07万</div>
+            </div>
+            <div class="annual-card" style="--progress-color:var(--orange);">
+                <div class="annual-label">总推荐数</div>
+                <div class="annual-current" style="color:var(--orange);">5,425<span class="annual-unit">次</span></div>
+                <div class="annual-pct">月均 319次</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 趋势图 -->
+    <div class="card mb-28">
+        <div class="section-title">
+            流量与成交趋势
+            <span class="badge badge-gold">月度走势</span>
+        </div>
+        <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+    <!-- 四大维度图表 -->
+    <div class="grid-2 mb-28">
+        <div class="card">
+            <div class="section-title" style="border-left-color:var(--green);">C端漏斗转化</div>
+            <div class="chart-container">
+                <canvas id="funnelChart"></canvas>
+            </div>
+        </div>
+        <div class="card">
+            <div class="section-title" style="border-left-color:var(--blue);">IM会话趋势</div>
+            <div class="chart-container">
+                <canvas id="imChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-2 mb-28">
+        <div class="card">
+            <div class="section-title" style="border-left-color:var(--orange);">推荐数趋势</div>
+            <div class="chart-container">
+                <canvas id="bindChart"></canvas>
+            </div>
+        </div>
+        <div class="card">
+            <div class="section-title" style="border-left-color:var(--purple);">分享数趋势</div>
+            <div class="chart-container">
+                <canvas id="shareChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 月度数据明细 -->
+    <div class="card mb-28">
+        <div class="section-title">
+            月度数据明细
+            <span class="badge badge-green">完整17个月</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>月份</th>
+                        <th>活跃用户</th>
+                        <th>成交数</th>
+                        <th>转化率</th>
+                        <th>IM会话</th>
+                        <th>分享数</th>
+                        <th>推荐数</th>
+                        <th>环比</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>2025-01</strong></td><td>15,571</td><td>1</td><td>0.006%</td><td>436</td><td>27,657</td><td>10</td><td>-</td></tr>
+                    <tr><td><strong>2025-02</strong></td><td>24,823</td><td>4</td><td>0.016%</td><td>812</td><td>51,323</td><td>15</td><td><span class="delta delta-up">+59%</span></td></tr>
+                    <tr><td><strong>2025-03</strong></td><td>27,846</td><td>35</td><td>0.126%</td><td>1,230</td><td>54,044</td><td>50</td><td><span class="delta delta-up">+12%</span></td></tr>
+                    <tr><td><strong>2025-04</strong></td><td>68,340</td><td>47</td><td>0.069%</td><td>964</td><td>49,173</td><td>1,418</td><td><span class="delta delta-up">+145%</span></td></tr>
+                    <tr><td><strong>2025-05</strong></td><td>75,416</td><td>79</td><td>0.105%</td><td>1,061</td><td>51,104</td><td>1,194</td><td><span class="delta delta-up">+10%</span></td></tr>
+                    <tr><td><strong>2025-06</strong></td><td>74,796</td><td>85</td><td>0.114%</td><td>1,525</td><td>52,781</td><td>576</td><td><span class="delta delta-down">-1%</span></td></tr>
+                    <tr><td><strong>2025-07</strong></td><td>63,588</td><td>104</td><td>0.164%</td><td>1,590</td><td>59,548</td><td>415</td><td><span class="delta delta-down">-15%</span></td></tr>
+                    <tr><td><strong>2025-08</strong></td><td>57,121</td><td>89</td><td>0.156%</td><td>1,207</td><td>51,881</td><td>459</td><td><span class="delta delta-down">-10%</span></td></tr>
+                    <tr><td><strong>2025-09</strong></td><td>59,918</td><td>80</td><td>0.134%</td><td>1,342</td><td>52,049</td><td>1,369</td><td><span class="delta delta-up">+5%</span></td></tr>
+                    <tr><td><strong>2025-10</strong></td><td>63,414</td><td>102</td><td>0.161%</td><td>1,230</td><td>53,786</td><td>212</td><td><span class="delta delta-up">+6%</span></td></tr>
+                    <tr><td><strong>2025-11</strong></td><td>124,876</td><td>83</td><td>0.066%</td><td>1,067</td><td>49,352</td><td>136</td><td><span class="delta delta-up">+97%</span></td></tr>
+                    <tr><td><strong>2025-12</strong></td><td>68,763</td><td>70</td><td>0.102%</td><td>956</td><td>50,373</td><td>140</td><td><span class="delta delta-down">-45%</span></td></tr>
+                    <tr><td><strong>2026-01</strong></td><td>67,894</td><td>74</td><td>0.109%</td><td>1,242</td><td>53,880</td><td>131</td><td><span class="delta delta-down">-1%</span></td></tr>
+                    <tr><td><strong>2026-02</strong></td><td>50,020</td><td>90</td><td>0.180%</td><td>801</td><td>40,343</td><td>75</td><td><span class="delta delta-down">-26%</span></td></tr>
+                    <tr><td><strong>2026-03</strong></td><td>74,255</td><td>141</td><td>0.190%</td><td>1,544</td><td>73,814</td><td>141</td><td><span class="delta delta-up">+48%</span></td></tr>
+                    <tr><td><strong>2026-04</strong></td><td>64,538</td><td>109</td><td>0.169%</td><td>1,240</td><td>65,597</td><td>143</td><td><span class="delta delta-down">-13%</span></td></tr>
+                    <tr><td><strong>2026-05</strong></td><td>51,804</td><td>101</td><td>0.195%</td><td>1,139</td><td>53,976</td><td>88</td><td><span class="delta delta-down">-20%</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 综合洞察 -->
+    <div class="insights">
+        <h3>📊 四大维度综合洞察</h3>
+        <ul>
+            <li><strong>C端漏斗：</strong>流量规模103万+，转化率从0.006%提升至0.195%，提升32倍。</li>
+            <li><strong>IM响应：</strong>月均1,113次会话，1分钟响应率6%左右，响应效率有待提升。</li>
+            <li><strong>绑定推广：</strong>4-5月推荐爆发（1,418次），后续回落，需建立持续激励机制。</li>
+            <li><strong>分享传播：</strong>86万次分享带来大量流量，3月分享数73,814次达峰值。</li>
+            <li><strong>协同效应：</strong>3月各指标同步达峰值（活跃74,255、成交141、分享73,814），协同效应显著。</li>
+        </ul>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>优居集团 · 效率改革部 · 数据驱动增长</p>
+    <p style="margin-top:8px; font-size:12px;">本报告基于 count_all_statement 工具导出的真实业务数据生成 | 生成时间：2026年5月26日</p>
+</div>
+
+<script>
+    // 趋势图
+    const trendCtx = document.getElementById('trendChart').getContext('2d');
+    new Chart(trendCtx, {
+        type: 'line',
+        data: {
+            labels: ['2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05'],
+            datasets: [{
+                label: '活跃用户',
+                data: [15571,24823,27846,68340,75416,74796,63588,57121,59918,63414,124876,68763,67894,50020,74255,64538,51804],
+                borderColor: '#00A651',
+                backgroundColor: 'rgba(0,166,81,0.1)',
+                fill: true,
+                tension: 0.4,
+                yAxisID: 'y'
+            }, {
+                label: '成交数',
+                data: [1,4,35,47,79,85,104,89,80,102,83,70,74,90,141,109,101],
+                borderColor: '#FFB800',
+                backgroundColor: 'rgba(255,184,0,0.1)',
+                fill: true,
+                tension: 0.4,
+                yAxisID: 'y1'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { labels: { color: '#E8F4F2' } } },
+            scales: {
+                x: { ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                y: { type: 'linear', display: true, position: 'left', ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                y1: { type: 'linear', display: true, position: 'right', ticks: { color: '#7A9E9A' }, grid: { drawOnChartArea: false } }
+            }
+        }
+    });
+
+    // 漏斗图
+    const funnelCtx = document.getElementById('funnelChart').getContext('2d');
+    new Chart(funnelCtx, {
+        type: 'bar',
+        data: {
+            labels: ['活跃用户','商机数','成交数'],
+            datasets: [{
+                label: '累计数据',
+                data: [1032983, 76781, 1294],
+                backgroundColor: ['#00A651', '#2196F3', '#FFB800'],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { type: 'logarithmic', ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                x: { ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+            }
+        }
+    });
+
+    // IM图
+    const imCtx = document.getElementById('imChart').getContext('2d');
+    new Chart(imCtx, {
+        type: 'line',
+        data: {
+            labels: ['2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05'],
+            datasets: [{
+                label: 'IM会话数',
+                data: [436,812,1230,964,1061,1525,1590,1207,1342,1230,1067,956,1242,801,1544,1240,1139],
+                borderColor: '#2196F3',
+                backgroundColor: 'rgba(33,150,243,0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#E8F4F2' } } },
+            scales: {
+                x: { ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                y: { ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+            }
+        }
+    });
+
+    // 绑定图
+    const bindCtx = document.getElementById('bindChart').getContext('2d');
+    new Chart(bindCtx, {
+        type: 'bar',
+        data: {
+            labels: ['2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05'],
+            datasets: [{
+                label: '推荐数',
+                data: [10,15,50,1418,1194,576,415,459,1369,212,136,140,131,75,141,143,88],
+                backgroundColor: '#FF9800',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#E8F4F2' } } },
+            scales: {
+                x: { ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                y: { ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+            }
+        }
+    });
+
+    // 分享图
+    const shareCtx = document.getElementById('shareChart').getContext('2d');
+    new Chart(shareCtx, {
+        type: 'line',
+        data: {
+            labels: ['2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05'],
+            datasets: [{
+                label: '分享数',
+                data: [27657,51323,54044,49173,51104,52781,59548,51881,52049,53786,49352,50373,53880,40343,73814,65597,53976],
+                borderColor: '#9C27B0',
+                backgroundColor: 'rgba(156,39,176,0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#E8F4F2' } } },
+            scales: {
+                x: { ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                y: { ticks: { color: '#7A9E9A' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

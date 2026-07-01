@@ -1,0 +1,1 @@
+../memory/franchising-sync-rules.md

@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkBuddy 房产中介门店提效实战</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg-dark: #1A1A2E;
+    --bg-darker: #12121f;
+    --teal: #0D9488;
+    --teal-light: #5EEAD4;
+    --teal-dark: #0a7a70;
+    --white: #FFFFFF;
+    --muted: #94A3B8;
+    --gray: #64748B;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.1);
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --blue: #3B82F6;
+    --purple: #A855F7;
+    --pink: #EC4899;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-dark);
+    color: var(--white);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .slide-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 60px 90px;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .slide.exit-left {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  .nav-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1000;
+    background: rgba(18,18,31,0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 50px;
+    padding: 8px 20px;
+  }
+
+  .nav-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover { background: var(--teal); border-color: var(--teal); }
+  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .slide-counter { font-size: 13px; color: var(--muted); min-width: 56px; text-align: center; }
+
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    transition: width 0.3s; z-index: 1001;
+  }
+
+  .keyboard-hint {
+    position: fixed; top: 16px; right: 24px; font-size: 12px; color: var(--gray); z-index: 999;
+    display: flex; gap: 6px; align-items: center;
+  }
+
+  .key {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border: 1px solid var(--card-border); border-radius: 5px;
+    background: var(--card-bg); font-size: 11px;
+  }
+
+  /* Slide styles */
+  .title-slide { text-align: center; background: radial-gradient(ellipse at 30% 50%, rgba(13,148,136,0.15) 0%, transparent 60%); }
+  .title-slide h1 { font-size: 44px; font-weight: 900; line-height: 1.3; margin-bottom: 16px; }
+  .title-slide h1 .highlight {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .title-slide .subtitle { font-size: 20px; color: var(--muted); font-weight: 300; }
+  .title-slide .meta { font-size: 15px; color: var(--gray); margin-top: 24px; }
+
+  .slide-header { width: 100%; max-width: 1100px; margin-bottom: 28px; }
+  .slide-header h2 { font-size: 32px; font-weight: 700; margin-bottom: 6px; }
+  .slide-header h2 .highlight {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .slide-header .section-tag { font-size: 13px; color: var(--teal-light); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .slide-header p { font-size: 16px; color: var(--muted); }
+
+  .slide-content { width: 100%; max-width: 1100px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+  .cards-grid { display: grid; gap: 14px; width: 100%; }
+  .cards-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px;
+    transition: all 0.3s;
+  }
+  .card:hover { border-color: var(--teal); background: rgba(13,148,136,0.08); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 12px; }
+  .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .chat-bubble {
+    background: rgba(13,148,136,0.12); border: 1px solid rgba(13,148,136,0.25);
+    border-radius: 12px; padding: 14px 18px; font-size: 14px; line-height: 1.6; margin: 6px 0;
+  }
+  .chat-bubble .label { font-size: 12px; color: var(--teal-light); margin-bottom: 4px; font-weight: 600; }
+
+  .test-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark)); border: none; border-radius: 8px;
+    color: var(--white); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    margin-top: 12px; font-family: inherit;
+  }
+  .test-btn:hover { background: linear-gradient(135deg, var(--teal-light), var(--teal)); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(13,148,136,0.4); }
+  .test-btn .arrow { transition: transform 0.2s; }
+  .test-btn:hover .arrow { transform: translateX(4px); }
+
+  .test-section {
+    display: flex; gap: 10px; align-items: center; margin-top: 14px; padding-top: 14px;
+    border-top: 1px dashed var(--card-border); flex-wrap: wrap;
+  }
+  .test-section .test-label { font-size: 12px; color: var(--gray); font-weight: 500; }
+
+  .comparison { display: flex; gap: 30px; align-items: center; width: 100%; }
+  .comparison .old { flex: 1; text-align: center; opacity: 0.5; }
+  .comparison .new { flex: 1; text-align: center; }
+  .comparison .time { font-size: 40px; font-weight: 900; }
+  .comparison .arrow-big { font-size: 40px; color: var(--teal-light); }
+  .comparison .label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  .flow-steps { display: flex; gap: 10px; align-items: stretch; width: 100%; }
+  .flow-step {
+    flex: 1; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
+    padding: 16px; text-align: center; position: relative;
+  }
+  .flow-step .step-num {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: var(--white);
+    font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;
+  }
+  .flow-step h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .flow-step p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .flow-step::after {
+    content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+    font-size: 20px; color: var(--teal);
+  }
+  .flow-step:last-child::after { display: none; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+
+  .scene-card { padding: 16px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; }
+  .scene-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--teal-light); }
+  .scene-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .scene-card li { font-size: 13px; color: var(--muted); padding-left: 16px; position: relative; }
+  .scene-card li::before { content: '•'; position: absolute; left: 2px; color: var(--teal); }
+
+  .task-item {
+    display: flex; align-items: center; gap: 16px; padding: 16px;
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; transition: all 0.3s;
+  }
+  .task-item:hover { border-color: var(--teal); background: rgba(13,148,136,0.08); }
+  .task-time { font-size: 28px; font-weight: 900; color: var(--teal-light); min-width: 70px; text-align: center; }
+  .task-arrow { font-size: 20px; color: var(--gray); }
+  .task-body { flex: 1; }
+  .task-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .task-body p { font-size: 12px; color: var(--muted); }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 16px;
+    font-size: 12px; font-weight: 600;
+  }
+  .status-badge.running { background: rgba(34,197,94,0.15); color: var(--success); }
+  .status-badge.running::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .honest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+  .honest-section { padding: 20px; border-radius: 14px; }
+  .honest-section.can-do { background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.2); }
+  .honest-section.cannot-do { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.2); }
+  .honest-section h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .honest-section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .honest-section li { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+
+  .steps-path { display: flex; gap: 0; width: 100%; align-items: stretch; }
+  .step-card { flex: 1; text-align: center; padding: 24px 16px; position: relative; }
+  .step-card .num { font-size: 40px; font-weight: 900; color: var(--teal); opacity: 0.3; margin-bottom: 10px; }
+  .step-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .step-card p { font-size: 13px; color: var(--muted); }
+  .step-card::after { content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background: var(--card-border); }
+  .step-card:last-child::after { display: none; }
+
+  .final-slide { text-align: center; background: radial-gradient(ellipse at 70% 50%, rgba(13,148,136,0.15) 0%, transparent 60%); }
+  .final-slide h2 { font-size: 38px; font-weight: 900; margin-bottom: 12px; }
+  .final-slide .tagline { font-size: 22px; color: var(--teal-light); font-weight: 300; }
+
+  .toc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; max-width: 900px; }
+  .toc-item {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .toc-item:hover { border-color: var(--teal); background: rgba(13,148,136,0.08); transform: translateY(-2px); }
+  .toc-item .toc-num { font-size: 30px; font-weight: 900; color: var(--teal); opacity: 0.5; margin-bottom: 6px; }
+  .toc-item h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .toc-item p { font-size: 13px; color: var(--muted); }
+
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { background: rgba(13,148,136,0.15); padding: 10px 14px; text-align: left; font-size: 13px; font-weight: 600; color: var(--teal-light); border-bottom: 2px solid var(--teal); }
+  .data-table td { padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--card-border); color: var(--muted); }
+  .data-table tr:hover td { background: var(--card-bg); }
+
+  .msg-type { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; }
+  .msg-type .msg-icon { font-size: 24px; width: 44px; height: 44px; background: rgba(13,148,136,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .msg-type h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .msg-type p { font-size: 12px; color: var(--muted); }
+
+  .role-badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 600; margin-bottom: 8px;
+  }
+  .role-badge.manager { background: rgba(59,130,246,0.15); color: var(--blue); }
+  .role-badge.agent { background: rgba(168,85,247,0.15); color: var(--purple); }
+  .role-badge.store { background: rgba(236,72,153,0.15); color: var(--pink); }
+
+  .metric-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
+    padding: 18px; text-align: center;
+  }
+  .metric-card .metric-value { font-size: 32px; font-weight: 900; margin: 6px 0; }
+  .metric-card .metric-label { font-size: 12px; color: var(--muted); }
+
+  .feature-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .feature-tag { font-size: 11px; padding: 3px 8px; background: rgba(13,148,136,0.1); border-radius: 5px; color: var(--teal-light); }
+
+  .timeline { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .timeline-item { display: flex; gap: 16px; align-items: flex-start; }
+  .timeline-time { font-size: 13px; font-weight: 700; color: var(--teal-light); min-width: 50px; text-align: right; padding-top: 2px; }
+  .timeline-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 5px; position: relative; }
+  .timeline-dot::after { content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 1px; height: 30px; background: var(--card-border); }
+  .timeline-item:last-child .timeline-dot::after { display: none; }
+  .timeline-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .timeline-body p { font-size: 12px; color: var(--muted); }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .slide { padding: 30px 20px 80px; }
+    .title-slide h1 { font-size: 28px; }
+    .cards-grid.cols-3, .cards-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+    .comparison { flex-direction: column; gap: 16px; }
+    .flow-steps { flex-direction: column; }
+    .flow-step::after { display: none; }
+    .two-col, .honest-grid { grid-template-columns: 1fr; }
+    .steps-path { flex-direction: column; }
+    .step-card::after { display: none; }
+    .toc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="keyboard-hint"><span class="key">←</span><span class="key">→</span> 切换</div>
+
+<div class="slide-container" id="slideContainer">
+
+  <!-- 1: Title -->
+  <div class="slide active title-slide" data-slide="1">
+    <div style="font-size: 56px; margin-bottom: 20px;">🏠</div>
+    <h1>当一个<span class="highlight">AI</span>住进门店</h1>
+    <div class="subtitle">—— WorkBuddy 房产中介门店提效实战</div>
+    <div class="meta">优居集团 · 2026年6月</div>
+  </div>
+
+  <!-- 2: TOC -->
+  <div class="slide" data-slide="2">
+    <div class="slide-header"><h2>目 录</h2></div>
+    <div class="toc-grid">
+      <div class="toc-item" onclick="goToSlide(3)"><div class="toc-num">01</div><h3>认识 WorkBuddy</h3><p>住在企微里的数字同事</p></div>
+      <div class="toc-item" onclick="goToSlide(5)"><div class="toc-num">02</div><h3>核心能力全景图</h3><p>七大提效场景</p></div>
+      <div class="toc-item" onclick="goToSlide(8)"><div class="toc-num">03</div><h3>店长实战场景</h3><p>门店管理的一天</p></div>
+      <div class="toc-item" onclick="goToSlide(14)"><div class="toc-num">04</div><h3>经纪人实战场景</h3><p>个人提效的一天</p></div>
+      <div class="toc-item" onclick="goToSlide(20)"><div class="toc-num">05</div><h3>门店运营场景</h3><p>团队协作与自动化</p></div>
+      <div class="toc-item" onclick="goToSlide(24)"><div class="toc-num">06</div><h3>效率总结</h3><p>每天省1-2小时</p></div>
+    </div>
+  </div>
+
+  <!-- 3: 认识 WorkBuddy -->
+  <div class="slide" data-slide="3">
+    <div class="slide-header">
+      <div class="section-tag">PART 01</div>
+      <h2>认识 <span class="highlight">WorkBuddy</span></h2>
+      <p>不是APP，是住在企业微信里的数字同事</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-4">
+        <div class="card"><div class="icon">🤖</div><h3>AI 智能体</h3><p>不用下载、不用登录<br>打开企微就能对话</p></div>
+        <div class="card"><div class="icon">⚡</div><h3>零门槛</h3><p>会发微信就会用<br>零学习成本</p></div>
+        <div class="card"><div class="icon">🕐</div><h3>7×24 在线</h3><p>全天候值守<br>不休息、不请假</p></div>
+        <div class="card"><div class="icon">💬</div><h3>不用写代码</h3><p>不用IT团队<br>不用买服务器</p></div>
+      </div>
+      <div class="comparison" style="margin-top: 12px;">
+        <div class="old"><div class="time" style="color: var(--danger); font-size: 32px;">半天</div><div class="label">找数据员 → 导数据 → 做表</div></div>
+        <div class="arrow-big">→</div>
+        <div class="new"><div class="time" style="color: var(--teal-light); font-size: 32px;">1分钟</div><div class="label">一句话对话，立刻出结果</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4: 能力全景图 -->
+  <div class="slide" data-slide="4">
+    <div class="slide-header">
+      <div class="section-tag">PART 02</div>
+      <h2>核心能力<span class="highlight">全景图</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-4">
+        <div class="card"><div class="icon">📊</div><h3>数据查询</h3><p>一句话出报表</p></div>
+        <div class="card"><div class="icon">✅</div><h3>任务管理</h3><p>创建/跟进/提醒</p></div>
+        <div class="card"><div class="icon">📅</div><h3>会议安排</h3><p>查闲忙+约会议</p></div>
+        <div class="card"><div class="icon">💬</div><h3>消息通知</h3><p>文本/图片/卡片</p></div>
+        <div class="card"><div class="icon">📋</div><h3>智能表格</h3><p>自动建表/填数据</p></div>
+        <div class="card"><div class="icon">📄</div><h3>文档管理</h3><p>读取/创建/编辑</p></div>
+        <div class="card"><div class="icon">⚙️</div><h3>自动化任务</h3><p>定时执行+推送</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5: 能力1-数据查询 -->
+  <div class="slide" data-slide="5">
+    <div class="slide-header">
+      <div class="section-tag">能力一</div>
+      <h2><span class="highlight">数据查询</span>与报表导出</h2>
+    </div>
+    <div class="slide-content">
+      <div class="comparison">
+        <div class="old"><div class="time" style="color: var(--danger); font-size: 32px;">半天</div><div class="label">找数据员 → 导数据 → 做表</div></div>
+        <div class="arrow-big">→</div>
+        <div class="new"><div class="time" style="color: var(--teal-light); font-size: 32px;">1分钟</div><div class="label">一句话对话，立刻出结果</div></div>
+      </div>
+      <div class="chat-bubble"><div class="label">💬 场景演示</div>帮我查一下北京截止昨天的二手签单量<br><br><strong style="color: var(--teal-light);">北京 6月1-15日 二手签单量：</strong><br>• 合计：27单 &nbsp;|&nbsp; 买卖：27单 &nbsp;|&nbsp; 代办：0单</div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我查一下北京截止昨天的二手签单量')">测试数据查询 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6: 能力2-任务管理 -->
+  <div class="slide" data-slide="6">
+    <div class="slide-header">
+      <div class="section-tag">能力二</div>
+      <h2><span class="highlight">任务创建</span>与跟进</h2>
+    </div>
+    <div class="slide-content">
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-num">1</div><h4>创建待办</h4><p>指定执行人和截止时间</p></div>
+        <div class="flow-step"><div class="step-num">2</div><h4>到期提醒</h4><p>自动提醒不再靠人催</p></div>
+        <div class="flow-step"><div class="step-num">3</div><h4>完成确认</h4><p>执行人标记完成</p></div>
+        <div class="flow-step"><div class="step-num">4</div><h4>进度汇总</h4><p>谁做了谁没做一目了然</p></div>
+      </div>
+      <div class="chat-bubble"><div class="label">📝 典型对话</div>「给王五创建一个待办：明天下午跟进XX小区业主」<br>「查一下我有哪些未完成的任务」</div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('给我创建一个待办：明天下午3点回访客户')">测试任务创建 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7: 能力3-会议+消息 -->
+  <div class="slide" data-slide="7">
+    <div class="slide-header">
+      <div class="section-tag">能力三 & 四</div>
+      <h2><span class="highlight">会议安排</span> + <span class="highlight">消息通知</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="two-col">
+        <div>
+          <h4 style="font-size: 15px; margin-bottom: 12px;">📅 会议管理</h4>
+          <div class="cards-grid" style="gap: 8px;">
+            <div class="card"><h3>🔍 查闲忙</h3><p>查询多人空闲时段</p></div>
+            <div class="card"><h3>📅 创建会议</h3><p>设置标题时间地点</p></div>
+            <div class="card"><h3>🔔 自动提醒</h3><p>会前通知参与人</p></div>
+          </div>
+          <div class="chat-bubble" style="margin-top: 10px;"><div class="label">💬</div>「帮我查一下明天下午谁有空」</div>
+          <button class="test-btn" onclick="testFeature('帮我查一下明天下午谁有空')">测试会议 <span class="arrow">→</span></button>
+        </div>
+        <div>
+          <h4 style="font-size: 15px; margin-bottom: 12px;">💬 消息通知</h4>
+          <div class="cards-grid" style="gap: 8px;">
+            <div class="msg-type"><div class="msg-icon">📝</div><div><h4>文本消息</h4><p>通知、提醒、公告</p></div></div>
+            <div class="msg-type"><div class="msg-icon">🖼️</div><div><h4>图片消息</h4><p>数据截图、喜报</p></div></div>
+            <div class="msg-type"><div class="msg-icon">🃏</div><div><h4>模板卡片</h4><p>投票、方案选择</p></div></div>
+          </div>
+          <div class="chat-bubble" style="margin-top: 10px;"><div class="label">💬</div>「把这条通知发给全店所有人」</div>
+          <button class="test-btn" onclick="testFeature('给我发一个模板卡片，让我选择方案')">测试消息 <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8: 店长一天开始 -->
+  <div class="slide" data-slide="8">
+    <div class="slide-header">
+      <div class="section-tag">PART 03</div>
+      <h2><span class="highlight">店长</span>实战场景</h2>
+      <p>从开门到打烊，AI 全程辅助门店管理</p>
+    </div>
+    <div class="slide-content">
+      <span class="role-badge manager">👔 店长视角</span>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">07:00</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>☀️ 早安自动推送</h4><p>激励语 + 昨日门店关键数据自动发到业务群</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">08:30</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>📊 晨会数据速览</h4><p>一句话导出昨日门店签单量、带看量、新增商机</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">09:00</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>✅ 任务分配与跟进</h4><p>给每个经纪人分配今日重点跟进客户，设置截止时间</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">10:00</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>📅 会议安排</h4><p>查看团队闲忙，安排下午的培训/复盘会议</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">14:00</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>📋 客户跟进表管理</h4><p>自动建表记录重点客户，看板视图跟踪跟进状态</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">18:00</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>📄 日报汇总</h4><p>自动收集经纪人日报，生成门店日报推送到大群</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9: 店长场景1-晨会数据 -->
+  <div class="slide" data-slide="9">
+    <div class="slide-header">
+      <span class="role-badge manager">👔 店长视角</span>
+      <div class="section-tag">场景 1</div>
+      <h2>晨会<span class="highlight">数据速览</span></h2>
+      <p>不用等数据员，一句话拿到门店昨日核心指标</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-3">
+        <div class="metric-card"><div class="metric-value" style="color: var(--teal-light);">12</div><div class="metric-label">昨日签单量（单）</div></div>
+        <div class="metric-card"><div class="metric-value" style="color: var(--blue);">45</div><div class="metric-label">昨日带看量（次）</div></div>
+        <div class="metric-card"><div class="metric-value" style="color: var(--purple);">128</div><div class="metric-label">新增商机数</div></div>
+        <div class="metric-card"><div class="metric-value" style="color: var(--warning);">85%</div><div class="metric-label">线上商机转化率</div></div>
+        <div class="metric-card"><div class="metric-value" style="color: var(--pink);">6</div><div class="metric-label">新增委托量</div></div>
+        <div class="metric-card"><div class="metric-value" style="color: var(--success);">3</div><div class="metric-label">线上成交占比</div></div>
+      </div>
+      <div class="chat-bubble">
+        <div class="label">💬 店长说</div>
+        帮我查一下望京门店昨天的关键数据：签单量、带看量、新增商机<br><br>
+        <strong style="color: var(--teal-light);">✅ 望京门店 昨日数据：</strong><br>
+        • 签单量：12单（二手房9单，新房2单，租房1单）<br>
+        • 带看量：45次（二手房32次，新房8次，租房5次）<br>
+        • 新增商机：128条
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我查一下望京门店昨天的签单量、带看量和新增商机')">测试晨会数据 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10: 店长场景2-任务分配 -->
+  <div class="slide" data-slide="10">
+    <div class="slide-header">
+      <span class="role-badge manager">👔 店长视角</span>
+      <div class="section-tag">场景 2</div>
+      <h2>一键<span class="highlight">任务分配</span></h2>
+      <p>给团队每个人安排今日重点，自动跟进完成情况</p>
+    </div>
+    <div class="slide-content">
+      <div class="chat-bubble">
+        <div class="label">💬 店长说</div>
+        给张三创建一个待办：今天跟进XX小区3号楼的业主王先生，了解最新报价意向，截止下午5点
+      </div>
+      <div class="flow-steps" style="margin-top: 12px;">
+        <div class="flow-step"><div class="step-num">1</div><h4>分配任务</h4><p>指定执行人<br>设置截止时间</p></div>
+        <div class="flow-step"><div class="step-num">2</div><h4>自动提醒</h4><p>到期前1小时<br>自动提醒执行人</p></div>
+        <div class="flow-step"><div class="step-num">3</div><h4>完成确认</h4><p>执行人标记完成<br>自动同步给店长</p></div>
+        <div class="flow-step"><div class="step-num">4</div><h4>汇总查看</h4><p>随时查询全店<br>任务完成进度</p></div>
+      </div>
+      <div class="chat-bubble">
+        <div class="label">💬 店长说</div>
+        查一下今天店里有哪些任务还没完成
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('给张三创建一个待办：今天跟进XX小区业主，截止下午5点')">测试任务分配 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11: 店长场景3-会议+通知 -->
+  <div class="slide" data-slide="11">
+    <div class="slide-header">
+      <span class="role-badge manager">👔 店长视角</span>
+      <div class="section-tag">场景 3</div>
+      <h2>团队会议 & <span class="highlight">全店通知</span></h2>
+      <p>查闲忙、约会议、发通知，一气呵成</p>
+    </div>
+    <div class="slide-content">
+      <div class="two-col">
+        <div>
+          <h4 style="margin-bottom: 10px;">📅 会议安排</h4>
+          <div class="chat-bubble"><div class="label">💬</div>帮我查一下今天下午张三、李四、王五谁有空，安排一个30分钟的新人培训会议</div>
+          <div style="margin-top: 8px;">
+            <span class="feature-tag">查多人闲忙</span>
+            <span class="feature-tag">自动推荐时间</span>
+            <span class="feature-tag">一键创建会议</span>
+            <span class="feature-tag">会前自动提醒</span>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 10px;">📢 全店通知</h4>
+          <div class="chat-bubble"><div class="label">💬</div>把这个通知发到全店所有人：明天开始执行新的带看流程，请大家注意查看</div>
+          <div style="margin-top: 8px;">
+            <span class="feature-tag">一键全员触达</span>
+            <span class="feature-tag">已读未读统计</span>
+            <span class="feature-tag">支持图片/文件</span>
+            <span class="feature-tag">模板卡片投票</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我查一下今天下午谁有空，安排一个30分钟的会议')">测试会议安排 <span class="arrow">→</span></button>
+        <button class="test-btn" onclick="testFeature('帮我发一个通知给全店：明天开始执行新的带看流程')">测试全店通知 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12: 店长场景4-客户管理表 -->
+  <div class="slide" data-slide="12">
+    <div class="slide-header">
+      <span class="role-badge manager">👔 店长视角</span>
+      <div class="section-tag">场景 4</div>
+      <h2><span class="highlight">客户跟进表</span>自动管理</h2>
+      <p>一句话建表，看板视图跟踪每个客户的跟进状态</p>
+    </div>
+    <div class="slide-content">
+      <div class="chat-bubble">
+        <div class="label">💬 店长说</div>
+        帮我建一个门店重点客户跟进表，包含客户姓名、联系电话、意向小区、预算范围、跟进状态、负责人、下次跟进时间
+      </div>
+      <table class="data-table" style="margin-top: 12px;">
+        <thead><tr><th>客户姓名</th><th>意向小区</th><th>预算</th><th>跟进状态</th><th>负责人</th><th>下次跟进</th></tr></thead>
+        <tbody>
+          <tr><td>王先生</td><td>望京西园</td><td>500-600万</td><td>🟡 跟进中</td><td>张三</td><td>6/18</td></tr>
+          <tr><td>李女士</td><td>澳洲康都</td><td>350-400万</td><td>🟢 已签约</td><td>李四</td><td>-</td></tr>
+          <tr><td>赵先生</td><td>融科橄榄城</td><td>800-900万</td><td>🔴 待初次沟通</td><td>王五</td><td>6/17</td></tr>
+          <tr><td>刘女士</td><td>国风北京</td><td>200-250万</td><td>🟡 跟进中</td><td>张三</td><td>6/19</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 8px;">
+        <span class="feature-tag">自动建表</span>
+        <span class="feature-tag">看板视图</span>
+        <span class="feature-tag">甘特图</span>
+        <span class="feature-tag">团队协作</span>
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我建一个重点客户跟进表，包含客户姓名、意向小区、预算范围、跟进状态、负责人')">测试客户表 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13: 店长场景5-日报汇总 -->
+  <div class="slide" data-slide="13">
+    <div class="slide-header">
+      <span class="role-badge manager">👔 店长视角</span>
+      <div class="section-tag">场景 5</div>
+      <h2><span class="highlight">门店日报</span>自动汇总</h2>
+      <p>自动收集全员日报，生成门店总结推送到大群</p>
+    </div>
+    <div class="slide-content">
+      <div class="chat-bubble">
+        <div class="label">💬 每天 18:00 自动执行</div>
+        <strong style="color: var(--teal-light);">📋 望京门店日报 · 6月17日</strong><br><br>
+        📊 今日数据：签单 3单 | 带看 12次 | 新增商机 28条<br>
+        👥 团队表现：<br>
+        • 张三：签单1单，带看4次，跟进客户8人<br>
+        • 李四：签单1单，带看3次，跟进客户5人<br>
+        • 王五：签单1单，带看5次，跟进客户6人<br>
+        ⚠️ 待关注：赵先生的大单还在洽谈中，需重点跟进
+      </div>
+      <div class="task-item">
+        <div class="task-time">18:00</div>
+        <div class="task-arrow">→</div>
+        <div class="task-body"><h4>GERD智能日报</h4><p>自动汇总全员数据并推送到企微群</p></div>
+        <span class="status-badge running">运行中</span>
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我查询一下今天的门店日报数据')">测试日报汇总 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14: 经纪人一天开始 -->
+  <div class="slide" data-slide="14">
+    <div class="slide-header">
+      <div class="section-tag">PART 04</div>
+      <h2><span class="highlight">经纪人</span>实战场景</h2>
+      <p>一个AI助手，让每个经纪人都成为超级个体</p>
+    </div>
+    <div class="slide-content">
+      <span class="role-badge agent">🧑‍💼 经纪人视角</span>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">08:00</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>📋 今日任务清单</h4><p>查看今日待办：回访客户、带看安排、跟进房源</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">09:30</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>📊 个人数据看板</h4><p>查看本月签单量、带看量、商机转化等个人指标</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">10:00</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>📞 客户回访提醒</h4><p>自动提醒该回访的客户，不再遗漏任何一个机会</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">14:00</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>🏠 带看准备</h4><p>快速查询周边配套、小区数据，生成带看话术</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">16:00</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>✍️ 朋友圈文案</h4><p>一键生成优质房源朋友圈文案+配图建议</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">18:30</div><div class="timeline-dot"></div>
+          <div class="timeline-body"><h4>📝 今日工作记录</h4><p>语音输入今日工作，自动生成结构化日报</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15: 经纪人场景1-个人数据 -->
+  <div class="slide" data-slide="15">
+    <div class="slide-header">
+      <span class="role-badge agent">🧑‍💼 经纪人视角</span>
+      <div class="section-tag">场景 1</div>
+      <h2>个人<span class="highlight">数据看板</span></h2>
+      <p>随时查看自己的业绩进度，不用等月底报表</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-4">
+        <div class="metric-card"><div class="metric-value" style="color: var(--teal-light);">5</div><div class="metric-label">本月签单（单）</div></div>
+        <div class="metric-card"><div class="metric-value" style="color: var(--blue);">38</div><div class="metric-label">本月带看（次）</div></div>
+        <div class="metric-card"><div class="metric-value" style="color: var(--purple);">156</div><div class="metric-label">本月新增商机</div></div>
+        <div class="metric-card"><div class="metric-value" style="color: var(--success);">3.2%</div><div class="metric-label">商机转化率</div></div>
+      </div>
+      <div class="chat-bubble">
+        <div class="label">💬 经纪人说</div>
+        帮我查一下我这个月截止目前的签单量和带看量<br><br>
+        <strong style="color: var(--teal-light);">✅ 张三 6月数据：</strong><br>
+        • 签单量：5单（二手房3单，新房1单，租房1单）<br>
+        • 带看量：38次 &nbsp;|&nbsp; 目标：50次 &nbsp;|&nbsp; 完成率：76%<br>
+        • 新增商机：156条 &nbsp;|&nbsp; 转化率：3.2%
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我查一下我这个月截止目前的签单量和带看量')">测试个人数据 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16: 经纪人场景2-客户回访 -->
+  <div class="slide" data-slide="16">
+    <div class="slide-header">
+      <span class="role-badge agent">🧑‍💼 经纪人视角</span>
+      <div class="section-tag">场景 2</div>
+      <h2>客户<span class="highlight">回访提醒</span></h2>
+      <p>不错过任何一个跟进机会，客户关系不断线</p>
+    </div>
+    <div class="slide-content">
+      <div class="chat-bubble">
+        <div class="label">💬 经纪人说</div>
+        帮我创建一个待办：后天下午回访上个月看房的刘姐，意向是望京西园两居，预算400万
+      </div>
+      <div class="task-item">
+        <div class="task-time" style="font-size: 20px;">📞</div>
+        <div class="task-body">
+          <h4>刘女士 - 望京西园</h4>
+          <p>预算400万 · 两居室 · 上月已带看2次 · 待回访确认意向</p>
+        </div>
+        <span class="status-badge running">待回访</span>
+      </div>
+      <div class="task-item">
+        <div class="task-time" style="font-size: 20px;">📞</div>
+        <div class="task-body">
+          <h4>赵先生 - 融科橄榄城</h4>
+          <p>预算800万 · 三居室 · 上周带看 · 待确认报价</p>
+        </div>
+        <span class="status-badge running">待回访</span>
+      </div>
+      <div class="task-item">
+        <div class="task-time" style="font-size: 20px;">📞</div>
+        <div class="task-body">
+          <h4>王女士 - 澳洲康都</h4>
+          <p>预算350万 · 一居室 · 已带看1次 · 考虑中</p>
+        </div>
+        <span class="status-badge running">待回访</span>
+      </div>
+      <div class="chat-bubble" style="margin-top: 10px;">
+        <div class="label">💬 也可以说</div>
+        查一下我有哪些未完成的任务 / 提醒我明天回访XX小区业主
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('给我创建一个待办：后天下午回访客户刘姐，意向望京西园')">测试回访提醒 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 17: 经纪人场景3-营销文案 -->
+  <div class="slide" data-slide="17">
+    <div class="slide-header">
+      <span class="role-badge agent">🧑‍💼 经纪人视角</span>
+      <div class="section-tag">场景 3</div>
+      <h2>营销<span class="highlight">文案生成</span></h2>
+      <p>一句话生成朋友圈文案、房源描述、推广话术</p>
+    </div>
+    <div class="slide-content">
+      <div class="chat-bubble">
+        <div class="label">💬 经纪人说</div>
+        帮我写一条望京西园三居的朋友圈文案，89平，精装修，满五唯一，总价520万
+      </div>
+      <div class="card" style="border-left: 3px solid var(--teal); margin-top: 8px;">
+        <h3>📱 生成的朋友圈文案</h3>
+        <p style="font-size: 14px; line-height: 1.8; color: var(--white);">
+          🔥【望京核心 · 精装三居】<br>
+          📍 望京西园 · 89㎡ · 南北通透<br>
+          ✨ 精装修拎包入住，满五唯一省税费<br>
+          💰 总价仅520万，单价5.8万/㎡<br>
+          🚇 14/15号线望京站步行8分钟<br>
+          📞 随时看房，联系我了解更多 → [你的名字]<br>
+          #望京二手房 #精装三居 #满五唯一
+        </p>
+      </div>
+      <div class="chat-bubble" style="margin-top: 8px;">
+        <div class="label">💬 还可以说</div>
+        「帮我写一个租房推广文案，澳洲康都一居，月租4500」<br>
+        「帮我把这个房源信息整理成一段话发给客户」
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我写一条望京西园三居的朋友圈文案，89平精装修满五唯一总价520万')">测试文案生成 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 18: 经纪人场景4-文档处理 -->
+  <div class="slide" data-slide="18">
+    <div class="slide-header">
+      <span class="role-badge agent">🧑‍💼 经纪人视角</span>
+      <div class="section-tag">场景 4</div>
+      <h2>文档<span class="highlight">快速处理</span></h2>
+      <p>读取合同、整理文档、生成报告，不用手动翻找</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-2">
+        <div>
+          <h4 style="margin-bottom: 10px;">📄 合同/文档读取</h4>
+          <div class="chat-bubble"><div class="label">💬</div>帮我看看这份招商合同的关键条款，总结一下付款方式和违约条款</div>
+          <div style="margin-top: 8px;">
+            <span class="feature-tag">PDF</span>
+            <span class="feature-tag">DOCX</span>
+            <span class="feature-tag">PPTX</span>
+            <span class="feature-tag">XLSX</span>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 10px;">📝 文档创建/编辑</h4>
+          <div class="chat-bubble"><div class="label">💬</div>帮我创建一份文档，标题为"望京门店6月运营总结"，内容包括本月签单数据和下周计划</div>
+          <div style="margin-top: 8px;">
+            <span class="feature-tag">腾讯文档</span>
+            <span class="feature-tag">企微智能表格</span>
+            <span class="feature-tag">自动格式化</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-bubble" style="margin-top: 8px;">
+        <div class="label">💬 典型场景</div>
+        • 「帮我看看这份合同的关键条款」<br>
+        • 「把这份文件内容整理成新文档」<br>
+        • 「帮我把今天的带看记录整理成报告」
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我创建一份文档，标题为门店运营周报')">测试文档处理 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19: 经纪人场景5-成交喜报 -->
+  <div class="slide" data-slide="19">
+    <div class="slide-header">
+      <span class="role-badge agent">🧑‍💼 经纪人视角</span>
+      <div class="section-tag">场景 5</div>
+      <h2><span class="highlight">成交喜报</span>自动生成</h2>
+      <p>签单后一键生成喜报，自动推送到大群</p>
+    </div>
+    <div class="slide-content">
+      <div class="chat-bubble">
+        <div class="label">💬 经纪人说</div>
+        帮我生成一个成交喜报：张三成功签约望京西园三居，成交价520万
+      </div>
+      <div class="card" style="border: 2px solid var(--warning); background: rgba(245,158,11,0.08); text-align: center; padding: 24px;">
+        <div style="font-size: 40px; margin-bottom: 8px;">🎉</div>
+        <h3 style="font-size: 22px; color: var(--warning); margin-bottom: 8px;">成交喜报</h3>
+        <div style="font-size: 36px; font-weight: 900; color: var(--warning); margin: 12px 0;">520万</div>
+        <p style="font-size: 16px; color: var(--muted);">望京西园 · 三居室 · 89㎡</p>
+        <p style="font-size: 14px; color: var(--teal-light); margin-top: 12px;">🏆 经纪人：张三</p>
+        <p style="font-size: 13px; color: var(--gray); margin-top: 4px;">2026年6月17日</p>
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我生成一个成交喜报：张三成功签约望京西园三居成交价520万')">测试喜报生成 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20: 门店运营场景 -->
+  <div class="slide" data-slide="20">
+    <div class="slide-header">
+      <div class="section-tag">PART 05</div>
+      <h2><span class="highlight">门店运营</span>场景</h2>
+      <p>团队协作、知识沉淀、自动化流转</p>
+    </div>
+    <div class="slide-content">
+      <span class="role-badge store">🏪 门店运营视角</span>
+      <div class="cards-grid cols-3">
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>门店数据日报</h3>
+          <p>每日自动汇总全店签单、带看、商机数据，推送到业务群</p>
+        </div>
+        <div class="card">
+          <div class="icon">👥</div>
+          <h3>新人入职引导</h3>
+          <p>自动创建培训日程、发送入职资料、安排导师对接</p>
+        </div>
+        <div class="card">
+          <div class="icon">📋</div>
+          <h3>房源/客源共享</h3>
+          <p>智能表格管理公共房源池，团队成员协同跟进</p>
+        </div>
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>会议纪要自动整理</h3>
+          <p>会议结束自动整理纪要，分发待办给相关责任人</p>
+        </div>
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>知识库管理</h3>
+          <p>门店话术库、小区档案、政策更新，随时查阅</p>
+        </div>
+        <div class="card">
+          <div class="icon">⚙️</div>
+          <h3>定时任务自动化</h3>
+          <p>早安推送、数据同步、合同同步，全部自动执行</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21: 运营场景1-自动化任务 -->
+  <div class="slide" data-slide="21">
+    <div class="slide-header">
+      <span class="role-badge store">🏪 门店运营</span>
+      <div class="section-tag">场景 1</div>
+      <h2><span class="highlight">定时任务</span>全自动</h2>
+      <p>设定好规则，AI 按时执行，无需人工干预</p>
+    </div>
+    <div class="slide-content">
+      <div class="task-item">
+        <div class="task-time">07:00</div><div class="task-arrow">→</div>
+        <div class="task-body"><h4>☀️ 早安推送</h4><p>激励语 + 昨日门店数据自动发到业务群</p></div>
+        <span class="status-badge running">运行中</span>
+      </div>
+      <div class="task-item">
+        <div class="task-time">08:00</div><div class="task-arrow">→</div>
+        <div class="task-body"><h4>📋 招商合同同步</h4><p>7303条数据，39秒自动同步完成</p></div>
+        <span class="status-badge running">运行中</span>
+      </div>
+      <div class="task-item">
+        <div class="task-time">22:10</div><div class="task-arrow">→</div>
+        <div class="task-body"><h4>📊 GERD智能日报</h4><p>自动汇总8人日报并推送到企微群</p></div>
+        <span class="status-badge running">运行中</span>
+      </div>
+      <div class="task-item">
+        <div class="task-time">00:00</div><div class="task-arrow">→</div>
+        <div class="task-body"><h4>📁 聊天记录归档</h4><p>自动归档每日关键信息到记忆库</p></div>
+        <span class="status-badge running">运行中</span>
+      </div>
+      <div class="chat-bubble" style="margin-top: 10px;">
+        <div class="label">💡 还可以加</div>
+        「每天早上9点给我发一份昨日门店数据」<br>
+        「每周五自动生成本周工作总结」<br>
+        「每月1号自动生成上月业绩报表」
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我查询一下当前有哪些自动化任务在运行')">测试自动化任务 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 22: 运营场景2-智能表格 -->
+  <div class="slide" data-slide="22">
+    <div class="slide-header">
+      <span class="role-badge store">🏪 门店运营</span>
+      <div class="section-tag">场景 2</div>
+      <h2><span class="highlight">智能表格</span>管理</h2>
+      <p>一句话建表，自动配置字段，团队协作无门槛</p>
+    </div>
+    <div class="slide-content">
+      <div class="chat-bubble">
+        <div class="label">💬 门店运营说</div>
+        帮我建一个门店公共房源池，包含小区名称、户型、面积、价格、装修情况、钥匙状态、录入人
+      </div>
+      <table class="data-table">
+        <thead><tr><th>小区名称</th><th>户型</th><th>面积</th><th>价格</th><th>装修</th><th>钥匙</th><th>录入人</th></tr></thead>
+        <tbody>
+          <tr><td>望京西园</td><td>3室1厅</td><td>89㎡</td><td>520万</td><td>精装</td><td>✅ 有</td><td>张三</td></tr>
+          <tr><td>澳洲康都</td><td>2室1厅</td><td>75㎡</td><td>380万</td><td>简装</td><td>❌ 无</td><td>李四</td></tr>
+          <tr><td>融科橄榄城</td><td>3室2厅</td><td>120㎡</td><td>800万</td><td>豪装</td><td>✅ 有</td><td>王五</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 8px;">
+        <span class="feature-tag">自动建表</span>
+        <span class="feature-tag">表格视图</span>
+        <span class="feature-tag">看板视图</span>
+        <span class="feature-tag">表单视图</span>
+        <span class="feature-tag">甘特图</span>
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我建一个门店公共房源池，包含小区名称、户型、面积、价格、装修情况、钥匙状态')">测试智能表格 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 23: 运营场景3-知识库 -->
+  <div class="slide" data-slide="23">
+    <div class="slide-header">
+      <span class="role-badge store">🏪 门店运营</span>
+      <div class="section-tag">场景 3</div>
+      <h2>门店<span class="highlight">知识库</span></h2>
+      <p>话术、小区档案、政策更新，随时查阅不遗漏</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-2">
+        <div>
+          <h4 style="margin-bottom: 10px;">📚 知识库内容</h4>
+          <div class="scene-card" style="margin-bottom: 10px;">
+            <h4>🗣️ 话术库</h4>
+            <ul>
+              <li>首次带看标准话术</li>
+              <li>价格谈判话术</li>
+              <li>客户异议处理</li>
+              <li>签约促单话术</li>
+            </ul>
+          </div>
+          <div class="scene-card">
+            <h4>🏘️ 小区档案</h4>
+            <ul>
+              <li>周边配套（学校/医院/商超）</li>
+              <li>交通出行（地铁/公交）</li>
+              <li>历史成交数据</li>
+              <li>物业信息</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 10px;">💬 典型对话</h4>
+          <div class="chat-bubble"><div class="label">💬</div>帮我查一下望京西园小区的周边配套和历史成交价</div>
+          <div class="chat-bubble"><div class="label">💬</div>把最新的购房政策整理成文档发到群里</div>
+          <div class="chat-bubble"><div class="label">💬</div>帮我查一下首次带看的标准话术</div>
+          <div style="margin-top: 12px;">
+            <span class="feature-tag">文档管理</span>
+            <span class="feature-tag">智能表格</span>
+            <span class="feature-tag">消息推送</span>
+            <span class="feature-tag">随时查阅</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-section">
+        <span class="test-label">🚀 试试：</span>
+        <button class="test-btn" onclick="testFeature('帮我创建一份门店话术库文档，包含首次带看、价格谈判、客户异议处理')">测试知识库 <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24: 效率总结 -->
+  <div class="slide" data-slide="24">
+    <div class="slide-header">
+      <div class="section-tag">PART 06</div>
+      <h2>每天<span class="highlight">省多少时间</span>？</h2>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-2">
+        <div class="card" style="border-left: 3px solid var(--teal);">
+          <h3>🏢 店东/店长</h3>
+          <div style="font-size: 36px; font-weight: 900; color: var(--teal-light); margin: 10px 0;">每天省 1-2小时</div>
+          <p>查数据 · 排班 · 派任务 · 写汇报 · 开会 · 通知</p>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--warning);">
+          <h3>🧑‍💼 经纪人</h3>
+          <div style="font-size: 36px; font-weight: 900; color: var(--warning); margin: 10px 0;">每天省 30-60分钟</div>
+          <p>跟进提醒 · 写文案 · 会议 · 填表 · 查资料</p>
+        </div>
+      </div>
+      <div style="margin-top: 16px;">
+        <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">📋 提效场景全清单</h4>
+        <div class="two-col">
+          <div class="scene-card"><h4>🏢 店东/店长</h4><ul><li>一句话查数据</li><li>报表自动导出</li><li>门店数据日报</li><li>合同数据同步</li><li>团队任务分配</li><li>会议安排管理</li></ul></div>
+          <div class="scene-card"><h4>🧑‍💼 经纪人</h4><ul><li>个人数据看板</li><li>客户回访提醒</li><li>营销文案生成</li><li>成交喜报生成</li><li>文档快速处理</li><li>待办任务管理</li></ul></div>
+          <div class="scene-card"><h4>🏪 门店运营</h4><ul><li>智能表格自动建</li><li>定时任务全自动</li><li>门店知识库</li><li>公共房源池</li><li>消息全店触达</li><li>聊天记录归档</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 25: 诚实 -->
+  <div class="slide" data-slide="25">
+    <div class="slide-header">
+      <h2>诚实也是一种<span class="highlight">能力</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="honest-grid">
+        <div class="honest-section can-do">
+          <h3><span style="color: var(--success);">✅</span> 能实现的</h3>
+          <ul>
+            <li><span style="color: var(--success);">✓</span> 数据查询与报表导出</li>
+            <li><span style="color: var(--success);">✓</span> 待办任务创建/查询/更新</li>
+            <li><span style="color: var(--success);">✓</span> 会议安排与日程管理</li>
+            <li><span style="color: var(--success);">✓</span> 消息发送与模板卡片</li>
+            <li><span style="color: var(--success);">✓</span> 智能表格自动建表</li>
+            <li><span style="color: var(--success);">✓</span> 文档读取/创建/编辑</li>
+            <li><span style="color: var(--success);">✓</span> 定时任务自动化</li>
+            <li><span style="color: var(--success);">✓</span> 通讯录快速查询</li>
+            <li><span style="color: var(--success);">✓</span> 成交喜报自动生成</li>
+          </ul>
+        </div>
+        <div class="honest-section cannot-do">
+          <h3><span style="color: var(--warning);">🚧</span> 目前做不到，但未来可期</h3>
+          <ul>
+            <li>✕ 房源实时搜索 <span style="font-size: 12px; color: var(--gray);">→ 对接U+房源API</span></li>
+            <li>✕ 周边配套查询 <span style="font-size: 12px; color: var(--gray);">→ 接入地图/POI API</span></li>
+            <li>✕ 合同智能解析 <span style="font-size: 12px; color: var(--gray);">→ 对接合同管理系统</span></li>
+            <li>✕ 智能排班 <span style="font-size: 12px; color: var(--gray);">→ 接入考勤数据</span></li>
+            <li>✕ 客户满意度调查 <span style="font-size: 12px; color: var(--gray);">→ 接入问卷工具</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="chat-bubble" style="margin-top: 16px; text-align: center;">
+        <strong>WorkBuddy 不吹牛：能做的马上做，做不到的坦诚说。</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 26: 落地路径 -->
+  <div class="slide" data-slide="26">
+    <div class="slide-header">
+      <h2>落地路径：<span class="highlight">4步走</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="steps-path">
+        <div class="step-card"><div class="num">1</div><h4>先跑起来</h4><p>一个AI智能体<br>已有基础设施</p></div>
+        <div class="step-card"><div class="num">2</div><h4>配置常用技能</h4><p>数据查询、报表<br>待办、消息等</p></div>
+        <div class="step-card"><div class="num">3</div><h4>设置自动化</h4><p>日报、早报<br>数据同步定时任务</p></div>
+        <div class="step-card"><div class="num">4</div><h4>持续扩展</h4><p>根据业务需求<br>随时增加新能力</p></div>
+      </div>
+      <div class="chat-bubble" style="margin-top: 20px;">
+        <div class="label">💡 给同行的建议</div>
+        <strong>不要等AI「完美」了再用，边用边进化</strong><br>
+        从最高频的痛点开始（数据查询、日报汇总）<br>
+        让AI成为团队标配，而不是少数人的玩具
+      </div>
+    </div>
+  </div>
+
+  <!-- 27: Final -->
+  <div class="slide final-slide" data-slide="27">
+    <div style="font-size: 56px; margin-bottom: 20px;">🚀</div>
+    <h2>会发微信就会用 <span class="highlight">WorkBuddy</span></h2>
+    <div class="tagline" style="margin-bottom: 12px;">当一个AI住进门店</div>
+    <div style="font-size: 32px; font-weight: 900; color: var(--teal-light);">效率革命，从现在开始</div>
+    <div style="margin-top: 32px;">
+      <button class="test-btn" style="font-size: 16px; padding: 14px 32px;" onclick="testFeature('你好 WorkBuddy，我想了解一下你能帮我做什么')">
+        立即开始对话 <span class="arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Nav -->
+<div class="nav-bar">
+  <button class="nav-btn" id="prevBtn" onclick="prevSlide()" disabled>←</button>
+  <span class="slide-counter" id="slideCounter">1 / 27</span>
+  <button class="nav-btn" id="nextBtn" onclick="nextSlide()">→</button>
+</div>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 27;
+
+  function goToSlide(n) {
+    if (n < 1 || n > totalSlides || n === currentSlide) return;
+    const current = document.querySelector('.slide.active');
+    const next = document.querySelector(`.slide[data-slide="${n}"]`);
+    if (!current || !next) return;
+
+    if (n > currentSlide) { current.classList.remove('active'); current.classList.add('exit-left'); }
+    else { current.classList.remove('active'); }
+
+    setTimeout(() => {
+      current.classList.remove('exit-left');
+      next.classList.add('active');
+    }, 50);
+
+    currentSlide = n;
+    updateNav();
+  }
+
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+
+  function updateNav() {
+    document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+    document.getElementById('prevBtn').disabled = currentSlide === 1;
+    document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+    document.getElementById('progressBar').style.width = `${(currentSlide / totalSlides) * 100}%`;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+  });
+
+  function testFeature(message) {
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:10000;';
+    const safeMsg = message.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    modal.innerHTML = `
+      <div style="background:#1E293B;border:1px solid #334155;border-radius:20px;padding:32px;max-width:480px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+        <div style="font-size:44px;margin-bottom:12px;">💬</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;color:#fff;">准备发送对话</h3>
+        <p style="font-size:13px;color:#94A3B8;margin-bottom:16px;">复制以下消息，在企微中发送给 WorkBuddy：</p>
+        <div style="background:#0F172A;border:1px solid #1E3A5F;border-radius:10px;padding:14px;margin-bottom:16px;text-align:left;font-size:14px;color:#5EEAD4;line-height:1.6;word-break:break-all;">${safeMsg}</div>
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <button onclick="copyAndClose(this,'${safeMsg}')" style="padding:10px 24px;background:linear-gradient(135deg,#0D9488,#0a7a70);border:none;border-radius:8px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;">📋 复制消息</button>
+          <button onclick="this.closest('div').parentElement.remove()" style="padding:10px 24px;background:transparent;border:1px solid #475569;border-radius:8px;color:#94A3B8;font-size:14px;cursor:pointer;font-family:inherit;">关闭</button>
+        </div>
+      </div>`;
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+    document.body.appendChild(modal);
+  }
+
+  function copyAndClose(btn, message) {
+    navigator.clipboard.writeText(message).then(() => {
+      btn.textContent = '✅ 已复制！'; btn.style.background = 'linear-gradient(135deg,#22C55E,#16A34A)';
+      setTimeout(() => { btn.closest('div').parentElement.remove(); }, 1200);
+    }).catch(() => {
+      const ta = document.createElement('textarea'); ta.value = message;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      btn.textContent = '✅ 已复制！'; btn.style.background = 'linear-gradient(135deg,#22C55E,#16A34A)';
+      setTimeout(() => { btn.closest('div').parentElement.remove(); }, 1200);
+    });
+  }
+
+  updateNav();
+</script>
+</body>
+</html>

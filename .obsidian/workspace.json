@@ -1,0 +1,49 @@
+# 🧠 UClaw 外挂大脑
+
+> Obsidian Vault — AI 与人类共享的知识管理系统
+
+## 🏗️ 目录结构
+
+```
+📂 workspace/                         ← Obsidian Vault 根目录
+├── 📖 主页.md                        ← 知识库入口（MOC）
+├── AGENTS.md                         ← 行为规范
+├── SOUL.md                           ← 灵魂/性格
+├── IDENTITY.md                       ← 身份标识
+├── USER.md                           ← 用户信息
+├── MEMORY.md                         ← 长期记忆（精炼版）
+├── TOOLS.md                          ← 工具配置
+├── DREAMS.md                         ← 梦想与愿景
+├── HEARTBEAT.md                      ← 心跳检查清单
+│
+├── 📥 00-Inbox/                      ← 快速捕获，待分类
+├── 📅 10-Daily/                      ← 每日笔记 (日记)
+├── 🧠 20-Memory/                     ← 记忆与规则
+├── 📁 30-Projects/                   ← 项目文档
+├── 📚 40-Knowledge/                  ← 知识库
+├── 🔧 50-Tools/                      ← 工具与脚本
+└── 🗄️ 90-Archive/                    ← 归档文件
+```
+
+## 🔄 运作机制
+
+**AI（我）负责：**
+- 每日自动创建 `10-Daily/YYYY-MM-DD.md` 日记
+- 重要决策写入 `20-Memory/` 规则文档
+- 项目进展记录在 `30-Projects/`
+- 定期整理 `MEMORY.md` 长期记忆
+
+**你（ranqirong）可以：**
+- 用 Obsidian Desktop 打开此目录作为 Vault
+- 随时查看所有笔记、规则、项目
+- 手动添加笔记到 `00-Inbox/`
+- 用 Graph View 查看知识连接
+
+## 🚀 快速开始
+
+1. 打开 Obsidian → "Open folder as vault" → 选择 `/root/.openclaw/workspace`
+2. 打开 `📖 主页.md` 作为入口
+3. 启用 Daily Notes 插件 → 模板指向 `.obsidian/templates/每日笔记模板.md`
+
+---
+*创建于 2026-06-09*

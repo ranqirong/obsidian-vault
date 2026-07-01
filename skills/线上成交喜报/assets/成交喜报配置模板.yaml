@@ -1,0 +1,57 @@
+# 成交喜报配置模板 v3.0
+# 底图尺寸: 2000×4333px
+
+template:
+  base_images:
+    - "../assets/base_images/模版01.png"
+    - "../assets/base_images/模版02.png"
+    - "../assets/base_images/模版03.png"
+  output_dir: "../assets/output"
+  output_format: "png"
+
+content:
+  name:
+    text: "张三"
+    position:
+      x: 1000
+      y: 2300
+      anchor: "center"
+    font:
+      path: "../assets/fonts/HONORSansCN-Heavy.ttf"
+      size: 170
+      color: "#FFFFFF"
+
+  store:
+    text: "优居·南宁-优居优住大观天下1店"
+    position:
+      x: 1000
+      y: 2600
+      anchor: "center"
+    font:
+      path: "../assets/fonts/HONORSansCN-Bold.ttf"
+      size: 75
+      color: "#FFFFFF"
+
+  sales_data:
+    prefix: ""
+    number: "5"
+    suffix: "单"
+    position:
+      x: 1000
+      y: 3200
+      anchor: "center"
+    font:
+      path: "../assets/fonts/HONORSansCN-Heavy.ttf"
+      size: 300
+      color: "#FFFFFF"
+
+  data_source:
+    text: "数据来源于U+系统，数据更新2026-04-16"
+    position:
+      x: 1000
+      y: 4120
+      anchor: "center"
+    font:
+      path: "../assets/fonts/HONORSansCN-Bold.ttf"
+      size: 60
+      color: "#FFFFFF"

@@ -1,0 +1,1 @@
+../memory/wecom-smartsheet-registry.md

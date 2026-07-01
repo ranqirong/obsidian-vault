@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "skills": {
+    "yjzf-data-assistant": {
+      "version": "0.5.3",
+      "installedAt": 1782375908293
+    },
+    "summarize": {
+      "version": "1.0.0",
+      "installedAt": 1778839504925
+    },
+    "self-improving": {
+      "version": "1.2.16",
+      "installedAt": 1778839506191
+    },
+    "skill-vetter": {
+      "version": "1.0.0",
+      "installedAt": 1778839507433
+    },
+    "multi-search-engine": {
+      "version": "2.1.3",
+      "installedAt": 1778839508733
+    },
+    "find-skills": {
+      "version": "0.1.0",
+      "installedAt": 1778839509441
+    },
+    "agent-browser": {
+      "version": "0.2.0",
+      "installedAt": 1778839510146
+    },
+    "tencent-docs": {
+      "version": "1.0.33",
+      "installedAt": 1778839511424
+    },
+    "document-pro": {
+      "version": "1.0.0",
+      "installedAt": 1778839512621
+    }
+  }
+}

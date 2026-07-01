@@ -1,0 +1,112 @@
+{
+  "monthly_data": [
+    {
+      "month": "2025-01",
+      "active_users": 15571,
+      "opportunity": 322,
+      "deal": 1
+    },
+    {
+      "month": "2025-02",
+      "active_users": 24823,
+      "opportunity": 845,
+      "deal": 4
+    },
+    {
+      "month": "2025-03",
+      "active_users": 27846,
+      "opportunity": 5323,
+      "deal": 35
+    },
+    {
+      "month": "2025-04",
+      "active_users": 68340,
+      "opportunity": 4534,
+      "deal": 47
+    },
+    {
+      "month": "2025-05",
+      "active_users": 75416,
+      "opportunity": 5154,
+      "deal": 79
+    },
+    {
+      "month": "2025-06",
+      "active_users": 74796,
+      "opportunity": 5686,
+      "deal": 85
+    },
+    {
+      "month": "2025-07",
+      "active_users": 63588,
+      "opportunity": 5479,
+      "deal": 104
+    },
+    {
+      "month": "2025-08",
+      "active_users": 57121,
+      "opportunity": 4552,
+      "deal": 89
+    },
+    {
+      "month": "2025-09",
+      "active_users": 59918,
+      "opportunity": 4972,
+      "deal": 80
+    },
+    {
+      "month": "2025-10",
+      "active_users": 63414,
+      "opportunity": 4861,
+      "deal": 102
+    },
+    {
+      "month": "2025-11",
+      "active_users": 124876,
+      "opportunity": 4619,
+      "deal": 83
+    },
+    {
+      "month": "2025-12",
+      "active_users": 68763,
+      "opportunity": 4313,
+      "deal": 70
+    },
+    {
+      "month": "2026-01",
+      "active_users": 67894,
+      "opportunity": 5198,
+      "deal": 74
+    },
+    {
+      "month": "2026-02",
+      "active_users": 50020,
+      "opportunity": 3729,
+      "deal": 90
+    },
+    {
+      "month": "2026-03",
+      "active_users": 74255,
+      "opportunity": 6877,
+      "deal": 141
+    },
+    {
+      "month": "2026-04",
+      "active_users": 64538,
+      "opportunity": 5628,
+      "deal": 109
+    },
+    {
+      "month": "2026-05",
+      "active_users": 51804,
+      "opportunity": 4689,
+      "deal": 101
+    }
+  ],
+  "summary": {
+    "total_active": 1032983,
+    "total_opportunity": 76781,
+    "total_deal": 1294,
+    "avg_conversion": 0.12526827643823762
+  }
+}

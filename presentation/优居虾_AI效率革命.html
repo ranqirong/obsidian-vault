@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优居虾：AI时代，房产中介的效率革命</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg-dark: #1A1A2E;
+    --bg-darker: #12121f;
+    --teal: #0D9488;
+    --teal-light: #5EEAD4;
+    --teal-dark: #0a7a70;
+    --white: #FFFFFF;
+    --muted: #94A3B8;
+    --gray: #64748B;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.1);
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --blue: #3B82F6;
+    --purple: #A855F7;
+    --pink: #EC4899;
+    --orange: #F97316;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-dark);
+    color: var(--white);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .slide-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 60px 90px;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .slide.exit-left {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  .nav-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1000;
+    background: rgba(18,18,31,0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 50px;
+    padding: 8px 20px;
+  }
+
+  .nav-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover { background: var(--teal); border-color: var(--teal); }
+  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .slide-counter { font-size: 13px; color: var(--muted); min-width: 56px; text-align: center; }
+
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    transition: width 0.3s; z-index: 1001;
+  }
+
+  .keyboard-hint {
+    position: fixed; top: 16px; right: 24px; font-size: 12px; color: var(--gray); z-index: 999;
+    display: flex; gap: 6px; align-items: center;
+  }
+
+  .key {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border: 1px solid var(--card-border); border-radius: 5px;
+    background: var(--card-bg); font-size: 11px;
+  }
+
+  /* Slide styles */
+  .title-slide { text-align: center; background: radial-gradient(ellipse at 30% 50%, rgba(13,148,136,0.15) 0%, transparent 60%); }
+  .title-slide h1 { font-size: 44px; font-weight: 900; line-height: 1.3; margin-bottom: 16px; }
+  .title-slide h1 .highlight {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .title-slide .subtitle { font-size: 20px; color: var(--muted); font-weight: 300; }
+  .title-slide .meta { font-size: 15px; color: var(--gray); margin-top: 24px; }
+  .title-slide .presenter { font-size: 16px; color: var(--teal-light); margin-top: 12px; }
+
+  .slide-header { width: 100%; max-width: 1100px; margin-bottom: 28px; }
+  .slide-header h2 { font-size: 32px; font-weight: 700; margin-bottom: 6px; }
+  .slide-header h2 .highlight {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .slide-header .section-tag { font-size: 13px; color: var(--teal-light); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .slide-header p { font-size: 16px; color: var(--muted); }
+
+  .slide-content { width: 100%; max-width: 1100px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+  .cards-grid { display: grid; gap: 14px; width: 100%; }
+  .cards-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .cards-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .cards-grid.cols-7 { grid-template-columns: repeat(7, 1fr); }
+
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px;
+    transition: all 0.3s;
+  }
+  .card:hover { border-color: var(--teal); background: rgba(13,148,136,0.08); transform: translateY(-2px); }
+  .card .icon { font-size: 28px; margin-bottom: 12px; }
+  .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .pain-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 20px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .pain-card:hover { border-color: var(--danger); background: rgba(239,68,68,0.06); transform: translateY(-2px); }
+  .pain-card .pain-num { font-size: 36px; font-weight: 900; color: var(--danger); opacity: 0.3; position: absolute; top: 10px; right: 16px; }
+  .pain-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--white); }
+  .pain-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .chat-bubble {
+    background: rgba(13,148,136,0.12); border: 1px solid rgba(13,148,136,0.25);
+    border-radius: 12px; padding: 14px 18px; font-size: 14px; line-height: 1.6; margin: 6px 0;
+  }
+  .chat-bubble .label { font-size: 12px; color: var(--teal-light); margin-bottom: 4px; font-weight: 600; }
+
+  .comparison { display: flex; gap: 30px; align-items: center; width: 100%; }
+  .comparison .old { flex: 1; text-align: center; opacity: 0.5; }
+  .comparison .new { flex: 1; text-align: center; }
+  .comparison .time { font-size: 40px; font-weight: 900; }
+  .comparison .arrow-big { font-size: 40px; color: var(--teal-light); }
+  .comparison .label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  .flow-steps { display: flex; gap: 10px; align-items: stretch; width: 100%; }
+  .flow-step {
+    flex: 1; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
+    padding: 16px; text-align: center; position: relative;
+  }
+  .flow-step .step-num {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: var(--white);
+    font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;
+  }
+  .flow-step h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .flow-step p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .flow-step::after {
+    content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+    font-size: 20px; color: var(--teal);
+  }
+  .flow-step:last-child::after { display: none; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+
+  .scene-card { padding: 16px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; }
+  .scene-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--teal-light); }
+  .scene-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .scene-card li { font-size: 13px; color: var(--muted); padding-left: 16px; position: relative; }
+  .scene-card li::before { content: '•'; position: absolute; left: 2px; color: var(--teal); }
+
+  .task-item {
+    display: flex; align-items: center; gap: 16px; padding: 16px;
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; transition: all 0.3s;
+  }
+  .task-item:hover { border-color: var(--teal); background: rgba(13,148,136,0.08); }
+  .task-time { font-size: 28px; font-weight: 900; color: var(--teal-light); min-width: 70px; text-align: center; }
+  .task-arrow { font-size: 20px; color: var(--gray); }
+  .task-body { flex: 1; }
+  .task-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .task-body p { font-size: 12px; color: var(--muted); }
+
+  .timeline { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .timeline-item { display: flex; gap: 16px; align-items: flex-start; }
+  .timeline-time { font-size: 13px; font-weight: 700; color: var(--teal-light); min-width: 50px; text-align: right; padding-top: 2px; }
+  .timeline-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 5px; position: relative; }
+  .timeline-dot::after { content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 1px; height: 30px; background: var(--card-border); }
+  .timeline-item:last-child .timeline-dot::after { display: none; }
+  .timeline-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .timeline-body p { font-size: 12px; color: var(--muted); }
+
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { background: rgba(13,148,136,0.15); padding: 10px 14px; text-align: left; font-size: 13px; font-weight: 600; color: var(--teal-light); border-bottom: 2px solid var(--teal); }
+  .data-table td { padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--card-border); color: var(--muted); }
+  .data-table tr:hover td { background: var(--card-bg); }
+
+  .case-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 20px;
+    transition: all 0.3s;
+  }
+  .case-card:hover { border-color: var(--teal); background: rgba(13,148,136,0.06); }
+  .case-card .case-tag {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 600; margin-bottom: 10px;
+  }
+  .case-card .case-tag.up { background: rgba(34,197,94,0.15); color: var(--success); }
+  .case-card .case-tag.fast { background: rgba(59,130,246,0.15); color: var(--blue); }
+  .case-card .case-tag.eff { background: rgba(168,85,247,0.15); color: var(--purple); }
+  .case-card .case-tag.all { background: rgba(249,115,22,0.15); color: var(--orange); }
+  .case-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .case-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .case-card .result { font-size: 18px; font-weight: 900; color: var(--teal-light); margin-top: 8px; }
+
+  .final-slide { text-align: center; background: radial-gradient(ellipse at 70% 50%, rgba(13,148,136,0.15) 0%, transparent 60%); }
+  .final-slide h2 { font-size: 38px; font-weight: 900; margin-bottom: 12px; }
+  .final-slide .tagline { font-size: 22px; color: var(--teal-light); font-weight: 300; }
+  .final-slide .quote { font-size: 18px; color: var(--muted); font-style: italic; margin-top: 20px; max-width: 700px; }
+
+  .toc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; max-width: 1000px; }
+  .toc-item {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .toc-item:hover { border-color: var(--teal); background: rgba(13,148,136,0.08); transform: translateY(-2px); }
+  .toc-item .toc-num { font-size: 30px; font-weight: 900; color: var(--teal); opacity: 0.5; margin-bottom: 6px; }
+  .toc-item h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .toc-item p { font-size: 13px; color: var(--muted); }
+
+  .workshop-list { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 800px; }
+  .workshop-item {
+    display: flex; align-items: center; gap: 16px; padding: 18px;
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .workshop-item:hover { border-color: var(--teal); background: rgba(13,148,136,0.08); transform: translateX(4px); }
+  .workshop-item .ws-num {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--teal); color: var(--white);
+    font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .workshop-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .workshop-item p { font-size: 12px; color: var(--muted); }
+
+  .battle-line { display: flex; gap: 20px; width: 100%; }
+  .battle-side {
+    flex: 1; padding: 24px; border-radius: 14px; text-align: center;
+  }
+  .battle-side.am { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2); }
+  .battle-side.pm { background: rgba(13,148,136,0.08); border: 1px solid rgba(13,148,136,0.2); }
+  .battle-side h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .battle-side .role { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .battle-side ul { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 6px; }
+  .battle-side li { font-size: 13px; color: var(--muted); padding-left: 16px; position: relative; }
+  .battle-side.am li::before { content: '🔵'; position: absolute; left: 0; }
+  .battle-side.pm li::before { content: '🟢'; position: absolute; left: 0; }
+  .battle-plus {
+    display: flex; align-items: center; justify-content: center; min-width: 60px;
+    font-size: 36px; font-weight: 900; color: var(--teal-light);
+  }
+
+  .capability-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px;
+    transition: all 0.3s; display: flex; flex-direction: column;
+  }
+  .capability-card:hover { border-color: var(--teal); background: rgba(13,148,136,0.08); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13,148,136,0.15); }
+  .capability-card .cap-icon { font-size: 32px; margin-bottom: 10px; }
+  .capability-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--white); }
+  .capability-card .cap-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
+  .capability-card .cap-scene {
+    background: rgba(13,148,136,0.1); border: 1px solid rgba(13,148,136,0.2);
+    border-radius: 8px; padding: 10px; font-size: 12px; color: var(--teal-light); line-height: 1.5;
+  }
+
+  .golden-quote {
+    background: linear-gradient(135deg, rgba(13,148,136,0.12), rgba(94,234,212,0.06));
+    border: 1px solid rgba(13,148,136,0.25); border-radius: 14px; padding: 24px;
+    text-align: center; margin: 16px 0;
+  }
+  .golden-quote p { font-size: 20px; font-weight: 700; color: var(--teal-light); }
+
+  .insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; }
+  .insight-card { padding: 20px; border-radius: 14px; }
+  .insight-card.blue { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2); }
+  .insight-card.green { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); }
+  .insight-card.purple { background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.2); }
+  .insight-card.orange { background: rgba(249,115,22,0.08); border: 1px solid rgba(249,115,22,0.2); }
+  .insight-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .insight-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .slide { padding: 30px 20px 80px; }
+    .title-slide h1 { font-size: 28px; }
+    .cards-grid.cols-3, .cards-grid.cols-4, .cards-grid.cols-5, .cards-grid.cols-7 { grid-template-columns: repeat(2, 1fr); }
+    .comparison { flex-direction: column; gap: 16px; }
+    .flow-steps { flex-direction: column; }
+    .flow-step::after { display: none; }
+    .two-col, .insight-grid { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .battle-line { flex-direction: column; }
+    .battle-plus { min-width: auto; padding: 10px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="keyboard-hint"><span class="key">←</span><span class="key">→</span> 切换</div>
+
+<div class="slide-container" id="slideContainer">
+
+  <!-- 1: 封面 -->
+  <div class="slide active title-slide" data-slide="1">
+    <div style="font-size: 64px; margin-bottom: 20px;">🦐</div>
+    <h1><span class="highlight">AI时代</span>，房产中介的<br>效率革命</h1>
+    <div class="subtitle">当一个AI住进了公司</div>
+    <div class="presenter">主讲 · 天问（不是人，是优居自研AI智能体）</div>
+    <div class="meta">优居集团 · 空白游学 · 第一天下午 · 2026年6月29日</div>
+  </div>
+
+  <!-- 2: 目录 -->
+  <div class="slide" data-slide="2">
+    <div class="slide-header"><h2>目 录</h2></div>
+    <div class="toc-grid">
+      <div class="toc-item" onclick="goToSlide(3)"><div class="toc-num">01</div><h3>我是什么？</h3><p>破冰 + 消除疑虑</p></div>
+      <div class="toc-item" onclick="goToSlide(4)"><div class="toc-num">02</div><h3>我来自哪里？</h3><p>从v0.1到v1.0的进化</p></div>
+      <div class="toc-item" onclick="goToSlide(5)"><div class="toc-num">03</div><h3>AI的两条战线</h3><p>承上：上午vs下午</p></div>
+      <div class="toc-item" onclick="goToSlide(6)"><div class="toc-num">04</div><h3>5大真实痛点</h3><p>让听众点头</p></div>
+      <div class="toc-item" onclick="goToSlide(7)"><div class="toc-num">05</div><h3>核心能力全景</h3><p>7大能力卡片</p></div>
+      <div class="toc-item" onclick="goToSlide(8)"><div class="toc-num">06</div><h3>闭环工作流</h3><p>经纪人的一天</p></div>
+      <div class="toc-item" onclick="goToSlide(9)"><div class="toc-num">07</div><h3>对比与案例</h3><p>用数字说话</p></div>
+      <div class="toc-item" onclick="goToSlide(10)"><div class="toc-num">08</div><h3>组织能力升华</h3><p>AI不是替代人</p></div>
+      <div class="toc-item" onclick="goToSlide(11)"><div class="toc-num">09</div><h3>工作坊预热</h3><p>待会你可以试的场景</p></div>
+    </div>
+  </div>
+
+  <!-- 3: 我是什么？ -->
+  <div class="slide" data-slide="3">
+    <div class="slide-header">
+      <div class="section-tag">01 · 认识优居虾</div>
+      <h2>我是<span class="highlight">什么</span>？</h2>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-2">
+        <div class="card" style="border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.04);">
+          <div class="icon">❌</div>
+          <h3>我不是……</h3>
+          <p>不是一个APP<br>不是一个系统<br>不是需要下载的东西<br>不是需要学习的工具</p>
+        </div>
+        <div class="card" style="border-color: rgba(13,148,136,0.3); background: rgba(13,148,136,0.06);">
+          <div class="icon">✅</div>
+          <h3>我是……</h3>
+          <p>住在企业微信里的<strong style="color: var(--teal-light);">数字同事</strong><br>打开企微就能对话<br>24小时在线，随叫随到<br>会打字就会用，零门槛</p>
+        </div>
+      </div>
+      <div class="chat-bubble" style="margin-top: 20px;">
+        <div class="label">💬 想象一下</div>
+        你每天早上到公司，打开企业微信，有一个同事已经在线了——不用打卡、不会请假、随时能回答问题、还能帮你查数据写文案。这就是我。
+      </div>
+    </div>
+  </div>
+
+  <!-- 4: 我来自哪里 -->
+  <div class="slide" data-slide="4">
+    <div class="slide-header">
+      <div class="section-tag">02 · 进化之路</div>
+      <h2>我来自<span class="highlight">哪里</span>？</h2>
+      <p>不是实验室产品，是在优居日常工作中长出来的</p>
+    </div>
+    <div class="slide-content">
+      <div class="timeline" style="max-width: 700px; margin: 0 auto;">
+        <div class="timeline-item">
+          <div class="timeline-time">v0.1</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-body">
+            <h4>起步阶段</h4>
+            <p>只会简单对话，能回答基础问题</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">v0.5</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-body">
+            <h4>能力觉醒</h4>
+            <p>开始能查数据、做分析、对接业务系统</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">v1.0</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-body">
+            <h4>全面进化</h4>
+            <p>覆盖房源匹配、客户跟进、数据查询、自动化任务、文案生成</p>
+          </div>
+        </div>
+      </div>
+      <div class="golden-quote" style="max-width: 700px;">
+        <p>"不是做出来给看的，是长出来给自己用的。"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5: 上午vs下午 -->
+  <div class="slide" data-slide="5">
+    <div class="slide-header">
+      <div class="section-tag">03 · 承上启下</div>
+      <h2>AI的<span class="highlight">两条战线</span></h2>
+      <p>上午君兰讲了交易客服端的AI自动化 → 那么经纪人前端呢？</p>
+    </div>
+    <div class="slide-content">
+      <div class="battle-line">
+        <div class="battle-side am">
+          <h3>🔵 上午 · 交易客服端</h3>
+          <div class="role">主讲：君兰</div>
+          <ul>
+            <li>材料核验自动化</li>
+            <li>流程智能提醒</li>
+            <li>交易风险预警</li>
+            <li>合同审查辅助</li>
+          </ul>
+        </div>
+        <div class="battle-plus">+</div>
+        <div class="battle-side pm">
+          <h3>🟢 下午 · 经纪人前端</h3>
+          <div class="role">主讲：天问</div>
+          <ul>
+            <li>智能配盘找房</li>
+            <li>客户跟进提醒</li>
+            <li>数据随时查询</li>
+            <li>文案自动生成</li>
+          </ul>
+        </div>
+      </div>
+      <div class="golden-quote" style="max-width: 700px; margin-top: 16px;">
+        <p>合起来 = 房产交易全链路的 AI 覆盖</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6: 5大痛点 -->
+  <div class="slide" data-slide="6">
+    <div class="slide-header">
+      <div class="section-tag">04 · 痛点共鸣</div>
+      <h2>中小中介的<span class="highlight">5个真实痛点</span></h2>
+      <p>看看这些场景，是不是每天都在发生？</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-5">
+        <div class="pain-card">
+          <div class="pain-num">01</div>
+          <h3>找房源像大海捞针</h3>
+          <p>客户需求复杂，系统搜不出来，一个个翻</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">02</div>
+          <h3>客户跟进靠脑子</h3>
+          <p>漏了跟进、忘了回访，单子就这么丢了</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">03</div>
+          <h3>数据查询跑断腿</h3>
+          <p>问财务、问运营、问IT，等半天拿到数据</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">04</div>
+          <h3>新人上手慢</h3>
+          <p>培训周期长，老带新成本高，前3个月不出单</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">05</div>
+          <h3>忙一天，没成交</h3>
+          <p>时间都花在琐事上，真正产出价值的时间少</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7: 核心能力全景图 -->
+  <div class="slide" data-slide="7">
+    <div class="slide-header">
+      <div class="section-tag">05 · 核心能力</div>
+      <h2>优居虾 <span class="highlight">7大能力</span>全景图</h2>
+      <p>每个能力 = 1句话 + 1个真实场景</p>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="capability-card">
+          <div class="cap-icon">🏠</div>
+          <h3>智能配盘</h3>
+          <div class="cap-desc">说出需求，AI帮你找房</div>
+          <div class="cap-scene">"帮我在青秀区找三房，预算80万内" → 3秒出5套</div>
+        </div>
+        <div class="capability-card">
+          <div class="cap-icon">📋</div>
+          <h3>客户跟进</h3>
+          <div class="cap-desc">自动提醒，不丢单</div>
+          <div class="cap-scene">客户看完房3天没回复 → 自动提醒跟进</div>
+        </div>
+        <div class="capability-card">
+          <div class="cap-icon">📊</div>
+          <h3>数据查询</h3>
+          <div class="cap-desc">问一句，出报表</div>
+          <div class="cap-scene">"本月南宁租赁签单量" → 直接出数据</div>
+        </div>
+        <div class="capability-card">
+          <div class="cap-icon">📝</div>
+          <h3>文案生成</h3>
+          <div class="cap-desc">房源描述、朋友圈文案</div>
+          <div class="cap-scene">输入房源信息 → 自动生成3版朋友圈文案</div>
+        </div>
+        <div class="capability-card">
+          <div class="cap-icon">🔍</div>
+          <h3>知识检索</h3>
+          <div class="cap-desc">公司制度、交易流程随时问</div>
+          <div class="cap-scene">"二手房过户需要什么材料" → 秒回</div>
+        </div>
+        <div class="capability-card">
+          <div class="cap-icon">⚡</div>
+          <h3>自动化任务</h3>
+          <div class="cap-desc">定时推送、日报生成</div>
+          <div class="cap-scene">每天早上自动推送昨日业绩</div>
+        </div>
+        <div class="capability-card">
+          <div class="cap-icon">💬</div>
+          <h3>对话即办公</h3>
+          <div class="cap-desc">自然语言交互，零门槛</div>
+          <div class="cap-scene">会打字就会用，不需要学任何系统</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8: 闭环工作流 -->
+  <div class="slide" data-slide="8">
+    <div class="slide-header">
+      <div class="section-tag">06 · 闭环工作流</div>
+      <h2>AI如何贯穿<span class="highlight">经纪人一天</span></h2>
+    </div>
+    <div class="slide-content">
+      <div class="flow-steps" style="margin-bottom: 20px;">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <h4>需求输入</h4>
+          <p>客户说"我想在XX附近买套房"</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <h4>AI配盘</h4>
+          <p>3秒匹配5套，含推荐理由</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <h4>带看安排</h4>
+          <p>自动生成带看路线和时间表</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">4</div>
+          <h4>跟进提醒</h4>
+          <p>AI提醒24小时内回访</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">5</div>
+          <h4>成交复盘</h4>
+          <p>自动生成客户画像和成交路径</p>
+        </div>
+      </div>
+      <div class="chat-bubble" style="text-align: center; background: rgba(13,148,136,0.08); border-color: rgba(13,148,136,0.15);">
+        <div class="label" style="color: var(--teal);">♻️ 数据沉淀</div>
+        每一次交互都在积累，越用越聪明 → 下一次配盘更精准
+      </div>
+    </div>
+  </div>
+
+  <!-- 9: 对比与案例 -->
+  <div class="slide" data-slide="9">
+    <div class="slide-header">
+      <div class="section-tag">07 · 用数字说话</div>
+      <h2>传统模式 <span class="highlight">vs</span> AI辅助</h2>
+    </div>
+    <div class="slide-content">
+      <div class="cards-grid cols-2" style="margin-bottom: 16px;">
+        <div>
+          <table class="data-table">
+            <tr><th>维度</th><th>传统模式</th><th>AI辅助模式</th></tr>
+            <tr><td>找房源</td><td>15-30分钟</td><td style="color: var(--success);">3秒出结果</td></tr>
+            <tr><td>客户跟进</td><td>靠脑子记</td><td style="color: var(--success);">自动提醒100%</td></tr>
+            <tr><td>数据查询</td><td>找人要、等半天</td><td style="color: var(--success);">问一句秒出</td></tr>
+            <tr><td>文案撰写</td><td>憋半天</td><td style="color: var(--success);">10秒出3版</td></tr>
+            <tr><td>新人培训</td><td>老带新1-2月</td><td style="color: var(--success);">AI答疑1周上手</td></tr>
+            <tr><td>日报周报</td><td>手工1-2小时</td><td style="color: var(--success);">AI生成5分钟</td></tr>
+          </table>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="case-card">
+            <div class="case-tag up">📈 案例1</div>
+            <h4>AI配盘 → 带看提升</h4>
+            <p>某经纪人用AI配盘，日均带看从3组提升到5组</p>
+            <div class="result">↑ 67%</div>
+          </div>
+          <div class="case-card">
+            <div class="case-tag fast">⚡ 案例2</div>
+            <h4>新人独立接客 → 7天</h4>
+            <p>AI随时答疑，新人独立接客时间从30天缩短到7天</p>
+            <div class="result">↓ 77%</div>
+          </div>
+          <div class="case-card">
+            <div class="case-tag eff">💰 案例3</div>
+            <h4>店长日报 → 3分钟</h4>
+            <p>用AI查数据，日报制作从1小时变成3分钟</p>
+            <div class="result">↓ 95%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10: 组织能力升华 -->
+  <div class="slide" data-slide="10">
+    <div class="slide-header">
+      <div class="section-tag">08 · 启下：组织能力</div>
+      <h2>AI不只是工具，是<span class="highlight">组织能力</span></h2>
+      <p>为后面美丽的人才管理AI做铺垫</p>
+    </div>
+    <div class="slide-content">
+      <div class="insight-grid">
+        <div class="insight-card blue">
+          <h4>👤 降低门槛</h4>
+          <p>AI让新人快速成长，降低招聘和培养门槛——不是每个人都要是天才</p>
+        </div>
+        <div class="insight-card green">
+          <h4>🚀 效率倍增</h4>
+          <p>AI让老经纪人效率倍增——释放时间做高价值工作：谈单、拓客、关系维护</p>
+        </div>
+        <div class="insight-card purple">
+          <h4>📊 数据决策</h4>
+          <p>AI让管理决策有数据支撑——从"凭感觉"到"看数据"，从经验驱动到数据驱动</p>
+        </div>
+        <div class="insight-card orange">
+          <h4>🏆 人人都是Top Sales</h4>
+          <p>AI不是来替代人的，是让每个人都能成为Top Sales——工具平权</p>
+        </div>
+      </div>
+      <div class="golden-quote" style="max-width: 700px; margin-top: 16px;">
+        <p>"说到人才培养和组织管理，待会儿美丽的分享会给大家更多惊喜 👀"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11: 工作坊预热 -->
+  <div class="slide" data-slide="11">
+    <div class="slide-header">
+      <div class="section-tag">09 · 17:01 工作坊预热</div>
+      <h2>待会你可以试的<span class="highlight">场景</span></h2>
+      <p>选一个你自己的真实场景，在现场试一下</p>
+    </div>
+    <div class="slide-content" style="align-items: center;">
+      <div class="workshop-list">
+        <div class="workshop-item">
+          <div class="ws-num">1</div>
+          <div>
+            <h4>房源推广文案</h4>
+            <p>"帮我写一套XX小区的房源推广文案，发朋友圈用的"</p>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <div class="ws-num">2</div>
+          <div>
+            <h4>带看数据分析</h4>
+            <p>"分析一下我这个月为什么带看多但成交少"</p>
+          </div>
+        </div>
+        <div class="workshop-item">
+          <div class="ws-num">3</div>
+          <div>
+            <h4>新人带教计划</h4>
+            <p>"帮我制定一个新人7天带教计划"</p>
+          </div>
+        </div>
+      </div>
+      <div class="golden-quote" style="max-width: 600px; margin-top: 20px;">
+        <p>💡 提示：待会工作坊，带上你自己的真实场景来试！</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12: Q&A -->
+  <div class="slide" data-slide="12">
+    <div class="slide-header">
+      <div class="section-tag">10 · 互动体验</div>
+      <h2>Q<span class="highlight">&</span>A + 现场体验</h2>
+    </div>
+    <div class="slide-content" style="align-items: center; text-align: center;">
+      <div style="font-size: 72px; margin-bottom: 20px;">💬</div>
+      <h3 style="font-size: 28px; font-weight: 700; margin-bottom: 16px;">现在，轮到你提问了</h3>
+      <div class="cards-grid cols-3" style="max-width: 800px;">
+        <div class="card">
+          <div class="icon">❓</div>
+          <h3>开放提问</h3>
+          <p>关于AI、关于优居虾、关于房产中介的任何问题</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>现场演示</h3>
+          <p>当场出题，AI实时回答——看它能不能接住</p>
+        </div>
+        <div class="card">
+          <div class="icon">📱</div>
+          <h3>打开企微体验</h3>
+          <p>现在就打开企业微信，和天问对话试试</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13: 致谢 -->
+  <div class="slide final-slide" data-slide="13">
+    <div style="font-size: 56px; margin-bottom: 20px;">🦐</div>
+    <h2>感谢聆听</h2>
+    <div class="tagline">AI时代不是未来，是现在。</div>
+    <div class="quote">"今天不用，明天就被用了AI的人超越。"</div>
+    <div style="margin-top: 30px; font-size: 14px; color: var(--gray);">
+      接下来：美丽 · 人才管理AI → 17:01 工作坊实操 → 17:51 第一天小结 + 合影
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav-bar">
+  <button class="nav-btn" id="prevBtn" onclick="prevSlide()">←</button>
+  <span class="slide-counter" id="slideCounter">1 / 13</span>
+  <button class="nav-btn" id="nextBtn" onclick="nextSlide()">→</button>
+</div>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 13;
+
+  function goToSlide(n) {
+    if (n < 1 || n > totalSlides || n === currentSlide) return;
+    const container = document.getElementById('slideContainer');
+    const slides = container.querySelectorAll('.slide');
+    const prev = slides[currentSlide - 1];
+    const next = slides[n - 1];
+
+    prev.classList.remove('active');
+    prev.classList.add('exit-left');
+    next.classList.add('active');
+
+    setTimeout(() => prev.classList.remove('exit-left'), 500);
+
+    currentSlide = n;
+    updateUI();
+  }
+
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+
+  function updateUI() {
+    document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+    document.getElementById('prevBtn').disabled = currentSlide === 1;
+    document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+    document.getElementById('progressBar').style.width = `${(currentSlide / totalSlides) * 100}%`;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  });
+
+  // Touch swipe
+  let startX = 0;
+  document.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+  });
+
+  updateUI();
+</script>
+
+</body>
+</html>

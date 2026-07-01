@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>业务策略中心 5月述职报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --green: #009B87;
+    --green-light: #00C8A8;
+    --green-dark: #007A6B;
+    --gold: #FFB800;
+    --gold-light: #FFCC44;
+    --red: #FF4B4B;
+    --blue: #3B82F6;
+    --bg: #F8FAFB;
+    --card: #FFFFFF;
+    --card2: #F5F7F9;
+    --border: rgba(0,155,135,0.15);
+    --text: #1A1A2E;
+    --text-muted: #5A6C7D;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'PingFang SC','Microsoft YaHei',sans-serif; font-size:14px; }
+
+  /* ===== 顶部 HERO ===== */
+  .hero { background:linear-gradient(135deg,#FFFFFF 0%,#F0F7F5 50%,#E8F4F2 100%); padding:32px 40px 24px; border-bottom:2px solid var(--green); position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:-60px; right:-60px; width:300px; height:300px; background:radial-gradient(circle,rgba(0,155,135,0.08) 0%,transparent 70%); }
+  .hero-top { display:flex; align-items:center; gap:16px; margin-bottom:8px; }
+  .hero-logo { width:48px; height:48px; background:var(--green); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; color:#fff; }
+  .hero-title { font-size:26px; font-weight:900; background:linear-gradient(90deg,var(--text),var(--green-dark)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero-sub { color:var(--text-muted); font-size:13px; margin-top:2px; }
+  .hero-meta { display:flex; gap:20px; margin-top:16px; }
+  .hero-meta-item { display:flex; align-items:center; gap:6px; color:var(--text-muted); font-size:12px; }
+  .hero-meta-item span { color:var(--green-dark); font-weight:600; }
+
+  /* ===== 布局 ===== */
+  .container { max-width:1400px; margin:0 auto; padding:28px 40px; }
+  .section-title { font-size:18px; font-weight:800; color:var(--text); margin-bottom:20px; padding-left:14px; border-left:4px solid var(--green); display:flex; align-items:center; gap:10px; }
+  .section-title .badge { font-size:11px; padding:2px 8px; border-radius:99px; font-weight:700; }
+  .badge-green { background:rgba(0,155,135,0.1); color:var(--green-dark); border:1px solid var(--green); }
+  .badge-gold { background:rgba(255,184,0,0.1); color:var(--gold); border:1px solid rgba(255,184,0,0.3); }
+  .badge-red { background:rgba(255,75,75,0.1); color:#D32F2F; border:1px solid rgba(255,75,75,0.3); }
+  .badge-purple { background:rgba(139,92,246,0.1); color:#7C3AED; border:1px solid rgba(139,92,246,0.3); }
+
+  /* ===== 年度目标区 ===== */
+  .annual-section { background:linear-gradient(135deg,rgba(0,155,135,0.05) 0%,rgba(0,155,135,0.02) 100%); border:1px solid var(--border); border-radius:20px; padding:28px 32px; margin-bottom:32px; position:relative; overflow:hidden; }
+  .annual-section::before { content:'2026 全年目标追踪'; position:absolute; right:32px; top:50%; transform:translateY(-50%); font-size:64px; font-weight:900; color:rgba(0,155,135,0.04); white-space:nowrap; pointer-events:none; }
+  .annual-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:20px; }
+  .annual-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 16px; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .annual-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--progress-color,var(--green)); opacity:0.7; }
+  .annual-label { font-size:12px; color:var(--text-muted); margin-bottom:8px; }
+  .annual-target { font-size:13px; color:var(--text-muted); margin-bottom:6px; }
+  .annual-target strong { color:var(--gold); }
+  .annual-current { font-size:22px; font-weight:900; color:var(--progress-color,var(--green)); line-height:1; }
+  .annual-pct { font-size:12px; color:var(--text-muted); margin-top:4px; }
+  .progress-bar-wrap { height:6px; background:rgba(0,0,0,0.06); border-radius:3px; margin-top:10px; overflow:hidden; }
+  .progress-bar-fill { height:100%; border-radius:3px; background:var(--progress-color,var(--green)); transition:width 1s ease; }
+  .pct-text { font-size:11px; margin-top:4px; }
+  .pct-ok { color:var(--green-dark); }
+  .pct-warn { color:var(--gold); }
+  .pct-low { color:var(--red); }
+
+  /* ===== 数据卡片 ===== */
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 22px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .card2 { background:var(--card2); }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
+  .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .mb-28 { margin-bottom:28px; }
+  .mt-28 { margin-top:28px; }
+
+  /* ===== 对比三列 ===== */
+  .compare-header { display:grid; grid-template-columns:160px 1fr 1fr 1fr 1fr; gap:0; background:var(--card2); border-radius:12px 12px 0 0; border:1px solid var(--border); border-bottom:none; }
+  .compare-header > div { padding:12px 16px; font-size:13px; font-weight:700; text-align:center; color:var(--text); }
+  .compare-header > div:first-child { text-align:left; color:var(--text-muted); }
+  .month-label { padding:6px 12px; border-radius:20px; font-size:12px; }
+  .m1 { background:rgba(100,120,150,0.1); color:#5A6C7D; }
+  .m2 { background:rgba(255,184,0,0.1); color:#B8860B; }
+  .m3 { background:rgba(0,155,135,0.1); color:var(--green-dark); }
+  .compare-body { border:1px solid var(--border); border-radius:0 0 12px 12px; overflow:hidden; background:var(--card); }
+  .compare-row { display:grid; grid-template-columns:160px 1fr 1fr 1fr 1fr; border-bottom:1px solid rgba(0,0,0,0.06); transition:background 0.2s; }
+  .compare-row:last-child { border-bottom:none; }
+  .compare-row:hover { background:rgba(0,155,135,0.03); }
+  .compare-row > div { padding:12px 16px; text-align:center; font-size:14px; color:var(--text); }
+  .compare-row > div:first-child { text-align:left; color:var(--text-muted); font-size:13px; padding-left:20px; display:flex; align-items:center; }
+  .compare-row .val-m3 { color:var(--text); font-weight:700; }
+  .delta { font-size:11px; margin-left:6px; padding:1px 5px; border-radius:4px; }
+  .delta-up { background:rgba(0,155,135,0.1); color:var(--green-dark); }
+  .delta-down { background:rgba(255,75,75,0.1); color:#D32F2F; }
+
+  /* ===== 漏斗图 ===== */
+  .funnel-section { margin-bottom:28px; }
+  .funnel-tabs { display:flex; gap:12px; margin-bottom:20px; }
+  .funnel-tab { padding:8px 20px; border-radius:99px; font-size:13px; font-weight:600; cursor:pointer; border:1px solid var(--border); color:var(--text-muted); transition:all 0.2s; background:var(--card); }
+  .funnel-tab.active { background:var(--green); color:#fff; border-color:var(--green); }
+  .funnel-wrap { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .funnel-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .funnel-card-title { text-align:center; font-size:13px; margin-bottom:16px; font-weight:700; color:var(--text); }
+  .funnel-item { position:relative; margin:0 auto 6px; display:flex; align-items:center; justify-content:center; border-radius:8px; transition:all 0.3s; }
+  .funnel-item:hover { filter:brightness(1.05); }
+  .funnel-inner { text-align:center; padding:10px 8px; }
+  .funnel-name { font-size:11px; color:rgba(0,0,0,0.6); margin-bottom:2px; }
+  .funnel-value { font-size:16px; font-weight:900; color:var(--text); }
+  .funnel-rate { font-size:10px; color:rgba(0,0,0,0.5); margin-top:2px; }
+  .funnel-arrow { text-align:center; color:rgba(0,0,0,0.15); font-size:14px; margin:2px 0; }
+
+  /* ===== 优客币区 ===== */
+  .coin-section { margin-bottom:28px; }
+  .coin-grid { display:grid; grid-template-columns:2fr 3fr; gap:20px; }
+  .coin-stat { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .coin-stat-title { font-size:13px; color:var(--text-muted); margin-bottom:16px; }
+  .coin-big { font-size:36px; font-weight:900; color:var(--gold); line-height:1; }
+  .coin-sub { font-size:13px; color:var(--text-muted); margin-top:6px; }
+  .coin-months { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+  .coin-month-row { display:flex; align-items:center; gap:10px; }
+  .coin-month-label { width:60px; font-size:12px; color:var(--text-muted); }
+  .coin-month-bar-wrap { flex:1; height:20px; background:rgba(0,0,0,0.06); border-radius:4px; overflow:hidden; }
+  .coin-month-bar { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:4px; display:flex; align-items:center; padding-left:8px; font-size:11px; color:#000; font-weight:700; min-width:60px; }
+  .coin-month-val { width:70px; text-align:right; font-size:12px; color:var(--gold); font-weight:700; }
+  .coin-city-chart { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .coin-city-title { font-size:13px; color:var(--text-muted); margin-bottom:14px; }
+  .coin-type-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .coin-type-tag { padding:4px 12px; border-radius:99px; font-size:11px; font-weight:600; }
+  .tag-adv { background:rgba(0,155,135,0.1); color:var(--green-dark); border:1px solid var(--green); }
+  .tag-gift { background:rgba(255,184,0,0.1); color:var(--gold); border:1px solid rgba(255,184,0,0.3); }
+  .tag-other { background:rgba(100,130,180,0.1); color:#5A6C7D; border:1px solid rgba(100,130,180,0.2); }
+
+  /* ===== KPI指标 ===== */
+  .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+  .kpi-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 18px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .kpi-label { font-size:12px; color:var(--text-muted); margin-bottom:10px; }
+  .kpi-val { font-size:24px; font-weight:900; color:var(--text); line-height:1; margin-bottom:6px; }
+  .kpi-trend { display:flex; align-items:center; gap:8px; font-size:12px; }
+  .kpi-delta { padding:2px 8px; border-radius:99px; font-weight:700; }
+  .trend-up-good { background:rgba(0,155,135,0.1); color:var(--green-dark); }
+  .trend-up-bad { background:rgba(255,75,75,0.1); color:#D32F2F; }
+  .trend-down-bad { background:rgba(255,75,75,0.1); color:#D32F2F; }
+  .trend-stable { background:rgba(150,150,150,0.1); color:#666; }
+  .kpi-spark { height:40px; margin-top:10px; }
+
+  /* ===== 重点工作 ===== */
+  .work-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:28px; }
+  .work-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .work-card-title { font-size:14px; font-weight:800; color:var(--text); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .work-icon { width:32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; }
+  .work-items { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .work-item { display:flex; gap:10px; align-items:flex-start; }
+  .work-dot { width:6px; height:6px; border-radius:50%; background:var(--green); margin-top:6px; flex-shrink:0; }
+  .work-dot-gold { background:var(--gold); }
+  .work-text { font-size:13px; color:var(--text-muted); line-height:1.6; }
+  .work-text strong { color:var(--text); font-weight:600; }
+  .status-tag { display:inline-block; padding:1px 7px; border-radius:4px; font-size:10px; font-weight:700; margin-left:6px; }
+  .status-done { background:rgba(0,155,135,0.1); color:var(--green-dark); }
+  .status-progress { background:rgba(255,184,0,0.1); color:var(--gold); }
+  .status-plan { background:rgba(100,130,180,0.1); color:#5A6C7D; }
+
+  /* ===== 5月规划 ===== */
+  .may-section { margin-bottom:28px; }
+  .may-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .may-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .may-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--top-color,var(--green)); }
+  .may-num { font-size:36px; font-weight:900; color:rgba(0,155,135,0.08); position:absolute; right:16px; top:12px; line-height:1; }
+  .may-title { font-size:14px; font-weight:800; color:var(--text); margin-bottom:12px; }
+  .may-desc { font-size:13px; color:var(--text-muted); line-height:1.7; margin-bottom:12px; }
+  .may-target { background:rgba(0,0,0,0.03); border-radius:8px; padding:10px 12px; font-size:12px; }
+  .may-target-label { color:var(--text-muted); margin-bottom:4px; }
+  .may-target-val { color:var(--gold); font-weight:700; }
+  .may-person { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .may-person-tag { padding:3px 10px; border-radius:99px; font-size:11px; background:rgba(0,155,135,0.1); color:var(--green-dark); border:1px solid rgba(0,155,135,0.2); }
+
+  /* ===== 5月目标预测（AI） ===== */
+  .forecast-section { margin-bottom:28px; }
+  .forecast-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+  .forecast-card { background:var(--card); border:1px solid rgba(139,92,246,0.2); border-radius:16px; padding:20px 16px; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .forecast-card::before { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#8B5CF6,#A78BFA); opacity:0.7; }
+  .forecast-label { font-size:12px; color:var(--text-muted); margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .forecast-badge { font-size:9px; padding:1px 5px; background:rgba(139,92,246,0.1); color:#7C3AED; border-radius:4px; }
+  .forecast-target { font-size:13px; color:var(--text-muted); margin-bottom:6px; }
+  .forecast-target strong { color:var(--gold); }
+  .forecast-current { font-size:22px; font-weight:900; color:#7C3AED; line-height:1; }
+  .forecast-pct { font-size:12px; color:var(--text-muted); margin-top:4px; }
+  .progress-bar-purple .progress-bar-fill { background:linear-gradient(90deg,#8B5CF6,#A78BFA); }
+
+  /* ===== 城市排行 ===== */
+  .city-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid rgba(0,0,0,0.06); }
+  .city-row:last-child { border-bottom:none; }
+  .city-rank { width:24px; height:24px; border-radius:50%; background:rgba(0,0,0,0.06); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--text-muted); flex-shrink:0; }
+  .city-rank.top1 { background:var(--gold); color:#000; }
+  .city-rank.top2 { background:#C0C0C0; color:#000; }
+  .city-rank.top3 { background:#CD7F32; color:#fff; }
+  .city-name { width:60px; font-size:13px; font-weight:600; color:var(--text); }
+  .city-bar-wrap { flex:1; height:16px; background:rgba(0,0,0,0.06); border-radius:3px; overflow:hidden; }
+  .city-bar { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--gold),var(--gold-light)); }
+  .city-val { width:70px; text-align:right; font-size:13px; color:var(--gold); font-weight:700; }
+
+  /* ===== 图表Canvas ===== */
+  .chart-container { position:relative; width:100%; }
+
+  /* ===== 分隔 ===== */
+  .divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); margin:8px 0 28px; }
+
+  /* ===== 注脚 ===== */
+  .footer { text-align:center; padding:24px; color:var(--text-muted); font-size:12px; border-top:1px solid var(--border); margin-top:8px; }
+  .footer-alert { background:rgba(139,92,246,0.05); border:1px solid rgba(139,92,246,0.2); border-radius:8px; padding:12px 16px; margin-bottom:12px; font-size:12px; color:#7C3AED; }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="hero-logo">优</div>
+    <div>
+      <div class="hero-title">业务策略中心 · 5月述职报告</div>
+      <div class="hero-sub">数据周期：2026年1月-5月 | 汇报人：冉启荣 | 汇报日期：2026年6月</div>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-item">📊 覆盖城市：<span>24个直营城市</span></div>
+    <div class="hero-meta-item">👥 平台活跃用户：<span>待更新</span></div>
+    <div class="hero-meta-item">💰 年度消耗：<span>待更新</span></div>
+  </div>
+</div>
+
+<div class="container">
+  
+  <!-- ===== 年度目标区 ===== -->
+  <div class="section-title">
+    2026年度目标追踪
+    <span class="badge badge-green">进行中</span>
+  </div>
+  
+  <div class="annual-section">
+    <div class="annual-grid">
+      <div class="annual-card" style="--progress-color:var(--green);">
+        <div class="annual-label">平台活跃用户</div>
+        <div class="annual-target">年度目标：<strong>3,000万</strong></div>
+        <div class="annual-current">待更新</div>
+        <div class="annual-pct">完成进度：待计算</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+        <div class="pct-text pct-warn">Q1+5月进度待计算 · 时间进度 41.7%</div>
+      </div>
+      
+      <div class="annual-card" style="--progress-color:var(--gold);">
+        <div class="annual-label">平台商机量</div>
+        <div class="annual-target">年度目标：<strong>173万</strong></div>
+        <div class="annual-current">待更新</div>
+        <div class="annual-pct">完成进度：待计算</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+        <div class="pct-text pct-warn">Q1+5月进度待计算 · 时间进度 41.7%</div>
+      </div>
+      
+      <div class="annual-card" style="--progress-color:var(--red);">
+        <div class="annual-label">平台成交量</div>
+        <div class="annual-target">年度目标：<strong>50%</strong></div>
+        <div class="annual-current">待更新</div>
+        <div class="annual-pct">5月完成值待更新</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+        <div class="pct-text pct-low">距目标差待计算</div>
+      </div>
+      
+      <div class="annual-card" style="--progress-color:var(--blue);">
+        <div class="annual-label">优客币消耗</div>
+        <div class="annual-target">年度目标：<strong>5,000万</strong></div>
+        <div class="annual-current">待更新</div>
+        <div class="annual-pct">1-5月累计待更新</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+        <div class="pct-text pct-warn">年度进度待计算</div>
+      </div>
+      
+      <div class="annual-card" style="--progress-color:var(--green);">
+        <div class="annual-label">商机→成交率</div>
+        <div class="annual-target">年度目标：<strong>40%</strong></div>
+        <div class="annual-current">待更新</div>
+        <div class="annual-pct">5月完成值待更新</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+        <div class="pct-text pct-low">距目标差待计算</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 核心指标对比 ===== -->
+  <div class="section-title">
+    核心指标月度趋势
+    <span class="badge badge-purple">1-5月对比</span>
+  </div>
+  
+  <div class="compare-header">
+    <div>指标名称</div>
+    <div><span class="month-label m1">1月</span></div>
+    <div><span class="month-label m1">2月</span></div>
+    <div><span class="month-label m1">3月</span></div>
+    <div><span class="month-label m2">4月</span></div>
+    <div><span class="month-label m3">5月</span></div>
+  </div>
+  <div class="compare-body">
+    <!-- 活跃用户数 -->
+    <div class="compare-row">
+      <div>👥 活跃用户数</div>
+      <div>179.8万</div>
+      <div>146.1万</div>
+      <div>237.2万</div>
+      <div>194.2万</div>
+      <div class="val-m3">待导出</div>
+    </div>
+    <!-- 新增商机 -->
+    <div class="compare-row">
+      <div>📈 新增商机</div>
+      <div>11.3万</div>
+      <div>7.28万</div>
+      <div>16.20万</div>
+      <div>14.01万</div>
+      <div class="val-m3">待导出</div>
+    </div>
+    <!-- 新增客户 -->
+    <div class="compare-row">
+      <div>🤝 新增客户</div>
+      <div>1.75万</div>
+      <div>1.06万</div>
+      <div>2.48万</div>
+      <div>2.23万</div>
+      <div class="val-m3">待导出</div>
+    </div>
+    <!-- 新增带看 -->
+    <div class="compare-row">
+      <div>🏠 新增带看</div>
+      <div>8,318</div>
+      <div>2,912</div>
+      <div>9,581</div>
+      <div>9,411</div>
+      <div class="val-m3">待导出</div>
+    </div>
+    <!-- 平台成交 -->
+    <div class="compare-row">
+      <div>✅ 平台成交</div>
+      <div>1,667</div>
+      <div>1,212</div>
+      <div>2,870</div>
+      <div>2,378</div>
+      <div class="val-m3">待导出</div>
+    </div>
+    <!-- 商机→成交率 -->
+    <div class="compare-row">
+      <div>🎯 商机→成交率</div>
+      <div>1.47%</div>
+      <div>1.67%</div>
+      <div>1.77%</div>
+      <div>1.70%</div>
+      <div class="val-m3">待计算</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 转化漏斗 ===== -->
+  <div class="section-title">
+    C端用户成交漏斗
+    <span class="badge badge-green">5月数据</span>
+  </div>
+  
+  <div class="funnel-section">
+    <div class="funnel-tabs">
+      <div class="funnel-tab active">全部</div>
+      <div class="funnel-tab">二手房</div>
+      <div class="funnel-tab">租房</div>
+      <div class="funnel-tab">新房</div>
+    </div>
+    <div class="funnel-wrap">
+      <div class="funnel-card">
+        <div class="funnel-card-title">👥 活跃用户数</div>
+        <div class="funnel-item" style="background:linear-gradient(135deg,#009B87,#00C8A8);width:100%;height:80px;">
+          <div class="funnel-inner">
+            <div class="funnel-name">月度活跃</div>
+            <div class="funnel-value">待更新</div>
+          </div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-item" style="background:rgba(0,155,135,0.15);width:85%;height:60px;border:2px solid var(--green);">
+          <div class="funnel-inner">
+            <div class="funnel-name">转化率</div>
+            <div class="funnel-value">待计算</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="funnel-card">
+        <div class="funnel-card-title">📈 新增商机</div>
+        <div class="funnel-item" style="background:linear-gradient(135deg,#3B82F6,#60A5FA);width:85%;height:80px;">
+          <div class="funnel-inner">
+            <div class="funnel-name">平台商机</div>
+            <div class="funnel-value">待更新</div>
+          </div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-item" style="background:rgba(59,130,246,0.15);width:70%;height:60px;border:2px solid var(--blue);">
+          <div class="funnel-inner">
+            <div class="funnel-name">商机→客户</div>
+            <div class="funnel-value">待计算</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="funnel-card">
+        <div class="funnel-card-title">🤝 新增客户</div>
+        <div class="funnel-item" style="background:linear-gradient(135deg,#8B5CF6,#A78BFA);width:70%;height:80px;">
+          <div class="funnel-inner">
+            <div class="funnel-name">经纪人客户</div>
+            <div class="funnel-value">待更新</div>
+          </div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-item" style="background:rgba(139,92,246,0.15);width:55%;height:60px;border:2px solid #8B5CF6;">
+          <div class="funnel-inner">
+            <div class="funnel-name">客户→带看</div>
+            <div class="funnel-value">待计算</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="funnel-card>
+        <div class="funnel-card-title">🏠 新增带看</div>
+        <div class="funnel-item" style="background:linear-gradient(135deg,#FFB800,#FFCC44);width:55%;height:80px;">
+          <div class="funnel-inner">
+            <div class="funnel-name">带看客户</div>
+            <div class="funnel-value">待更新</div>
+          </div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-item" style="background:rgba(255,184,0,0.15);width:40%;height:60px;border:2px solid var(--gold);">
+          <div class="funnel-inner">
+            <div class="funnel-name">带看→成交</div>
+            <div class="funnel-value">待计算</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 优客币消耗 ===== -->
+  <div class="section-title">
+    优客币消耗分析
+    <span class="badge badge-gold">1-5月累计</span>
+  </div>
+  
+  <div class="coin-section">
+    <div class="coin-grid">
+      <div class="coin-stat">
+        <div class="coin-stat-title">💰 累计消耗金额</div>
+        <div class="coin-big">待更新</div>
+        <div class="coin-sub">年度目标完成度：待计算</div>
+        <div class="coin-months">
+          <div class="coin-month-row">
+            <div class="coin-month-label">1月</div>
+            <div class="coin-month-bar-wrap">
+              <div class="coin-month-bar" style="width:0%;">待更新</div>
+            </div>
+            <div class="coin-month-val">待更新</div>
+          </div>
+          <div class="coin-month-row">
+            <div class="coin-month-label">2月</div>
+            <div class="coin-month-bar-wrap">
+              <div class="coin-month-bar" style="width:0%;">待更新</div>
+            </div>
+            <div class="coin-month-val">待更新</div>
+          </div>
+          <div class="coin-month-row">
+            <div class="coin-month-label">3月</div>
+            <div class="coin-month-bar-wrap">
+              <div class="coin-month-bar" style="width:0%;">待更新</div>
+            </div>
+            <div class="coin-month-val">待更新</div>
+          </div>
+          <div class="coin-month-row">
+            <div class="coin-month-label">4月</div>
+            <div class="coin-month-bar-wrap">
+              <div class="coin-month-bar" style="width:0%;">待更新</div>
+            </div>
+            <div class="coin-month-val">待更新</div>
+          </div>
+          <div class="coin-month-row">
+            <div class="coin-month-label">5月</div>
+            <div class="coin-month-bar-wrap">
+              <div class="coin-month-bar" style="width:0%;">待更新</div>
+            </div>
+            <div class="coin-month-val">待更新</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="coin-city-chart">
+        <div class="coin-city-title">🏙️ 城市消耗排行 TOP5</div>
+        <div class="chart-container">
+          <canvas id="coinCityChart"></canvas>
+        </div>
+        <div class="coin-type-tags">
+          <span class="coin-type-tag tag-adv">广告位</span>
+          <span class="coin-type-tag tag-gift">幸福豆</span>
+          <span class="coin-type-tag tag-other">端口/安币</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== KPI指标卡片 ===== -->
+  <div class="section-title">
+    关键运营指标
+    <span class="badge badge-green">5月表现</span>
+  </div>
+  
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">IM响应率</div>
+      <div class="kpi-val">待更新</div>
+      <div class="kpi-trend">
+        <span class="kpi-delta trend-up-good">↑ 待计算</span>
+        <span>环比4月</span>
+      </div>
+      <div class="kpi-spark"></div>
+    </div>
+    
+    <div class="kpi-card">
+      <div class="kpi-label">业主绑定率</div>
+      <div class="kpi-val">待更新</div>
+      <div class="kpi-trend">
+        <span class="kpi-delta trend-up-good">↑ 待计算</span>
+        <span>环比4月</span>
+      </div>
+      <div class="kpi-spark"></div>
+    </div>
+    
+    <div class="kpi-card">
+      <div class="kpi-label">虚拟号接听率</div>
+      <div class="kpi-val">待更新</div>
+      <div class="kpi-trend">
+        <span class="kpi-delta trend-up-good">↑ 待计算</span>
+        <span>环比4月</span>
+      </div>
+      <div class="kpi-spark"></div>
+    </div>
+    
+    <div class="kpi-card">
+      <div class="kpi-label">人均带看</div>
+      <div class="kpi-val">待更新</div>
+      <div class="kpi-trend">
+        <span class="kpi-delta trend-stable">→ 待计算</span>
+        <span>环比4月</span>
+      </div>
+      <div class="kpi-spark"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 5月重点工作 ===== -->
+  <div class="section-title">
+    5月重点工作完成情况
+    <span class="badge badge-green">已完成</span>
+  </div>
+  
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="work-card-title">
+        <div class="work-icon" style="background:rgba(0,155,135,0.1);color:var(--green);">🏠</div>
+        优卖产品与流程推进
+      </div>
+      <ul class="work-items">
+        <li class="work-item">
+          <div class="work-dot"></div>
+          <div class="work-text">牵头梳理从业主签约到管家服务的完整业务流程 <span class="status-tag status-done">已完成</span></div>
+        </li>
+        <li class="work-item">
+          <div class="work-dot"></div>
+          <div class="work-text">参与《优居直营城市优卖业务线上培训》授课 <span class="status-tag status-done">已完成</span></div>
+        </li>
+        <li class="work-item">
+          <div class="work-dot"></div>
+          <div class="work-text">参加《5月全城优卖业务改进会》 <span class="status-tag status-done">已完成</span></div>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="work-card">
+      <div class="work-card-title">
+        <div class="work-icon" style="background:rgba(139,92,246,0.1);color:#8B5CF6;">🤝</div>
+        MLS全城联卖支持
+      </div>
+      <ul class="work-items">
+        <li class="work-item">
+          <div class="work-dot" style="background:#8B5CF6;"></div>
+          <div class="work-text">参与《MLS项目半月会》并汇报联卖系统规划 <span class="status-tag status-done">已完成</span></div>
+        </li>
+        <li class="work-item">
+          <div class="work-dot" style="background:#8B5CF6;"></div>
+          <div class="work-text">"平台潜客共享至MLS门店"功能上线 <span class="status-tag status-done">已完成</span></div>
+        </li>
+        <li class="work-item">
+          <div class="work-dot" style="background:#8B5CF6;"></div>
+          <div class="work-text">支持北京MLS项目启动 <span class="status-tag status-progress">进行中</span></div>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="work-card">
+      <div class="work-card-title">
+        <div class="work-icon" style="background:rgba(59,130,246,0.1);color:var(--blue);">🤖</div>
+        AI工作流与数据自动化
+      </div>
+      <ul class="work-items">
+        <li class="work-item">
+          <div class="work-dot" style="background:var(--blue);"></div>
+          <div class="work-text">发布yjzf-mcp 0.3.0版本，支持优卖好房、新房佣金导出 <span class="status-tag status-done">已完成</span></div>
+        </li>
+        <li class="work-item">
+          <div class="work-dot" style="background:var(--blue);"></div>
+          <div class="work-text">搭建"24城业务数据概览"仪表盘 <span class="status-tag status-done">已完成</span></div>
+        </li>
+        <li class="work-item">
+          <div class="work-dot" style="background:var(--blue);"></div>
+          <div class="work-text">部署南宁C端绑定、新房数据自动转换 <span class="status-tag status-done">已完成</span></div>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="work-card">
+      <div class="work-card-title">
+        <div class="work-icon" style="background:rgba(255,184,0,0.1);color:var(--gold);">👥</div>
+        团队管理与业务支持
+      </div>
+      <ul class="work-items">
+        <li class="work-item">
+          <div class="work-dot work-dot-gold"></div>
+          <div class="work-text">组织《平台业务线5月月度述职会》 <span class="status-tag status-done">已完成</span></div>
+        </li>
+        <li class="work-item">
+          <div class="work-dot work-dot-gold"></div>
+          <div class="work-text">推进优客币兑换广告位/安币/端口落地（深圳、佛山、南宁等） <span class="status-tag status-done">已完成</span></div>
+        </li>
+        <li class="work-item">
+          <div class="work-dot work-dot-gold"></div>
+          <div class="work-text">组织贵阳/昆明毕业季活动、习水红包活动 <span class="status-tag status-done">已完成</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 6月工作规划 ===== -->
+  <div class="section-title">
+    6月工作规划
+    <span class="badge badge-purple">已制定</span>
+  </div>
+  
+  <div class="may-section">
+    <div class="may-grid">
+      <div class="may-card" style="--top-color:var(--green);">
+        <div class="may-num">01</div>
+        <div class="may-title">优卖产品与流程深化</div>
+        <div class="may-desc">跟进优卖产品需求文档落地，推动房源定向推送、线上激励红包、管家后台等功能开发；组织优卖业务培训（第2期）；建立优卖业务数据监控体系</div>
+        <div class="may-target">
+          <div class="may-target-label">目标</div>
+          <div class="may-target-val">优卖功能上线率100%</div>
+        </div>
+        <div class="may-person">
+          <span class="may-person-tag">张芃芃</span>
+          <span class="may-person-tag">韦秋燕</span>
+        </div>
+      </div>
+      
+      <div class="may-card" style="--top-color:#8B5CF6;">
+        <div class="may-num">02</div>
+        <div class="may-title">MLS全城联卖全面推进</div>
+        <div class="may-desc">推动"平台潜客共享至MLS门店"功能在各城市落地；支持北京MLS项目启动；组织MLS模式培训；建立MLS项目数据看板</div>
+        <div class="may-target">
+          <div class="may-target-label">目标</div>
+          <div class="may-target-val">MLS覆盖城市达10个</div>
+        </div>
+        <div class="may-person">
+          <span class="may-person-tag">莫长君</span>
+          <span class="may-person-tag">王冬梅</span>
+        </div>
+      </div>
+      
+      <div class="may-card" style="--top-color:var(--blue);">
+        <div class="may-num">03</div>
+        <div class="may-title">AI工作流与数据自动化深化</div>
+        <div class="may-desc">推广yjzf-mcp 0.3.0版本使用；扩展数据自动化范围；优化"24城业务数据概览"仪表盘；探索AI辅助数据分析场景</div>
+        <div class="may-target">
+          <div class="may-target-label">目标</div>
+          <div class="may-target-val">数据自动化覆盖率达80%</div>
+        </div>
+        <div class="may-person">
+          <span class="may-person-tag">李治能</span>
+          <span class="may-person-tag">王冬梅</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 6月目标预测 ===== -->
+  <div class="section-title">
+    6月目标预测
+    <span class="badge badge-purple">AI智能预测</span>
+  </div>
+  
+  <div class="forecast-section">
+    <div class="forecast-grid">
+      <div class="forecast-card">
+        <div class="forecast-label">👥 活跃用户 <span class="forecast-badge">AI预测</span></div>
+        <div class="forecast-target">月度目标：<strong>待设定万</strong></div>
+        <div class="forecast-current">预测达成：待计算</div>
+        <div class="forecast-pct">预测完成度：待计算%</div>
+        <div class="progress-bar-wrap progress-bar-purple">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+      </div>
+      
+      <div class="forecast-card">
+        <div class="forecast-label">📈 新增商机 <span class="forecast-badge">AI预测</span></div>
+        <div class="forecast-target">月度目标：<strong>待设定万</strong></div>
+        <div class="forecast-current">预测达成：待计算</div>
+        <div class="forecast-pct">预测完成度：待计算%</div>
+        <div class="progress-bar-wrap progress-bar-purple">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+      </div>
+      
+      <div class="forecast-card">
+        <div class="forecast-label">✅ 平台成交 <span class="forecast-badge">AI预测</span></div>
+        <div class="forecast-target">月度目标：<strong>待设定</strong></div>
+        <div class="forecast-current">预测达成：待计算</div>
+        <div class="forecast-pct">预测完成度：待计算%</div>
+        <div class="progress-bar-wrap progress-bar-purple">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+      </div>
+      
+      <div class="forecast-card">
+        <div class="forecast-label">💰 优客币消耗 <span class="forecast-badge">AI预测</span></div>
+        <div class="forecast-target">月度目标：<strong>待设定万</strong></div>
+        <div class="forecast-current">预测达成：待计算</div>
+        <div class="forecast-pct">预测完成度：待计算%</div>
+        <div class="progress-bar-wrap progress-bar-purple">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+      </div>
+      
+      <div class="forecast-card">
+        <div class="forecast-label">🎯 商机→成交率 <span class="forecast-badge">AI预测</span></div>
+        <div class="forecast-target">目标水平：<strong>待设定%</strong></div>
+        <div class="forecast-current">预测达成：待计算%</div>
+        <div class="forecast-pct">预测完成度：待计算%</div>
+        <div class="progress-bar-wrap progress-bar-purple">
+          <div class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 城市数据排行 ===== -->
+  <div class="section-title">
+    城市数据排行 TOP10
+    <span class="badge badge-gold">5月表现</span>
+  </div>
+  
+  <div class="card">
+    <div class="city-row">
+      <div class="city-rank top1">1</div>
+      <div class="city-name">待更新</div>
+      <div class="city-bar-wrap">
+        <div class="city-bar" style="width:100%;"></div>
+      </div>
+      <div class="city-val">待更新</div>
+    </div>
+    <div class="city-row">
+      <div class="city-rank top2">2</div>
+      <div class="city-name">待更新</div>
+      <div class="city-bar-wrap">
+        <div class="city-bar" style="width:90%;"></div>
+      </div>
+      <div class="city-val">待更新</div>
+    </div>
+    <div class="city-row">
+      <div class="city-rank top3">3</div>
+      <div class="city-name">待更新</div>
+      <div class="city-bar-wrap">
+        <div class="city-bar" style="width:80%;"></div>
+      </div>
+      <div class="city-val">待更新</div>
+    </div>
+    <div class="city-row">
+      <div class="city-rank">4</div>
+      <div class="city-name">待更新</div>
+      <div class="city-bar-wrap">
+        <div class="city-bar" style="width:70%;"></div>
+      </div>
+      <div class="city-val">待更新</div>
+    </div>
+    <div class="city-row">
+      <div class="city-rank">5</div>
+      <div class="city-name">待更新</div>
+      <div class="city-bar-wrap">
+        <div class="city-bar" style="width:60%;"></div>
+      </div>
+      <div class="city-val">待更新</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 注脚 ===== -->
+  <div class="footer">
+    <div class="footer-alert">📊 本报告数据来源于YJZF业务策略中心数据平台 | 统计口径：24个直营城市 | 更新时间：2026年6月</div>
+    <div>业务策略中心 © 2026 | 数据驱动决策 · 智能引领增长</div>
+  </div>
+
+</div>
+
+<script>
+// 优客币城市排行图表
+const ctx = document.getElementById('coinCityChart');
+if (ctx) {
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['南宁', '重庆', '绵阳', '待更新', '待更新'],
+      datasets: [{
+        label: '消耗金额(元)',
+        data: [0, 0, 0, 0, 0],
+        backgroundColor: ['#009B87', '#3B82F6', '#8B5CF6', '#FFB800', '#FF4B4B'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: 'rgba(0,0,0,0.05)' },
+          ticks: { color: '#5A6C7D' }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: '#5A6C7D' }
+        }
+      }
+    }
+  });
+}
+</script>
+
+</body>
+</html>

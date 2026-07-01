@@ -1,0 +1,49 @@
+content:
+  data_source:
+    font:
+      color: '#FFFFFF'
+      path: ../assets/fonts/HONORSansCN-Medium.ttf
+      size: 60
+    position:
+      anchor: center
+      x: 1000
+      y: 4120
+    text: 数据来源于U+系统，数据更新2026-01-01
+  name:
+    font:
+      color: '#FFFFFF'
+      path: ../assets/fonts/HONORSansCN-Heavy.ttf
+      size: 170
+    position:
+      anchor: center
+      x: 1000
+      y: 2300
+    text: 姓名示例
+  sales_data:
+    font:
+      color: '#FFFFFF'
+      path: ../assets/fonts/HONORSansCN-Heavy.ttf
+      size: 300
+    number: '1'
+    position:
+      anchor: center
+      x: 1000
+      y: 3200
+    suffix: 单
+  store:
+    font:
+      color: '#FFFFFF'
+      path: ../assets/fonts/HONORSansCN-Bold.ttf
+      size: 75
+    position:
+      anchor: center
+      x: 1000
+      y: 2600
+    text: 优居·南宁-优居优住大观天下66666店
+template:
+  base_images:
+  - ../assets/base_images/模版01.png
+  - ../assets/base_images/模版02.png
+  - ../assets/base_images/模版03.png
+  output_dir: ../output
+  output_format: png
